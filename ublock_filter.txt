@@ -18,7 +18,13 @@ animehay.*|anime47.*##+js(nuke, a[href*="shope.ee"])
 animehay.*|anime47.*##+js(nowoif, _blank)
 animehay.*|anime47.*##+js(noopener)
 
+||animehay*/ad_banner^
+/animehay/##img[src*="/ad_banner/"]
+/animehay/##div[style^="position: fixed"]:has(img[src*="/ad_banner/"])
+
 motchillzz.*###top-banner
 
-rophimm.*##.is-demo.display-single
-cobephim.*##.is-demo.display-single
+streamc.xyz#@#.ad-banner
+streamc.xyz#@#.ad_leaderboard
+streamc.xyz#@#.ad_container
+@@||embed*.streamc.xyz/ad_header.js$script
