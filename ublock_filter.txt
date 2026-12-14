@@ -27,4 +27,8 @@ motchillzz.*###top-banner
 streamc.xyz#@#.ad-banner
 streamc.xyz#@#.ad_leaderboard
 streamc.xyz#@#.ad_container
+streamc.xyz#@#.adsbygoogle-wrapper
+streamc.xyz#@#.adsbox_300x250
+streamc.xyz#@##ad_leaderboard_top
+streamc.xyz#@##ad_container_300x250
 @@||embed*.streamc.xyz/ad_header.js$script
