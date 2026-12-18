@@ -909,6 +909,67 @@
     .fl-tag.hit {
       box-shadow: 0 0 0 2px var(--gold);
     }
+
+    /* Supermarket Floor-Plan Blueprint */
+    .fp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .fp-leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fp-sw {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      display: inline-block;
+    }
+
+    .fp-stage {
+      background: #fffdf9;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .fp-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .fp-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .fp-stat {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+    }
+
+    .fp-stat b {
+      color: var(--ink);
+    }
   </style>
 </head>
 
@@ -1254,6 +1315,23 @@
         <div id="mpOutput"></div>
       </div>
 
+      <div class="card">
+        <h2>
+          <span>🗺️ Sơ đồ Bố cục Siêu thị Tối ưu <small id="fpDimLbl" style="font-weight:500;color:var(--muted);margin-left:6px"></small></span>
+          <span class="pill ok" id="fpBadge">100% thông lối 1,5m</span>
+        </h2>
+        <div class="fp-legend">
+          <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36 ô giữa / 18 ô sát tường · 0 điện)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô · ép tường trên)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (16 rổ · ép tường vẫn đủ 16 rổ)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô · ép tường)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Quầy thu ngân</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho hàng</span>
+        </div>
+        <div class="fp-stage" id="fpSvgBox"></div>
+        <div class="fp-stats" id="fpStats"></div>
+      </div>
+
       <div class="card tips-collapsed" id="martTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
@@ -1272,32 +1350,22 @@
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
-              <strong>📐 Ép tường, Nối dãy & Lối đi</strong>
-              • <b>Tủ 1 mặt → ép sát 3 tường:</b> Tủ mát đứng, Sạp rau củ, Quầy thu ngân.<br />
-              • <b>Tủ 2 mặt → đặt giữa phòng:</b> Kệ đôi (36 ô) & Tủ đông nằm (16 rổ). Ép tường hay áp lưng sẽ <b>mất
-                nửa số ô</b>.<br />
-              • <b>Đấu đầu (nối cạnh ngắn 1 m)</b> nhiều kệ thành dãy dài. Lối chính cần <b>3 ô (1,5 m)</b>, nhưng lối
-              phụ bên hông / đầu dãy chỉ cần <b>2 ô (1,0 m)</b> → nhét thêm nhiều kệ!
+              <strong>📐 Luật lối đi 3×3 (1,5 m) & Ép tường</strong>
+              • <b>Luật lối đi thật trong game:</b> Mọi kệ/tủ hàng đều bắt buộc <b>khung 3×3 ô (1,5 m)</b> đi lọt từ cửa vào (chỉ <b>Quầy thu ngân & Kho</b> đi lọt 2 ô / 1,0 m) → luôn mở <b>1 trục dọc rộng 3 ô (1,5 m)</b> bên trái từ cửa lên sát tường trên!<br />
+              • <b>Tường trên & Tường dưới:</b> Tủ 1 mặt (Tủ mát, Sạp rau) ép sát tường trên chạm sát Kho. <b>Tủ đông nằm</b> không bị chia đôi rổ → ép sát <b>tường cửa vào</b> vẫn giữ đủ <b>16/16 rổ</b>, nhường toàn bộ dãy giữa cho <b>Kệ đôi 36 ô</b>!
             </div>
             <div class="tip-card">
-              <strong>💡 Xếp hàng & Chi phí mặt bằng</strong>
-              • <b>Không có điểm tầm mắt hay gần cửa:</b> ô trên/dưới, gần cửa hay cuối phòng bán <b>như nhau
-                100%</b>.<br />
-              • <b>Đẩy đồ uống ra Kệ đôi</b> (~8,3k/ô, 0 điện) để dành trọn 12 ô Tủ mát (~67k/ô + điện) cho sữa, trứng,
-              đồ mát. Chia <b>2–3 ô</b> cho món bán cực chạy & món to.<br />
-              • Tiền dựng <b>2,3–4,5 triệu/m²</b> (miễn thuê <b>7 + m²/20</b> ngày thợ làm). Mở <b>7:00–22:00</b>; tránh
-              tuyệt đối <b>Trong hẻm (−35% khách)</b>!
+              <strong>💡 Nhét càng nhiều ô có càng lãi không?</strong>
+              • <b>CÓ — tới đúng ngưỡng trần `110%` diện tích bày (`~0,33 × (m² − 15)`):</b> bày thiếu bị phạt mất 30–40% khách; bày đủ ngưỡng trần ăn trọn <b>+14,4% khách</b>! Vượt quá trần 110% <b>không thêm khách nữa</b> (chỉ đỡ công châm hàng nhưng tốn thêm tiền thuê/điện).<br />
+              • <b>Không có điểm tầm mắt hay gần cửa:</b> mọi ô bán như nhau 100%. <b>Đẩy đồ uống ra Kệ đôi</b> (0 điện) để chừa Tủ mát cho sữa, trứng, đồ mát. Tránh tuyệt đối <b>Trong hẻm (−35% khách)</b>!
             </div>
           </div>
           <div class="tip-pane" data-t="1">
             <div class="tip-card">
-              <strong>🏷️ Ngưỡng giá vàng (−2% đến +4%)</strong>
-              • Siêu thị <b>không chấm sao</b> — khách tăng nhờ <b>đủ hàng (không trống ô)</b> & <b>không đội
-                giá</b>.<br />
-              • Để giá rẻ hơn gợi ý từ <b>2% trở lên</b> bắt đầu hút mạnh thêm khách; đội giá vượt <b>+4%</b> bắt đầu
-              <b>mất khách</b>.<br />
-              • Món <b>⚠ Khách nhớ giá</b> giữ sát giá gợi ý; món <b>Dễ lời</b> (bánh kẹo, snack, hoá phẩm) có thể để
-              nhỉnh <b>+3% đến +4%</b>.
+              <strong>🏷️ Bước chỉnh giá (500đ / 1k / 5k) & Mẹo tăng giá</strong>
+              • <b>Bước bấm trong game:</b> món dưới <b>20k</b> nhảy <b>500đ</b> · từ <b>20k–149k</b> nhảy <b>1.000đ</b> · từ <b>150k</b> nhảy <b>5.000đ</b> (mọi giá đề xuất bên dưới đều bấm được y hệt trong game!).<br />
+              • <b>Bí mật 0% mất khách toàn tiệm:</b> Nhóm bánh kẹo, snack, trà chai, nước ngọt… <b>không bị tính vào chỉ số giá cả siêu thị</b> → tăng 1–2 bước (5–10%) vẫn không giảm khách vào cửa!<br />
+              • Các món giá nhỏ mà +1 bước đã vượt +4% (như Nước suối 6.000đ → 6.500đ) hoặc nhóm <b>Khách nhớ giá</b> (gạo, mì, thịt, rau) nên <b>giữ giá gốc</b>.
             </div>
             <div class="tip-card">
               <strong>🔴 Mồi thẻ đỏ & 🟡 Xả cận date 17:00</strong>
@@ -2159,23 +2227,54 @@
     }
 
     // =========================================================================
-    // TAB 4: SIÊU THỊ — AUTO PLANNER + PRECOMPUTED 132 SKUS
+    // TAB 4: SIÊU THỊ — AUTO PLANNER + PRECOMPUTED 132 SKUS (EXACT STEP 500/1k/5k)
     // =========================================================================
-    const roundMartPrice = n => { const step = n >= 20000 ? 500 : 100; return Math.round(n / step) * step; };
+    // Exact in-game martPriceStep (#73054): <20k -> 500đ, 20k..149k -> 1.000đ, >=150k -> 5.000đ
+    const martPriceStep = p => p < 20000 ? 500 : p < 150000 ? 1000 : 5000;
+    const roundRedTagPrice = n => Math.round(n / 100) * 100; // Exact martPriceOn (#34710) for -10% red tag
     for (const s of APP.skus) {
+      const step = martPriceStep(s.p);
+      s._step = step;
       s._hay = (s.n + " " + s.g).toLowerCase();
       s._prof = s.p - s.c;
       s._pct = s._prof / s.c;
       s._sumBuy = s.buy.reduce((a, b) => a + b, 0);
-      s._canRaise = s.el <= 2.2;
       s._strict = s.el >= 3.0;
-      s._recP = s._canRaise ? roundMartPrice(s.p * 1.04) : s.p;
-      s._redP = roundMartPrice(s.p * 0.90);
+
+      // Compute exact legal stepped price that can ACTUALLY be clicked in-game:
+      // - el <= 1.8 (weight = 0 in martPriceIndex -> 0% storewide traffic penalty!): raise up to best step within safe cap (+10% dry / +5% short-life) keeping >=85% SKU demand
+      // - 1.8 < el <= 2.2 (small index weight): only raise exact integer steps that stay <= +4%
+      // - el > 2.2: keep base price!
+      let recSteps = 0;
+      if (s.el <= 1.8) {
+        const maxPct = s.life <= 7 ? 0.05 : 0.10;
+        let bestProf = s._prof;
+        for (let k = 1; k <= 6; k++) {
+          const pk = s.p + k * step, chg = (pk - s.p) / s.p;
+          if (chg > maxPct + 1e-9) break;
+          const keep = Math.exp(-s.el * chg);
+          if (keep < 0.85) break;
+          const profk = (pk - s.c) * keep;
+          if (profk > bestProf * 1.01) { bestProf = profk; recSteps = k; }
+        }
+      } else if (s.el <= 2.2) {
+        recSteps = Math.floor((s.p * 1.04 + 1e-6 - s.p) / step);
+      }
+
+      s._recSteps = recSteps;
+      s._canRaise = recSteps > 0;
+      s._recP = s.p + recSteps * step;
+      s._recDiff = s._recP - s.p;
+      s._redP = roundRedTagPrice(s.p * 0.90);
       s._recProf = s._recP - s.c;
       s._recPctTxt = Math.round((s._recProf / s.c) * 100);
-      s._priceBadge = s._canRaise ? `<span class="pill ok" style="font-size:0.7rem;padding:1px 6px">+4% · gốc ${vnd(s.p)}</span>`
-        : s._strict ? '<span class="pill bad" style="font-size:0.7rem;padding:1px 6px">Giữ giá gốc</span>'
-          : '<span class="pill" style="font-size:0.7rem;padding:1px 6px">Bán đúng giá</span>';
+      if (s._canRaise) {
+        s._priceBadge = `<span class="pill ok" style="font-size:0.7rem;padding:1px 6px">Tăng +${vnd(s._recDiff)}</span>`;
+      } else if (s._strict) {
+        s._priceBadge = '<span class="pill bad" style="font-size:0.7rem;padding:1px 6px">Giữ nguyên giá</span>';
+      } else {
+        s._priceBadge = '<span class="pill" style="font-size:0.7rem;padding:1px 6px">Bán đúng giá gốc</span>';
+      }
       s._topCust = s.buy.map((v, i) => ({ v, n: CUST_NAMES[i] })).sort((a, b) => b.v - a.v).slice(0, 2).filter(x => x.v > 0).map(x => x.n).join(", ");
     }
 
@@ -2283,16 +2382,17 @@
       const buildCost = Math.round(m2 * perM2), buildDays = 7 + Math.floor(m2 / 20);
 
       const fSet = new Set(martState.feats);
-      let styleName = "Cân đối (44% Kệ · 26% Mát · 7% Đông · 23% Rau)", styleTip = "Đẩy đồ uống ra Kệ đôi để chừa Tủ mát cho sữa, trứng, đồ mát.";
+      let styleKey = "balanced", styleName = "Cân đối (44% Kệ · 26% Mát · 7% Đông · 23% Rau)", styleTip = "Đẩy đồ uống ra Kệ đôi để chừa Tủ mát cho sữa, trứng, đồ mát.";
       if ((fSet.has("khu_van_phong") || fSet.has("gan_truong")) && !fSet.has("gan_cho") && !fSet.has("khu_dan_cu")) {
-        styleName = "Văn phòng / Trường (62% Kệ · 28% Mát · 10% Đông · 0% Rau)"; styleTip = "Cắt hẳn Sạp rau khỏi lo hỏng; tăng Tủ đông & Đồ uống.";
+        styleKey = "office"; styleName = "Văn phòng / Trường (62% Kệ · 28% Mát · 10% Đông · 0% Rau)"; styleTip = "Cắt hẳn Sạp rau khỏi lo hỏng; tăng Tủ đông & Đồ uống.";
       } else if (fSet.has("gan_cho") || (fSet.has("gan_chua") && !fSet.has("khu_van_phong"))) {
-        styleName = "Chuyên rau củ quả (34% Kệ · 17% Mát · 5% Đông · 44% Rau)"; styleTip = "Sạp rau lớn nên ký HĐ HTX Đồng Xanh (+1 ngày tươi, hoàn 50% hàng hỏng).";
+        styleKey = "veg"; styleName = "Chuyên rau củ quả (34% Kệ · 17% Mát · 5% Đông · 44% Rau)"; styleTip = "Sạp rau lớn nên ký HĐ HTX Đồng Xanh (+1 ngày tươi, hoàn 50% hàng hỏng).";
       } else if (fSet.has("khu_tro") && !fSet.has("gan_cho") && !fSet.has("khu_dan_cu")) {
-        styleName = "Khu trọ tiết kiệm (60% Kệ · 22% Mát · 8% Đông · 10% Rau)"; styleTip = "Dồn mạnh Kệ đôi (~8,3k/ô, 0 điện); hạn chế Tủ mát đắt tiền điện.";
+        styleKey = "budget"; styleName = "Khu trọ tiết kiệm (60% Kệ · 22% Mát · 8% Đông · 10% Rau)"; styleTip = "Dồn mạnh Kệ đôi (~8,3k/ô, 0 điện); hạn chế Tủ mát đắt tiền điện.";
       } else if (fSet.has("pho_di_bo") && !fSet.has("khu_dan_cu")) {
-        styleName = "Tiện lợi nhanh (46% Kệ · 30% Mát · 14% Đông · 10% Rau)"; styleTip = "Ưu tiên kem, nước mát, bánh kẹo ăn liền.";
+        styleKey = "fast"; styleName = "Tiện lợi nhanh (46% Kệ · 30% Mát · 14% Đông · 10% Rau)"; styleTip = "Ưu tiên kem, nước mát, bánh kẹo ăn liền.";
       }
+      martStyleKey = styleKey;
 
       const hrLoads = Array.from({ length: 15 }, (_, h) => pop.reduce((a, p, ci) => a + p * CUST_HRS[ci][h], 0));
       const amAvg = hrLoads.slice(0, 7).reduce((a, b) => a + b, 0) / 7, pmAvg = hrLoads.slice(7).reduce((a, b) => a + b, 0) / 8;
@@ -2303,9 +2403,9 @@
       const staffTip = m2 < 100 ? `<b>1 quầy</b> · Thu ngân tự châm hàng (chưa cần thuê Châm hàng / Bảo vệ).`
         : m2 < 200 ? `<b>1–2 quầy</b> · Thuê thêm <b>Châm hàng</b> (chưa bắt buộc Bảo vệ).`
           : `<b>2–3 quầy</b> · Cần <b>Châm hàng + BẮT BUỘC Bảo vệ</b> mỗi ca.`;
-      const priceTip = avgSens <= 0.92 ? `Khách dễ tính → các món màu xanh cứ mạnh dạn <b>tăng +4%</b>.`
-        : avgSens >= 1.12 ? `Khách hay soi giá → bán <b>đúng giá gợi ý</b>, tập trung hàng bình dân.`
-          : `Khách bình thường → giữ giá món thiết yếu, <b>tăng +4%</b> các món màu xanh.`;
+      const priceTip = avgSens <= 0.92 ? `Khách dễ tính → các món xanh cứ mạnh dạn <b>bấm tăng theo bước đề xuất</b>.`
+        : avgSens >= 1.12 ? `Khách hay soi giá → bán <b>đúng giá gốc</b>, ưu tiên hàng bình dân.`
+          : `Khách bình thường → giữ giá món thiết yếu, <b>tăng 1–2 bước</b> các món màu xanh.`;
 
       const topDemo = pop.map((p, i) => ({ n: CUST_NAMES[i], p: Math.round(p * 100) })).sort((a, b) => b.p - a.p).slice(0, 3);
       const grpTags = Object.entries(grpMult).filter(([, m]) => Math.abs(m - 1) > 0.01).sort((a, b) => b[1] - a[1])
@@ -2324,9 +2424,387 @@
       <div class="plan-cols">
         <div class="plan-col"><h4><span>🔥 Top 10 món nên nhập</span><span class="pill ok">Bán chạy nhất</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">Lãi +${x.s._recPctTxt}%</b></span></div>`).join("")}</div>
         <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giảm 10% trên 4 món này để kéo thêm <b>+10% khách</b> mà vẫn có lãi:</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Đặt ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Đặt +4%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Khách ít để ý giá gốc — đặt sẵn mức dưới để ăn thêm lời:</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>+${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
+        <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Tăng thêm lời</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món khách không nhớ giá — cứ tăng lên mức dưới để ăn thêm lời (không mất khách):</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Gốc ${vnd(x.s.p)} · Tăng +${vnd(x.s._recDiff)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>Lãi +${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
       </div>`;
+      renderMartFloorplan();
       renderSkus();
+    }
+
+    const MART_FIX = {
+      ke:   { name: "Kệ đôi",   short: "Kệ",   w: 5, h: 2, slots: 36, split: true,  area: 2.5, rent: 300000, kwh: 0,   faces: ["front", "back"], bg: "#d9f4e4", bd: "#2c8a56", tx: "#145230" },
+      mat:  { name: "Tủ mát",   short: "Mát",  w: 3, h: 2, slots: 12, split: false, area: 1.5, rent: 800000, kwh: 5,   faces: ["front"],         bg: "#dceeff", bd: "#2868a6", tx: "#16426e" },
+      dong: { name: "Tủ đông",  short: "Đông", w: 4, h: 2, slots: 16, split: false, area: 2.0, rent: 500000, kwh: 4,   faces: ["front", "back"], bg: "#efe3ff", bd: "#7442b3", tx: "#48217a" },
+      sap:  { name: "Sạp rau",  short: "Rau",  w: 4, h: 2, slots: 6,  split: false, area: 2.0, rent: 150000, kwh: 0,   faces: ["front"],         bg: "#ffecd6", bd: "#c96d1a", tx: "#7a3b06" },
+      quay: { name: "Thu ngân", short: "Quầy", w: 4, h: 2, slots: 0,  split: false, area: 0.0, rent: 600000, kwh: 0.6, faces: ["front"],         bg: "#fff3c4", bd: "#b88412", tx: "#6e4b00" }
+    };
+    const MART_STYLE_SHARE = {
+      balanced: { ke: 0.62, mat: 0.16, dong: 0.11, sap: 0.11 },
+      office:   { ke: 0.68, mat: 0.19, dong: 0.13, sap: 0.00 },
+      fast:     { ke: 0.64, mat: 0.18, dong: 0.12, sap: 0.06 },
+      veg:      { ke: 0.54, mat: 0.15, dong: 0.09, sap: 0.22 },
+      budget:   { ke: 0.68, mat: 0.14, dong: 0.10, sap: 0.08 }
+    };
+    let martStyleKey = "balanced";
+
+    // 1:1 exact in-game reachOf(3) & reachOf(2) + martReach (#33542/#33543/#78507/#110759)
+    function evalMartReach(cols, rows, kho, door, items) {
+      const obs = new Uint8Array(cols * rows);
+      const mark = (r) => {
+        for (let y = Math.max(0, r.y); y < Math.min(rows, r.y + r.h); y++)
+          for (let x = Math.max(0, r.x); x < Math.min(cols, r.x + r.w); x++) obs[y * cols + x] = 1;
+      };
+      mark(kho);
+      for (const it of items) mark(it);
+      const stride = cols + 1;
+      const ps = new Int32Array((rows + 1) * stride);
+      for (let y = 0; y < rows; y++)
+        for (let x = 0; x < cols; x++)
+          ps[(y + 1) * stride + (x + 1)] = obs[y * cols + x] + ps[y * stride + (x + 1)] + ps[(y + 1) * stride + x] - ps[y * stride + x];
+      const boxSum = (x, y, k) => ps[(y + k) * stride + (x + k)] - ps[y * stride + (x + k)] - ps[(y + k) * stride + x] + ps[y * stride + x];
+
+      const reachOf = (k) => {
+        const vis = new Uint8Array(cols * rows), reach = new Uint8Array(cols * rows), q = [];
+        const y0 = rows - k;
+        for (let x = door.x; x + k <= door.x + door.w; x++) {
+          if (x >= 0 && y0 >= 0 && x + k <= cols && y0 + k <= rows && boxSum(x, y0, k) === 0) {
+            const idx = y0 * cols + x;
+            if (!vis[idx]) { vis[idx] = 1; q.push(idx); }
+          }
+        }
+        const push = (x, y) => {
+          if (x < 0 || y < 0 || x + k > cols || y + k > rows || boxSum(x, y, k) !== 0) return;
+          const idx = y * cols + x;
+          if (!vis[idx]) { vis[idx] = 1; q.push(idx); }
+        };
+        for (let qi = 0; qi < q.length; qi++) {
+          const idx = q[qi], x = idx % cols, y = (idx - x) / cols;
+          for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) reach[(y + dy) * cols + (x + dx)] = 1;
+          push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+        }
+        return reach;
+      };
+      const reach3 = reachOf(3), reach2 = reachOf(2);
+
+      let overlap = 0;
+      for (let i = 0; i < items.length; i++) {
+        const a = items[i];
+        if (a.x < 0 || a.y < 0 || a.x + a.w > cols || a.y + a.h > rows) overlap++;
+        if (a.x < kho.x + kho.w && a.x + a.w > kho.x && a.y < kho.y + kho.h && a.y + a.h > kho.y) overlap++;
+        if (a.x < door.x + door.w && a.x + a.w > door.x && a.y < door.y + door.h && a.y + a.h > door.y) overlap++;
+        for (let j = i + 1; j < items.length; j++) {
+          const b = items[j];
+          if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) overlap++;
+        }
+      }
+      let khoOk = false;
+      if (kho.y + kho.h < rows) for (let x = kho.x; x < kho.x + kho.w; x++) if (reach2[(kho.y + kho.h) * cols + x]) khoOk = true;
+      if (kho.x - 1 >= 0) for (let y = kho.y; y < kho.y + kho.h; y++) if (reach2[y * cols + (kho.x - 1)]) khoOk = true;
+
+      let blocked = 0;
+      const st = { ke: 0, mat: 0, dong: 0, sap: 0, quay: 0, slots: 0, keSlots: 0, matSlots: 0, dongSlots: 0, sapSlots: 0, keM2: 0, matM2: 0, dongM2: 0, sapM2: 0, m2: 0, rent: 0, kwh: 0 };
+      for (const it of items) {
+        const f = MART_FIX[it.k], r = it.k === "quay" ? reach2 : reach3;
+        let fOpen = false, bOpen = false;
+        if (f.faces.includes("front") && it.y + it.h < rows) {
+          for (let x = it.x; x < it.x + it.w; x++) if (r[(it.y + it.h) * cols + x]) { fOpen = true; break; }
+        }
+        if (f.faces.includes("back") && it.y - 1 >= 0) {
+          for (let x = it.x; x < it.x + it.w; x++) if (r[(it.y - 1) * cols + x]) { bOpen = true; break; }
+        }
+        it.fOpen = fOpen; it.bOpen = bOpen;
+        it.openFaces = (fOpen ? 1 : 0) + (bOpen ? 1 : 0);
+        if (it.openFaces === 0) blocked++;
+        it.openSlots = it.openFaces === 0 ? 0 : (f.split ? Math.round(f.slots * it.openFaces / f.faces.length) : f.slots);
+        it.openM2 = it.openFaces === 0 ? 0 : (f.split ? f.area * it.openFaces / f.faces.length : f.area);
+        st[it.k]++; st.slots += it.openSlots; st.m2 += it.openM2; st.kwh += f.kwh;
+        if (it.k !== "quay") { st[it.k + "Slots"] += it.openSlots; st[it.k + "M2"] += it.openM2; }
+        st.rent += (it.k === "quay" && st.quay === 1) ? 0 : f.rent;
+      }
+      st.elecMo = Math.round(st.kwh * 2500 * 30);
+      st.totalMo = st.rent + st.elecMo;
+      st.perSlot = st.slots ? Math.round(st.totalMo / st.slots) : 0;
+      return { overlap, khoOk, blocked, st };
+    }
+
+    function buildMartFloorplan(area, style) {
+      const halfH = Math.max(5, Math.min(16, Math.round(Math.sqrt(area / 2))));
+      const rows = halfH * 2, cols = Math.max(rows, Math.round((area / halfH) * 2));
+      const khoCells = Math.round(Math.max(8, area * 0.1) * 4);
+      const kh = Math.max(4, Math.round(Math.sqrt(khoCells / 1.25)));
+      const kw = Math.max(4, Math.ceil(khoCells / kh));
+      const kho = { x: cols - kw, y: 0, w: kw, h: kh };
+      const door = { x: 1, y: rows - 3, w: area >= 300 ? 6 : 4, h: 3 };
+      const counters = Math.max(area < 100 ? 1 : 2, Math.min(8, Math.floor(area / 65)));
+
+      const needM2 = 0.3 * Math.max(0, area - 15), capM2 = needM2 * 1.101;
+      const sh = MART_STYLE_SHARE[style] || MART_STYLE_SHARE.balanced;
+      const capMat = Math.max(1, Math.ceil((capM2 * sh.mat) / 1.5));
+      const capDong = Math.max(1, Math.ceil((capM2 * sh.dong) / 2.0));
+      const targetSap = sh.sap > 0 ? Math.max(1, Math.round((needM2 * 1.05 * sh.sap) / 2.0)) : 0;
+      const targetMat = Math.max(1, Math.round((needM2 * 1.02 * sh.mat) / 1.5));
+      const targetDong = Math.max(1, Math.round((needM2 * 1.05 * sh.dong) / 2.0));
+
+      const hwX = 3; // Exact 3-tile (1.5m) vertical highway at x = 0..2 -> guarantees reachOf(3) reaches ALL bands!
+      const bands = [0];
+      for (let y = 5; y + 2 <= rows - 3; y += 5) bands.push(y);
+      const lastB = bands[bands.length - 1];
+      const hasBotStd = (rows - 2) - (lastB + 2) >= 3;
+      const canB2b = lastB >= 5 && (rows - 2) - (lastB + 4) >= 3;
+      const bandPlans = [{ b2b: null, hasBot: hasBotStd }];
+      if (canB2b) bandPlans.push({ b2b: lastB, hasBot: true });
+
+      let best = null;
+      for (const plan of bandPlans) {
+        for (const dMat of [0, 1]) {
+          for (const dDong of [0, 1]) {
+            for (const topMatSkip of (area <= 80 ? [0, 1] : [0])) {
+              const wantSap = targetSap;
+              const wantMat = Math.min(capMat, targetMat + dMat);
+              const wantDong = Math.min(capDong, targetDong + dDong);
+              const items = [];
+              const occ = (x, y, w, h) => {
+                if (x < 0 || y < 0 || x + w > cols || y + h > rows) return true;
+                if (x < kho.x + kho.w && x + w > kho.x && y < kho.y + kho.h && y + h > kho.y) return true;
+                if (x < door.x + door.w && x + w > door.x && y < door.y + door.h && y + h > door.y) return true;
+                for (const it of items) if (x < it.x + it.w && x + w > it.x && y < it.y + it.h && y + h > it.y) return true;
+                return false;
+              };
+              const add = (k, x, y) => { const f = MART_FIX[k]; if (occ(x, y, f.w, f.h)) return false; items.push({ k, x, y, w: f.w, h: f.h }); return true; };
+
+              let pSap = 0, pMat = 0, pDong = 0;
+              const packDown = (W, rS, rM, rD) => {
+                let bestRow = null;
+                for (let s = 0; s <= Math.min(rS, Math.floor(W / 4)); s++) {
+                  for (let m = 0; m <= Math.min(rM, Math.floor((W - s * 4) / 3)); m++) {
+                    for (let d = 0; d <= Math.min(rD, Math.floor((W - s * 4 - m * 3) / 4)); d++) {
+                      const rem = W - s * 4 - m * 3 - d * 4, k = Math.floor(rem / 5), left = rem - k * 5;
+                      const used = s * 4 + m * 3 + d * 4 + k * 5;
+                      const sc = s * 600 + m * 650 + d * 420 + k * 340 + used * 6 - left * 2;
+                      if (!bestRow || sc > bestRow.sc) bestRow = { s, m, d, k, sc };
+                    }
+                  }
+                }
+                const out = [];
+                for (let i = 0; i < bestRow.s; i++) out.push("sap");
+                for (let i = 0; i < bestRow.m; i++) out.push("mat");
+                for (let i = 0; i < bestRow.d; i++) out.push("dong");
+                for (let i = 0; i < bestRow.k; i++) out.push("ke");
+                return out;
+              };
+              const packUp = (W, rD) => {
+                let bestRow = null;
+                for (let d = 0; d <= Math.min(rD, Math.floor(W / 4)); d++) {
+                  const k = Math.floor((W - d * 4) / 5), used = d * 4 + k * 5;
+                  const sc = d * 550 + k * 360 + used * 8;
+                  if (!bestRow || sc > bestRow.sc) bestRow = { d, k, sc };
+                }
+                const out = [];
+                for (let i = 0; i < bestRow.d; i++) out.push("dong");
+                for (let i = 0; i < bestRow.k; i++) out.push("ke");
+                return out;
+              };
+
+              // 1. Bottom wall first (Tủ đông keeps 16/16 baskets on 1 face; fill rest with 0-elec Kệ 18!)
+              if (plan.hasBot) {
+                const botY = rows - 2, botArr = packUp(cols - (door.x + door.w), wantDong - pDong);
+                let bx = cols - botArr.reduce((s, k) => s + MART_FIX[k].w, 0);
+                for (const k of botArr) if (add(k, bx, botY)) { bx += MART_FIX[k].w; if (k === "dong") pDong++; }
+              }
+
+              // 2. Top wall flush against kho (x = 0 .. kho.x - 1)
+              const topArr = packDown(kho.x, wantSap - pSap, Math.max(0, wantMat - pMat - topMatSkip), wantDong - pDong);
+              let tx = 0;
+              for (const k of topArr) if (add(k, tx, 0)) { tx += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+
+              // 3. Checkouts
+              const midBands = bands.slice(1), frontBandY = midBands[midBands.length - 1];
+              let frontQuayEndX = hwX, underKhoQuayLeftX = cols;
+              const quayUnderKho = (midBands.length === 1 && !plan.b2b && kho.h + 2 <= rows - 3);
+              if (quayUnderKho) {
+                let qx = cols - 4;
+                for (let i = 0; i < counters; i++) {
+                  const clearBelow = !plan.hasBot || (kho.h + 2 + 2 <= rows - 2);
+                  if (clearBelow && qx >= hwX + 5 && add("quay", qx, kho.h)) { underKhoQuayLeftX = qx; qx -= 4; }
+                  else if (add("quay", frontQuayEndX, frontBandY)) { frontQuayEndX += 4; }
+                }
+              } else {
+                const qy = (plan.b2b === frontBandY) ? frontBandY + 2 : frontBandY;
+                let qx = hwX;
+                for (let i = 0; i < counters; i++) if (qx + 4 <= cols && add("quay", qx, qy)) { qx += 4; frontQuayEndX = qx; }
+              }
+
+              // Extra under-kho row on large rooms if non-colliding
+              const b2bCollidesKho = plan.b2b !== null && kho.h >= plan.b2b && kho.h < plan.b2b + 4;
+              if (!quayUnderKho && !b2bCollidesKho && kho.h + 5 <= rows) {
+                const nextB = midBands.find(b => b >= kho.h);
+                if (nextB === undefined || nextB >= kho.h + 5) {
+                  const uArr = packDown(kho.w, wantSap - pSap, wantMat - pMat, wantDong - pDong);
+                  let ux = cols - uArr.reduce((s, k) => s + MART_FIX[k].w, 0);
+                  for (const k of uArr) if (add(k, ux, kho.h)) { ux += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                }
+              }
+
+              // 4. Mid bands (starting at x = hwX = 3)
+              for (const y of midBands) {
+                if (plan.b2b === y) {
+                  const maxUpX = (y < kho.h) ? kho.x : cols;
+                  const upArr = packUp(maxUpX - hwX, wantDong - pDong);
+                  let x = hwX;
+                  for (const k of upArr) if (add(k, x, y)) { x += MART_FIX[k].w; if (k === "dong") pDong++; }
+                  const loArr = packDown(cols - frontQuayEndX, wantSap - pSap, wantMat - pMat, wantDong - pDong);
+                  x = frontQuayEndX;
+                  for (const k of loArr) if (add(k, x, y + 2)) { x += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                } else {
+                  const startX = (y === frontBandY && frontQuayEndX > hwX) ? frontQuayEndX : hwX;
+                  let maxX = cols;
+                  if (y < kho.h) maxX = Math.min(maxX, kho.x);
+                  if (underKhoQuayLeftX < cols && y < kho.h + 2 && y + 2 > kho.h) maxX = Math.min(maxX, underKhoQuayLeftX);
+                  const availW = maxX - startX;
+                  if (availW >= 3) {
+                    let bestMid = null;
+                    for (let k = 0; k <= Math.floor(availW / 5); k++) {
+                      for (let d = 0; d <= Math.min(Math.max(0, wantDong - pDong), Math.floor((availW - k * 5) / 4)); d++) {
+                        const r1 = availW - k * 5 - d * 4;
+                        const maxS = Math.min(Math.max(0, wantSap - pSap), Math.floor(r1 / 4));
+                        for (let s = 0; s <= maxS; s++) {
+                          const r2 = r1 - s * 4, mNeed = Math.max(0, wantMat - pMat);
+                          const maxM = Math.min(mNeed + (r2 >= 3 && area <= 100 ? 1 : 0), Math.floor(r2 / 3));
+                          for (let m = 0; m <= maxM; m++) {
+                            const used = k * 5 + d * 4 + s * 4 + m * 3;
+                            const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
+                            const sl = k * 36 + d * 16 + s * 6 + m * 12;
+                            const hitM = Math.min(m, mNeed), overM = Math.max(0, m - mNeed);
+                            const sc = k * 520 + d * 480 + s * 420 + hitM * 480 + (overM ? (area <= 50 ? 220 : -150) : 0) + m2 * 40 + sl + used * 4;
+                            if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
+                          }
+                        }
+                      }
+                    }
+                    let x = startX;
+                    for (let i = 0; i < bestMid.k; i++) if (add("ke", x, y)) x += 5;
+                    for (let i = 0; i < bestMid.d; i++) if (add("dong", x, y)) { x += 4; pDong++; }
+                    for (let i = 0; i < bestMid.s; i++) if (add("sap", x, y)) { x += 4; pSap++; }
+                    for (let i = 0; i < bestMid.m; i++) if (add("mat", x, y)) { x += 3; pMat++; }
+                  }
+                }
+              }
+
+              const ev = evalMartReach(cols, rows, kho, door, items);
+              if (ev.overlap === 0 && ev.khoOk && ev.blocked === 0) {
+                let app = 0, wSum = 0;
+                for (const k of ["ke", "mat", "dong", "sap"]) {
+                  const w = sh[k]; if (w <= 0) continue; wSum += w;
+                  app += w * Math.min(1.08, Math.pow(ev.st[k + "M2"] / (needM2 * w), 0.8));
+                }
+                const appeal = wSum > 0 ? app / wSum : 1;
+                const trafficMult = Math.pow(appeal, 1.75);
+                const grossEst = (area * 550000 + 10000000) * trafficMult;
+                const obj = (grossEst - ev.st.totalMo) + ev.st.slots * 3500;
+                if (!best || obj > best.obj) {
+                  best = { area, cols, rows, kho, door, bands, b2b: plan.b2b, hasBotWall: plan.hasBot, items, st: ev.st, blocked: 0, needM2, capM2, trafficMult, obj };
+                }
+              }
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function renderMartFloorplan() {
+      const box = $("fpSvgBox");
+      if (!box) return;
+      const fp = buildMartFloorplan(martState.area, martStyleKey);
+      const { cols, rows, kho, door, bands, b2b, hasBotWall, items, st, blocked, capM2, trafficMult } = fp;
+      const cs = cols <= 24 ? 26 : cols <= 32 ? 22 : cols <= 42 ? 18 : 15;
+      const padL = 28, padT = 22, padR = 12, padB = 26;
+      const W = cols * cs, H = rows * cs;
+      const svgW = W + padL + padR, svgH = H + padT + padB;
+
+      // Grid lines (0.5m thin, 1m slightly darker) + meter rulers
+      let gridSvg = "";
+      for (let x = 0; x <= cols; x++) {
+        const px = padL + x * cs, bold = x % 2 === 0;
+        gridSvg += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + H}" stroke="${bold ? "#e6d8c5" : "#f3eadc"}" stroke-width="${bold ? 1 : 0.7}"/>`;
+        if (bold && x > 0 && x < cols && (cols <= 34 || x % 4 === 0)) {
+          gridSvg += `<text x="${px}" y="${padT - 6}" text-anchor="middle" font-size="9" fill="#9a8370">${x / 2}m</text>`;
+        }
+      }
+      for (let y = 0; y <= rows; y++) {
+        const py = padT + y * cs, bold = y % 2 === 0;
+        gridSvg += `<line x1="${padL}" y1="${py}" x2="${padL + W}" y2="${py}" stroke="${bold ? "#e6d8c5" : "#f3eadc"}" stroke-width="${bold ? 1 : 0.7}"/>`;
+        if (bold && y > 0 && y < rows && (rows <= 20 || y % 4 === 0)) {
+          gridSvg += `<text x="${padL - 5}" y="${py + 3}" text-anchor="end" font-size="9" fill="#9a8370">${y / 2}m</text>`;
+        }
+      }
+
+      // Subtle 1.5m corridor labels (horizontal + left 3-tile vertical highway)
+      let aisleSvg = `<rect x="${padL}" y="${padT + 2 * cs}" width="${3 * cs}" height="${(rows - 5) * cs}" fill="#f5efe6" fill-opacity="0.55"/>`;
+      for (const by of bands) {
+        const ay = (b2b === by) ? by + 4 : by + 2;
+        if (ay + 3 <= rows) {
+          aisleSvg += `<text x="${padL + Math.round((cols - kho.w + 3) * cs * 0.5)}" y="${padT + (ay + 1.65) * cs}" text-anchor="middle" font-size="10" fill="#bba792" font-weight="600">↔ Lối đi chuẩn 1,5m (3 ô) ↔</text>`;
+        }
+      }
+
+      // Kho cutout (top-right)
+      const kx = padL + kho.x * cs, ky = padT + kho.y * cs, kwPx = kho.w * cs, khPx = kho.h * cs;
+      const khoSvg = `<rect x="${kx}" y="${ky}" width="${kwPx}" height="${khPx}" rx="4" fill="#e9e2d8" stroke="#8a7866" stroke-width="1.5"/>` +
+        `<text x="${kx + kwPx / 2}" y="${ky + khPx / 2 - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#5e4c3d">📦 KHO</text>` +
+        `<text x="${kx + kwPx / 2}" y="${ky + khPx / 2 + 10}" text-anchor="middle" font-size="9.5" fill="#7d6958">${(kho.w / 2).toFixed(1).replace(".0", "")}×${(kho.h / 2).toFixed(1).replace(".0", "")}m</text>`;
+
+      // Door clearance zone (bottom-left)
+      const dx = padL + door.x * cs, dy = padT + door.y * cs, dwPx = door.w * cs, dhPx = door.h * cs;
+      const doorSvg = `<rect x="${dx}" y="${dy}" width="${dwPx}" height="${dhPx}" fill="#fff3e0" fill-opacity="0.7" stroke="#c87d2e" stroke-width="1.2" stroke-dasharray="4 3"/>` +
+        `<line x1="${dx}" y1="${padT + H}" x2="${dx + dwPx}" y2="${padT + H}" stroke="#237a4b" stroke-width="4"/>` +
+        `<text x="${dx + dwPx / 2}" y="${dy + dhPx / 2 + 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a5b13">Trống 1,5m</text>` +
+        `<text x="${dx + dwPx / 2}" y="${padT + H + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#237a4b">🚪 CỬA VÀO (${door.w / 2}m)</text>`;
+
+      // Fixtures (exact open slots & only open-face triangles)
+      const fixSvg = items.map(it => {
+        const f = MART_FIX[it.k];
+        const rx = padL + it.x * cs + 1.5, ry = padT + it.y * cs + 1.5;
+        const rw = it.w * cs - 3, rh = it.h * cs - 3;
+        const cx = rx + rw / 2, cy = ry + rh / 2;
+        const sl = it.openSlots;
+        const nm = (it.k === "ke" && it.openFaces === 1) ? "Kệ" : f.name;
+        const lbl = rw >= 66 ? `${nm}${sl ? ` (${sl})` : ""}` : `${f.short}${sl ? ` ${sl}` : ""}`;
+        const fs = rw >= 66 ? 10 : 8.5;
+        const fTri = it.fOpen ? `<text x="${cx}" y="${ry + rh - 2}" text-anchor="middle" font-size="7.5" fill="${f.bd}">▾</text>` : "";
+        const bTri = it.bOpen ? `<text x="${cx}" y="${ry + 8}" text-anchor="middle" font-size="7.5" fill="${f.bd}">▴</text>` : "";
+        return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="${f.bg}" stroke="${f.bd}" stroke-width="1.5"/>${bTri}<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${f.tx}">${lbl}</text>${fTri}`;
+      }).join("");
+
+      box.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg">` +
+        `<rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#fffdf9" stroke="#5c422c" stroke-width="2"/>` +
+        `${gridSvg}${aisleSvg}${khoSvg}${doorSvg}${fixSvg}</svg>`;
+
+      $("fpDimLbl").textContent = `(${cols / 2}m × ${rows / 2}m · mỗi ô 0,5m)`;
+      const badge = $("fpBadge");
+      badge.className = `pill ${blocked === 0 ? "ok" : "bad"}`;
+      badge.textContent = blocked === 0 ? "✓ Đạt chuẩn khung 3×3 (1,5m) trong game · Kho mở" : `⚠ ${blocked} tủ bị chắn`;
+
+      const parts = [
+        st.ke ? `<b>${st.ke}</b> Kệ đôi` : "", st.mat ? `<b>${st.mat}</b> Tủ mát` : "",
+        st.dong ? `<b>${st.dong}</b> Tủ đông` : "", st.sap ? `<b>${st.sap}</b> Sạp rau` : "",
+        `<b>${st.quay}</b> Quầy thu ngân`
+      ].filter(Boolean).join(" · ");
+      const slotBreak = [
+        st.keSlots ? `${st.keSlots} Kệ` : "", st.matSlots ? `${st.matSlots} Mát` : "",
+        st.dongSlots ? `${st.dongSlots} Đông` : "", st.sapSlots ? `${st.sapSlots} Rau` : ""
+      ].filter(Boolean).join(" · ");
+      const trPct = Math.round(trafficMult * 100);
+      const trColor = trPct >= 100 ? "var(--green)" : "var(--accent)";
+      const layoutNote = b2b !== null
+        ? "Dùng <b>dãy áp lưng 2 hàng</b> ở giữa + <b>tường dưới</b> + trục dọc trái 1,5m để tối đa diện tích bày!"
+        : hasBotWall
+          ? "Chừa trục dọc trái <b>1,5m (3 ô)</b> từ cửa vào; ép <b>Tủ đông sát tường dưới</b> (giữ đủ 16/16 rổ) & nhồi kín Kệ đôi giữa phòng!"
+          : "Chừa trục dọc trái <b>1,5m (3 ô)</b>; sát tường dưới là hành lang 1,5m của dãy kệ cuối nên để trống.";
+      $("fpStats").innerHTML = `
+        <div class="fp-stat"><b>📦 Thiết bị cần thuê</b><br/>${parts}</div>
+        <div class="fp-stat"><b>🛍️ ${st.slots} ô hàng · <span style="color:${trColor}">Hút khách ${trPct}%</span></b><br/><small style="color:var(--muted)">Bày ${st.m2.toFixed(1).replace(".", ",")} / trần ${capM2.toFixed(1).replace(".", ",")} m² · ${slotBreak}</small></div>
+        <div class="fp-stat"><b>💰 Chi phí kệ + điện: ~${(st.totalMo / 1e6).toFixed(2).replace(".", ",")}tr/tháng</b><br/><small style="color:var(--muted)">Chỉ ~${Math.round(st.perSlot / 1000)}k/ô · Điện ${st.kwh.toFixed(1).replace(".0", "")} kWh/ngày</small></div>
+        <div class="fp-stat"><b>💡 Mẹo xếp đúng sơ đồ</b><br/><small style="color:var(--muted)">${layoutNote}</small></div>`;
     }
 
     function renderSkus() {
