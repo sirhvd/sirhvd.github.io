@@ -956,6 +956,60 @@
         <div id="flOccDetail"></div>
       </div>
 
+      <div class="card" id="flowerTipsCard">
+        <h2>
+          <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm hoa tươi</span>
+          <span style="display:flex;gap:6px;align-items:center">
+            <button class="btn js-tips-all" onclick="toggleCardTipsAll('flowerTipsCard')">📖 Xem hết</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Thu gọn ▴</button>
+          </span>
+        </h2>
+        <div class="tip-tabs">
+          <button class="btn active" onclick="setCardTipTab('flowerTipsCard',0,this)">🎯 Cắm 5★ & Phụ kiện</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',1,this)">💰 Mức giá & Nhân viên</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',2,this)">🌟 Tích xanh & Đơn cưới</button>
+        </div>
+        <div class="tip-body">
+          <div class="tip-pane active" data-t="0">
+            <div class="tip-card">
+              <strong>💐 Công thức chấm 5★ (100 điểm)</strong>
+              • <b>Bó / Hộp / Kệ:</b> Không tụ một cục (<b>20đ</b> — nặng nhất!), Ý nghĩa (<b>15đ</b>), Tông màu (<b>15đ</b>), Rõ mặt hoa (<b>15đ</b>), Dày dặn (<b>10đ</b>), Tươi (<b>10đ</b>), Thoáng (<b>5đ</b>), Lá xanh (<b>5đ</b>), Thiệp/băng rôn chữ (<b>5đ</b>).<br />
+              • <b>Giỏ / Vòng:</b> Ý nghĩa (<b>20đ</b>), Che kín mút (<b>20đ</b>), Tông màu (<b>15đ</b>), Dày dặn (<b>15đ</b>), Lá xanh (<b>10đ</b>), Cân đối (<b>10đ</b>), Tươi (<b>10đ</b>). Luôn kèm <b>hoa phụ + lá</b> và rải đều mặt bông!
+            </div>
+            <div class="tip-card">
+              <strong>🎀 Phụ kiện cài lãi ×3–×5 & Hoa sợ lạnh</strong>
+              • <b>Phụ kiện máy in tiền:</b> Thiệp nhỏ (1k→<b>5k</b>, ×5), Ngọc trai / Bướm / Bông lúa / Cành thông / Tim gỗ (2k→<b>8k</b>, ×4), Lá dương xỉ (1,5k→<b>5k</b>), Dây đèn / Vương miện (8k→<b>25k</b>), Socola (12k→<b>35k</b>), Gấu bông (15k→<b>40k</b>).<br />
+              • <b>7 loại hoa sợ lạnh</b> (<i>Lan dendro, Hồng môn, Thiên điểu, Lan hồ điệp, Sen, Trạng nguyên, Lan vũ nữ</i>): <b>để ngoài tủ mát</b> — bỏ tủ không giữ thêm ngày nào!
+            </div>
+          </div>
+          <div class="tip-pane" data-t="1">
+            <div class="tip-card">
+              <strong>🏷️ Chọn mức giá tiệm "Vừa" là hời nhất</strong>
+              • <b>Bình dân:</b> biên lãi <b>×1,8</b> (điểm chuẩn +0).<br />
+              • <b>Vừa:</b> biên lãi <b>×2,2</b> mà điểm chuẩn vẫn <b>+0</b> → lời hơn hẳn Bình dân mà không bị khách khắt khe hơn!<br />
+              • <b>Sang:</b> biên lãi <b>×2,4</b> (chỉ nhỉnh hơn Vừa một chút) nhưng bị <b>siết thêm +8 điểm</b> → chỉ nên lên Sang khi tay nghề & dàn hoa đã vững.
+            </div>
+            <div class="tip-card">
+              <strong>👷 Tuyển nhân viên & Tránh tật rút ruột 8%</strong>
+              • <b>Nên tuyển:</b> NV tăng <b>+7% khách & +25% kiên nhẫn chờ</b> (lương chỉ +10%), hoặc NV tăng <b>+3% biên giá</b> / không tự nghỉ việc.<br />
+              • <b>Tránh tuyệt đối:</b> Tật <b>Ăn bớt</b> ở tiệm hoa rút ruột tới <b>8% tiền bán</b> (nặng gấp 20 lần siêu thị!).
+            </div>
+          </div>
+          <div class="tip-pane" data-t="2">
+            <div class="tip-card">
+              <strong>📱 Mốc Tích xanh Mạng xã hội</strong>
+              • Đạt <b>20.000 follow:</b> mở <b>Tích xanh</b> → kéo thêm <b>+10% khách vãng lai</b>, tối đa <b>10 đơn lớn</b>, gọi KOL nhanh hơn (×0,8).<br />
+              • Đạt <b>50.000 → 1.000.000 follow:</b> khách vãng lai tăng dần <b>+15% → +27%</b>, nhận tối đa tới <b>14 đơn lớn</b>.
+            </div>
+            <div class="tip-card">
+              <strong>💍 Đơn cưới lớn & Thuê xe cưới</strong>
+              • Đạt <b>80 tiếng vang</b> mở khoá các đơn cưới giá trị cao (biên lãi dày).<br />
+              • Có <b>xe sang</b> cho thuê cưới kiếm thêm <b>1,5 triệu/chuyến</b> (SUV 800k, Sedan/MPV 600k, Hatchback 400k); đơn nhà giàu thuê xe ngoài có thể tới 15 triệu.
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <h2>
           <span>💐 Danh sách 48 loài hoa & quy tắc bảo quản</span>
@@ -991,32 +1045,71 @@
 
     <!-- ================= TAB 3: TIỆM LAN & CÂY CẢNH ================= -->
     <section id="tab-orchid" class="tab-pane">
-      <div class="card">
-        <h2><span>⚡ Luật & con số quan trọng nhất khi mở Tiệm lan, cây cảnh</span></h2>
-        <div class="tips-grid">
-          <div class="tip-card">
-            <strong>📍 Mặt bằng & Sức chứa</strong>
-            • Khu <b>văn phòng, mặt tiền, có chỗ đậu xe</b> đông & chịu chi nhất.<br />
-            • <b>Kho cây:</b> 2,2 cây/m² (22–220 cây; khay 10 cành = 3 chỗ; hoa lụa nằm chung kho).<br />
-            • <b>Kệ trưng:</b> 1 chậu / 2,5 m² (5–36 chậu; bình hoa lụa dáng rộng chiếm 2 chỗ).
+      <div class="card" id="orchidTipsCard">
+        <h2>
+          <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm lan, cây cảnh & Hoa lụa</span>
+          <span style="display:flex;gap:6px;align-items:center">
+            <button class="btn js-tips-all" onclick="toggleCardTipsAll('orchidTipsCard')">📖 Xem hết</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('orchidTipsCard')">Thu gọn ▴</button>
+          </span>
+        </h2>
+        <div class="tip-tabs">
+          <button class="btn active" onclick="setCardTipTab('orchidTipsCard',0,this)">📍 Mặt bằng, Mùa & Kho</button>
+          <button class="btn" onclick="setCardTipTab('orchidTipsCard',1,this)">🪴 Ghép 5★ & Màu lan</button>
+          <button class="btn" onclick="setCardTipTab('orchidTipsCard',2,this)">🏺 Chậu Quảng Châu & Vựa Đà Lạt</button>
+          <button class="btn" onclick="setCardTipTab('orchidTipsCard',3,this)">🌙 Ghép đêm, Thuê cây & Hoa lụa</button>
+        </div>
+        <div class="tip-body">
+          <div class="tip-pane active" data-t="0">
+            <div class="tip-card">
+              <strong>📍 Mặt bằng, Sức chứa & Di chuyển</strong>
+              • <b>Văn phòng, mặt tiền, có chỗ đậu xe</b> đông & chịu chi nhất.<br />
+              • <b>Kho cây:</b> 2,2 cây/m² (22–220; khay 10 cành = 3 chỗ; chung kho hoa lụa). <b>Kệ trưng:</b> 1 chậu/2,5 m² (5–36; bình lụa rộng = 2 chỗ).<br />
+              • Sang tiệm lan tốn <b>3 phút/km + 5 phút gửi xe</b> (GSM chờ +6 phút). Ở tiệm lan mà NV báo <b>đơn lớn ở tiệm hoa → về không kịp là huỷ!</b>
+            </div>
+            <div class="tip-card">
+              <strong>📅 Mùa bán chạy & Tốc độ nở</strong>
+              • <b>Tháng Chạp</b> đông nhất năm (chuộng <b>tím đỏ & vàng</b>). Tuần trước <b>20/10, 8/3, 20/11</b> lan mini vọt <b>×3,5 lần</b>. <b>Tháng 7 âm</b> vắng hẳn.<br />
+              • <b>Miền Bắc T12–T2</b> trời rét lan nở chậm; <b>T5–T8</b> nở nhanh. Lan rụng hết bông bị bỏ; cây xanh (Kim tiền, Lưỡi hổ, Phát tài) <b>không phải canh nở</b>.
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>📅 Mùa bán chạy & Màu hot</strong>
-            • <b>Tháng Chạp</b> đông nhất năm: khách hỏi lan gấp nhiều lần, chuộng <b>tím đỏ & vàng</b>.<br />
-            • <b>Tuần trước 20/10, 8/3, 20/11:</b> bán mạnh chậu lan mini để bàn.<br />
-            • <b>Tháng 7 âm:</b> kiêng khai trương & về nhà mới nên vắng hẳn.
+          <div class="tip-pane" data-t="1">
+            <div class="tip-card">
+              <strong>⭐ Điểm ghép 5★ & Trick lách "Cân đối"</strong>
+              • <b>Chậu thường (100đ):</b> Dáng rõ thế (<b>25đ</b>), Mặt hoa ra trước (<b>20đ</b>), <b>Độ nở 70–95%</b> (<b>20đ</b>; hết nụ 16đ; <b>&lt;50% = 0đ</b>), Cân đối (<b>15đ</b>), <b>Lót lá Nhiều</b> (<b>10đ</b> — Ít chỉ 4đ, Vừa 8đ), Đúng màu (<b>10đ</b>).<br />
+              • <b>Mẹo lách Cân đối:</b> Khi kho chỉ còn cành nở lệch nhau, cắm thế <b>Thác một bên</b> hoặc <b>Bậc thang</b> (2 thế này <b>không chấm lỗi Cân đối</b>!). Chậu vòm phối theo từng mảng nhiều chùm, tránh chèn 1 chùm lạc màu.
+            </div>
+            <div class="tip-card">
+              <strong>🎨 Giá trị theo Màu lan & Lan mini</strong>
+              • <b>Màu lời nhất:</b> <b>Vàng (×1,25)</b> &gt; Trắng đốm tím (<b>×1,2</b>) &gt; Đỏ/Tím đỏ (<b>×1,15</b>) &gt; Hồng (<b>×1,1</b>) &gt; Trắng/Tím (<b>×1,0</b>).<br />
+              • <b>Chậu lan mini để bàn:</b> Mạnh nhất ở <b>Gần trường (×1,5)</b> và <b>Văn phòng / Khu trọ / Hẻm (×1,3)</b>. Luôn chọn <b>cành đứng dài, nở 70–95%</b> (cành rủ bị chê).
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>🌡️ Tốc độ nở & Hỏng cây</strong>
-            • <b>Miền Bắc tháng 12–2</b> trời rét lan nở chậm; <b>tháng 5–8</b> nở nhanh.<br />
-            • Lan nở hết giữ đẹp một thời gian rồi rụng dần mỗi đêm; rụng hết bông bị vứt khỏi kho.<br />
-            • Cây xanh khai trương (Kim tiền, Lưỡi hổ, Phát tài) <b>không phải canh nở</b>.
+          <div class="tip-pane" data-t="2">
+            <div class="tip-card">
+              <strong>🏺 Mẹo Chậu đẹp Quảng Châu</strong>
+              • <b>Bày sẵn chậu đẹp trên kệ</b> (chưa giữ cho đơn) kéo thêm khách & giúp khách chịu chi hơn cho <b>mọi chậu trong tiệm</b> (chậu vòm tính bằng 2 chậu).<br />
+              • <b>Chọn đúng khách:</b> <i>Chủ shop, Spa, Soái ca</i> trả đủ <b>100%</b> giá chậu đẹp; <i>Văn phòng</i> trả ~2/3; <i>Phụ huynh, Cô giáo</i> hầu như <b>không chịu trả thêm</b> → đừng ghép chậu sang cho nhóm này.<br />
+              • Cước chành Quảng Châu Bắc/Trung/Nam: <b>3 / 5 / 6 đêm</b> — luôn rẻ hơn Sốp pi kể cả lúc sale.
+            </div>
+            <div class="tip-card">
+              <strong>🚛 Vựa lan Đà Lạt & Canh nở trên xe</strong>
+              • Đi Đà Lạt gặp <b>chú Tám chủ vựa</b> 1 lần để lấy số → từ đó gọi đặt giá vựa từ xa (rẻ hơn hẳn Gian lan chợ hoa).<br />
+              • Xe chở về mất <b>1 / 2 / 3 đêm</b> (4k / 7k / 10k mỗi cây tuỳ miền) và <b>lan vẫn tiếp tục nở trên xe</b> → chọn cây còn nụ vừa đủ để về tới nơi nở đẹp <b>70–95%</b>.
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>🚗 Di chuyển & Đơn lớn</strong>
-            • Sang tiệm lan tốn <b>3 phút/km + 5 phút gửi xe</b> (đi GSM chờ thêm 6 phút).<br />
-            • Khi ở tiệm lan, nhân viên gọi báo khách sộp / đơn lớn ở tiệm hoa → <b>về không kịp là đơn huỷ!</b><br />
-            • Tiệm lan có sổ riêng nhưng <b>chung két</b>.
+          <div class="tip-pane" data-t="3">
+            <div class="tip-card">
+              <strong>🌙 Ghép đêm, Thợ ghép & Cho thuê cây</strong>
+              • <b>Ghép đêm (từ 22h):</b> Không chạy giờ ban ngày, bấm là xong ngay → dồn chậu vòm 20/30 cành & HĐ lớn sang ghép đêm để ban ngày rảnh đứng quầy (<b>chủ đứng quầy khách không mặc cả</b>!).<br />
+              • Bật <b>Để chủ ghép</b> ở khay lan xịn để thợ đại trà (thường chỉ ra 3★) không lấy làm phí cành.<br />
+              • <b>Cho thuê cây:</b> <b>Lưỡi hổ</b> bền nhất (nhàn nhất), <b>Phát tài</b> xuống nhanh nhất, <b>Lan lễ tân</b> 3 tuần đổi chậu nhưng tiền thuê cao nhất (giữ tiền két chăm hàng tuần khỏi bị huỷ HĐ).
+            </div>
+            <div class="tip-card">
+              <strong>🌺 Mẹo bán Hoa Lụa lời nhất</strong>
+              • <b>Học nghề cô Diệp càng sớm càng tốt</b> (buổi sáng ở gần TTTM): trước khi học, bình đẹp mấy giá gợi ý cũng chỉ tính ngang <b>bình 3★</b>!<br />
+              • Hoa lụa <b>có bão hoà quanh tiệm</b> (bán dồn dập khách sẽ thưa dần, nghỉ một thời gian lại đông) → ưu tiên xả mạnh dịp <b>Tết (+10đ)</b>, <b>Noel / 20-10 / 8-3 (+8đ)</b>, <b>Vu Lan (+6đ)</b>.
+            </div>
           </div>
         </div>
       </div>
@@ -1117,65 +1210,91 @@
             <div class="tip-card">
               <strong>📐 Ép tường, Nối dãy & Lối đi</strong>
               • <b>Tủ 1 mặt → ép sát 3 tường:</b> Tủ mát đứng, Sạp rau củ, Quầy thu ngân.<br />
-              • <b>Tủ 2 mặt → đặt giữa phòng:</b> Kệ đôi (36 ô) & Tủ đông nằm (16 rổ). Ép tường hay áp lưng sẽ <b>mất nửa số ô</b>.<br />
-              • <b>Đấu đầu (nối cạnh ngắn 1 m)</b> nhiều kệ thành dãy dài. Lối chính cần <b>3 ô (1,5 m)</b>, nhưng lối phụ bên hông / đầu dãy chỉ cần <b>2 ô (1,0 m)</b> → nhét thêm nhiều kệ!
+              • <b>Tủ 2 mặt → đặt giữa phòng:</b> Kệ đôi (36 ô) & Tủ đông nằm (16 rổ). Ép tường hay áp lưng sẽ <b>mất
+                nửa số ô</b>.<br />
+              • <b>Đấu đầu (nối cạnh ngắn 1 m)</b> nhiều kệ thành dãy dài. Lối chính cần <b>3 ô (1,5 m)</b>, nhưng lối
+              phụ bên hông / đầu dãy chỉ cần <b>2 ô (1,0 m)</b> → nhét thêm nhiều kệ!
             </div>
             <div class="tip-card">
               <strong>💡 Xếp hàng & Chi phí mặt bằng</strong>
-              • <b>Không có điểm tầm mắt hay gần cửa:</b> ô trên/dưới, gần cửa hay cuối phòng bán <b>như nhau 100%</b>.<br />
-              • <b>Đẩy đồ uống ra Kệ đôi</b> (~8,3k/ô, 0 điện) để dành trọn 12 ô Tủ mát (~67k/ô + điện) cho sữa, trứng, đồ mát. Chia <b>2–3 ô</b> cho món bán cực chạy & món to.<br />
-              • Tiền dựng <b>2,3–4,5 triệu/m²</b> (miễn thuê <b>7 + m²/20</b> ngày thợ làm). Mở <b>7:00–22:00</b>; tránh tuyệt đối <b>Trong hẻm (−35% khách)</b>!
+              • <b>Không có điểm tầm mắt hay gần cửa:</b> ô trên/dưới, gần cửa hay cuối phòng bán <b>như nhau
+                100%</b>.<br />
+              • <b>Đẩy đồ uống ra Kệ đôi</b> (~8,3k/ô, 0 điện) để dành trọn 12 ô Tủ mát (~67k/ô + điện) cho sữa, trứng,
+              đồ mát. Chia <b>2–3 ô</b> cho món bán cực chạy & món to.<br />
+              • Tiền dựng <b>2,3–4,5 triệu/m²</b> (miễn thuê <b>7 + m²/20</b> ngày thợ làm). Mở <b>7:00–22:00</b>; tránh
+              tuyệt đối <b>Trong hẻm (−35% khách)</b>!
             </div>
           </div>
           <div class="tip-pane" data-t="1">
             <div class="tip-card">
               <strong>🏷️ Ngưỡng giá vàng (−2% đến +4%)</strong>
-              • Siêu thị <b>không chấm sao</b> — khách tăng nhờ <b>đủ hàng (không trống ô)</b> & <b>không đội giá</b>.<br />
-              • Để giá rẻ hơn gợi ý từ <b>2% trở lên</b> bắt đầu hút mạnh thêm khách; đội giá vượt <b>+4%</b> bắt đầu <b>mất khách</b>.<br />
-              • Món <b>⚠ Khách nhớ giá</b> giữ sát giá gợi ý; món <b>Dễ lời</b> (bánh kẹo, snack, hoá phẩm) có thể để nhỉnh <b>+3% đến +4%</b>.
+              • Siêu thị <b>không chấm sao</b> — khách tăng nhờ <b>đủ hàng (không trống ô)</b> & <b>không đội
+                giá</b>.<br />
+              • Để giá rẻ hơn gợi ý từ <b>2% trở lên</b> bắt đầu hút mạnh thêm khách; đội giá vượt <b>+4%</b> bắt đầu
+              <b>mất khách</b>.<br />
+              • Món <b>⚠ Khách nhớ giá</b> giữ sát giá gợi ý; món <b>Dễ lời</b> (bánh kẹo, snack, hoá phẩm) có thể để
+              nhỉnh <b>+3% đến +4%</b>.
             </div>
             <div class="tip-card">
               <strong>🔴 Mồi thẻ đỏ & 🟡 Xả cận date 17:00</strong>
-              • <b>Thẻ đỏ (tối đa 8 món):</b> món gắn thẻ tăng sức mua <b>×1,2</b> và kéo thêm tối đa <b>+10% khách vãng lai</b>. Chỉ cần giảm <b>10%</b> cho 3–4 món nhớ giá bán chạy (vẫn còn lời) là ăn trọn trần +10% khách!<br />
-              • <b>Nhãn vàng cận date:</b> có tác dụng từ <b>17:00</b> cho hàng còn <b>≤ 1 ngày</b>, xả <b>30%</b> khách vét tới <b>95%</b>. Nếu chưa có Quản lý, nhớ vào xả trước 17h!
+              • <b>Thẻ đỏ (tối đa 8 món):</b> món gắn thẻ tăng sức mua <b>×1,2</b> và kéo thêm tối đa <b>+10% khách vãng
+                lai</b>. Chỉ cần giảm <b>10%</b> cho 3–4 món nhớ giá bán chạy (vẫn còn lời) là ăn trọn trần +10%
+              khách!<br />
+              • <b>Nhãn vàng cận date:</b> có tác dụng từ <b>17:00</b> cho hàng còn <b>≤ 1 ngày</b>, xả <b>30%</b> khách
+              vét tới <b>95%</b>. Nếu chưa có Quản lý, nhớ vào xả trước 17h!
             </div>
           </div>
           <div class="tip-pane" data-t="2">
             <div class="tip-card">
               <strong>👷 Quy mô nhân sự & Đứng quầy miễn phí</strong>
-              • Dưới <b>100 m²</b>: thu ngân tự châm hàng (giữ 1 quầy, chưa cần thuê Châm hàng). Từ <b>200 m²</b>: <b>bắt buộc có Bảo vệ</b> mỗi ca (thiếu tụt hài lòng). Khách chờ quầy tối đa <b>12 phút</b>.<br />
-              • <b>Trick Đứng quầy đổi người:</b> Khi mọi quầy đã có thu ngân, bấm <b>Đứng quầy</b> thay 1 người → họ tự đi châm hàng giúp không tốn lương (màn sơ đồ giờ chạy ×2, đứng quầy có khách giờ chạy chậm lại).
+              • Dưới <b>100 m²</b>: thu ngân tự châm hàng (giữ 1 quầy, chưa cần thuê Châm hàng). Từ <b>200 m²</b>:
+              <b>bắt buộc có Bảo vệ</b> mỗi ca (thiếu tụt hài lòng). Khách chờ quầy tối đa <b>12 phút</b>.<br />
+              • <b>Trick Đứng quầy đổi người:</b> Khi mọi quầy đã có thu ngân, bấm <b>Đứng quầy</b> thay 1 người → họ tự
+              đi châm hàng giúp không tốn lương (màn sơ đồ giờ chạy ×2, đứng quầy có khách giờ chạy chậm lại).
             </div>
             <div class="tip-card">
               <strong>⭐ Tuyển người, Chia ca & Luật Quản lý 7 ngày</strong>
-              • <b>Chia ca (7h–14h / 14h–22h):</b> Dân cư/Chợ đông đều cả 2 ca; Khu trọ/Trường/Văn phòng dồn người cho <b>ca chiều</b> để tiết kiệm lương sáng.<br />
-              • <b>Nên tuyển:</b> Thu ngân <i>Nhanh tay</i> (quét nhanh +20%, lương chỉ +5%). <b>Tránh tuyệt đối:</b> <i>Tắt mắt / Ăn bớt</i> (rút ruột <b>0,4% doanh thu/ngày</b> — bán 50tr/ngày mất oan 6tr/tháng!).<br />
-              • <b>Quản lý:</b> tự dán nhãn vàng 30% & tự thay ca ốm. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau tổng kết tháng (dịu tật <i>Gắt gỏng</i> 35 ngày, giữ không đòi tăng lương 10% hay nghỉ).
+              • <b>Chia ca (7h–14h / 14h–22h):</b> Dân cư/Chợ đông đều cả 2 ca; Khu trọ/Trường/Văn phòng dồn người cho
+              <b>ca chiều</b> để tiết kiệm lương sáng.<br />
+              • <b>Nên tuyển:</b> Thu ngân <i>Nhanh tay</i> (quét nhanh +20%, lương chỉ +5%). <b>Tránh tuyệt đối:</b>
+              <i>Tắt mắt / Ăn bớt</i> (rút ruột <b>0,4% doanh thu/ngày</b> — bán 50tr/ngày mất oan 6tr/tháng!).<br />
+              • <b>Quản lý:</b> tự dán nhãn vàng 30% & tự thay ca ốm. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau tổng
+              kết tháng (dịu tật <i>Gắt gỏng</i> 35 ngày, giữ không đòi tăng lương 10% hay nghỉ).
             </div>
           </div>
           <div class="tip-pane" data-t="3">
             <div class="tip-card">
               <strong>🛡️ Bảo hiểm HĐ Bên lớn (Hoàn 50% hết hạn)</strong>
-              • Ký HĐ <b>Bên lớn</b> 3 hoặc 6 tháng: chiết khấu <b>2% / 4% / 6%</b>, cho <b>nợ 15 ngày</b>, và hàng hết hạn trên kệ thuộc nhóm ký HĐ được nhận lại & <b>hoàn 50% giá vốn</b> (đại lý lẻ mất trắng 100%).<br />
-              • <b>Tránh phạt:</b> Trả nợ đúng hạn 15 ngày (trễ phạt <b>2%</b> + ngừng giao) & giữ tiến độ nhập đạt <b>≥ 90%</b> trước ngày 20 của kỳ 28 ngày (huỷ HĐ phạt <b>5%</b>). Trả mặt bằng được mua lại hàng còn hạn <b>70%</b> có HĐ (<b>60%</b> không HĐ).
+              • Ký HĐ <b>Bên lớn</b> 3 hoặc 6 tháng: chiết khấu <b>2% / 4% / 6%</b>, cho <b>nợ 15 ngày</b>, và hàng hết
+              hạn trên kệ thuộc nhóm ký HĐ được nhận lại & <b>hoàn 50% giá vốn</b> (đại lý lẻ mất trắng 100%).<br />
+              • <b>Tránh phạt:</b> Trả nợ đúng hạn 15 ngày (trễ phạt <b>2%</b> + ngừng giao) & giữ tiến độ nhập đạt <b>≥
+                90%</b> trước ngày 20 của kỳ 28 ngày (huỷ HĐ phạt <b>5%</b>). Trả mặt bằng được mua lại hàng còn hạn
+              <b>70%</b> có HĐ (<b>60%</b> không HĐ).
             </div>
             <div class="tip-card">
               <strong>🚚 Mẹo chọn Nhà cung cấp & Kho lạnh</strong>
-              • <b>HTX rau sạch Đồng Xanh:</b> nhập đắt hơn Vựa dì Bảy +8% nhưng rau <b>+1 ngày HSD</b>, ít khan ngày bão hơn (80% vs 70%) & ký HĐ được chiết khấu + hoàn 50% hàng hỏng → sạp rau lớn rất nên ký.<br />
-              • <b>Chú ý:</b> Đại lý đông lạnh <i>Bảo Ngân</i> có <b>30% hàng cận date</b>! Kho lạnh chỉ cần thuê khi game báo đầy kho.
+              • <b>HTX rau sạch Đồng Xanh:</b> nhập đắt hơn Vựa dì Bảy +8% nhưng rau <b>+1 ngày HSD</b>, ít khan ngày
+              bão hơn (80% vs 70%) & ký HĐ được chiết khấu + hoàn 50% hàng hỏng → sạp rau lớn rất nên ký.<br />
+              • <b>Chú ý:</b> Đại lý đông lạnh <i>Bảo Ngân</i> có <b>30% hàng cận date</b>! Kho lạnh chỉ cần thuê khi
+              game báo đầy kho.
             </div>
           </div>
           <div class="tip-pane" data-t="4">
             <div class="tip-card">
               <strong>🌦️ Biến động Mùa, Thời tiết & Ôm hàng</strong>
               • <b>Nắng nóng:</b> Đồ uống <b>+10%</b>, Đồ đông <b>+8%</b> (14 món nước giải khát & kem tăng vọt).<br />
-              • <b>Tết (từ rằm tháng Chạp):</b> Rau <b>+30%</b>, Bánh kẹo <b>+9%</b>, Đồ uống & Đồ mát <b>+8%</b>, Đồ khô & Gia vị <b>+6%</b>, Đồ đông <b>+5%</b> → nên ôm sẵn hàng hạn dài trước rằm.<br />
-              • <b>Mưa / Bão:</b> Rau tăng <b>+7%</b> (mưa), <b>+40%</b> (bão), <b>+18%</b> (sau bão); ngày bão khan nguồn rau <b>50%</b>.
+              • <b>Tết (từ rằm tháng Chạp):</b> Rau <b>+30%</b>, Bánh kẹo <b>+9%</b>, Đồ uống & Đồ mát <b>+8%</b>, Đồ
+              khô & Gia vị <b>+6%</b>, Đồ đông <b>+5%</b> → nên ôm sẵn hàng hạn dài trước rằm.<br />
+              • <b>Mưa / Bão:</b> Rau tăng <b>+7%</b> (mưa), <b>+40%</b> (bão), <b>+18%</b> (sau bão); ngày bão khan
+              nguồn rau <b>50%</b>.
             </div>
             <div class="tip-card">
               <strong>🎯 Độ giàu & Cách dùng cột "Bán chạy nhất với"</strong>
-              • Khách <b>Giàu</b> chi giỏ <b>×1,45</b>, ghé <b>×1,3</b> mà soi giá chỉ <b>×0,6</b> (dễ ăn biên); <b>Khu trọ</b> nhiều khách bình dân (soi giá ×1,6) nên tập trung hàng rẻ, sát giá.<br />
-              • <b>Sức mua thật</b> = <i>Bán chạy nhất với</i> × <i>Khu vực</i> × <i>Mùa</i> × <i>Độ giàu</i>. Chọn khu ở khung <b>🤖 Gợi ý Tự động</b> trên cùng, rồi cuối tuần xem nút <b>Số liệu</b> để cắt mã chậm, dồn ô cho mã hết sớm.
+              • Khách <b>Giàu</b> chi giỏ <b>×1,45</b>, ghé <b>×1,3</b> mà soi giá chỉ <b>×0,6</b> (dễ ăn biên); <b>Khu
+                trọ</b> nhiều khách bình dân (soi giá ×1,6) nên tập trung hàng rẻ, sát giá.<br />
+              • <b>Sức mua thật</b> = <i>Bán chạy nhất với</i> × <i>Khu vực</i> × <i>Mùa</i> × <i>Độ giàu</i>. Chọn khu
+              ở khung <b>🤖 Gợi ý Tự động</b> trên cùng, rồi cuối tuần xem nút <b>Số liệu</b> để cắt mã chậm, dồn ô cho
+              mã hết sớm.
             </div>
           </div>
         </div>
@@ -1840,8 +1959,8 @@
     try {
       const sv = JSON.parse(localStorage.getItem(MART_STORE_KEY) || "null");
       if (sv && Array.isArray(sv.feats)) martState = { ...martState, ...sv };
-    } catch (e) {}
-    function saveMartState() { try { localStorage.setItem(MART_STORE_KEY, JSON.stringify(martState)); } catch (e) {} }
+    } catch (e) { }
+    function saveMartState() { try { localStorage.setItem(MART_STORE_KEY, JSON.stringify(martState)); } catch (e) { } }
 
     let currentSkuScores = new Map();
 
@@ -2037,6 +2156,39 @@
       renderSkus();
     }
 
+    function setCardTipTab(cid, idx, btn) {
+      const card = document.getElementById(cid);
+      if (!card) return;
+      card.classList.remove("tips-all", "tips-collapsed");
+      const allBtn = card.querySelector && card.querySelector(".js-tips-all");
+      const colBtn = card.querySelector && card.querySelector(".js-tips-col");
+      if (allBtn) allBtn.classList.remove("active");
+      if (colBtn) colBtn.textContent = "Thu gọn ▴";
+      if (card.querySelectorAll) {
+        card.querySelectorAll(".tip-tabs .btn").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        card.querySelectorAll(".tip-body .tip-pane").forEach(p => {
+          p.classList.toggle("active", +p.getAttribute("data-t") === idx);
+        });
+      }
+    }
+    function toggleCardTipsAll(cid) {
+      const card = document.getElementById(cid);
+      if (!card) return;
+      card.classList.remove("tips-collapsed");
+      const allBtn = card.querySelector && card.querySelector(".js-tips-all");
+      const colBtn = card.querySelector && card.querySelector(".js-tips-col");
+      if (colBtn) colBtn.textContent = "Thu gọn ▴";
+      const on = card.classList.toggle("tips-all");
+      if (allBtn) allBtn.classList.toggle("active", on);
+    }
+    function toggleCardTipsCollapse(cid) {
+      const card = document.getElementById(cid);
+      if (!card) return;
+      const colBtn = card.querySelector && card.querySelector(".js-tips-col");
+      const col = card.classList.toggle("tips-collapsed");
+      if (colBtn) colBtn.textContent = col ? "Mở mẹo ▾" : "Thu gọn ▴";
+    }
     function setMartTipTab(idx, btn) {
       const card = document.getElementById("martTipsCard");
       card.classList.remove("tips-all", "tips-collapsed");
