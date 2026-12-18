@@ -604,6 +604,115 @@
       color: var(--ink);
     }
 
+    .r-row.has-sub {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .swap-btn {
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .swap-btn:hover,
+    .swap-btn.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .swap-none {
+      font-size: 0.7rem;
+      color: var(--border);
+      min-width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sub-drawer {
+      background: #fffaf1;
+      border: 1px solid #ead8bd;
+      border-radius: 10px;
+      padding: 8px 9px;
+      margin: 2px 0 8px;
+      font-size: 0.74rem;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.73rem;
+    }
+
+    .sub-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .sub-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .sub-chip:hover {
+      border-color: var(--accent);
+      background: #fff1dc;
+    }
+
+    .sub-chip small {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sub-more {
+      border: 1px dashed var(--border);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-more:hover {
+      background: #fff4e4;
+    }
+
+    .sub-hint {
+      margin-top: 7px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
     .guest-box {
       display: flex;
       flex-wrap: wrap;
@@ -1518,6 +1627,7 @@
     } catch (_) { }
 
     let silkMode = "cheap", currentResults = [], activeIdx = 0;
+    let customSwap = null, openSubSlot = null;
 
     function saveInv() {
       const sk = +document.getElementById("skillRange").value || 0;
@@ -1734,7 +1844,43 @@
     function toggleGroup(ids, isV) { const s = isV ? ownedVases : ownedStems; const all = ids.every(i => s.has(i)); ids.forEach(i => all ? s.delete(i) : s.add(i)); saveInv(); renderInventory(); solveAndRender(); }
     function selectAllInv(on) { ownedVases = new Set(on ? GAME.vases.map(v => v.id) : []); ownedStems = new Set(on ? GAME.stems.map(s => s.id) : []); saveInv(); renderInventory(); solveAndRender(); }
     function setMode(m) { silkMode = m; document.getElementById("tabCheap").classList.toggle("active", m === "cheap"); document.getElementById("tabBest").classList.toggle("active", m === "best"); solveAndRender(); }
-    function pickAlt(i) { activeIdx = i; renderResults(); }
+    function pickAlt(i) { activeIdx = i; customSwap = null; openSubSlot = null; renderResults(); }
+    function swapSilkSlot(slotKey, newId) {
+      const base = customSwap || currentResults[activeIdx] || currentResults[0];
+      if (!base) return;
+      const next = { poseId: base.poseId, vaseId: base.vaseId, slots: { ...base.slots } };
+      if (slotKey === "_vase") next.vaseId = newId;
+      else next.slots[slotKey] = newId;
+      customSwap = next;
+      openSubSlot = null;
+      renderResults();
+    }
+    function resetSilkSwap() { customSwap = null; openSubSlot = null; renderResults(); }
+    function toggleSubSlot(slotKey) {
+      openSubSlot = openSubSlot === slotKey ? null : slotKey;
+      renderResults();
+    }
+    function getValidSubs(r, slotKey, occ, sk) {
+      const want5 = r.stars === 5;
+      const out = [];
+      if (slotKey === "_vase") {
+        for (const v of GAME.vases) {
+          if (v.id === r.vaseId) continue;
+          const ev = evaluate(r.poseId, v.id, r.slots, occ, sk);
+          if (want5 ? ev.stars === 5 : ev.total >= r.total) out.push({ id: v.id, name: v.name, tone: v.tone, price: v.price, total: ev.total, stars: ev.stars });
+        }
+      } else {
+        for (const s of GAME.stems) {
+          if (s.id === r.slots[slotKey] || !slotAccepts(r.poseId, slotKey, s)) continue;
+          const ev = evaluate(r.poseId, r.vaseId, { ...r.slots, [slotKey]: s.id }, occ, sk);
+          if (want5 ? ev.stars === 5 : ev.total >= r.total) out.push({ id: s.id, name: s.name, tone: s.tone, price: s.price, total: ev.total, stars: ev.stars });
+        }
+      }
+      out.sort((a, b) => silkMode === "cheap"
+        ? (a.price - b.price || b.total - a.total)
+        : (b.total - a.total || a.price - b.price));
+      return out;
+    }
 
     function renderInventory() {
       const q = (document.getElementById("searchInv").value || "").trim().toLowerCase();
@@ -1770,21 +1916,42 @@
       }
       currentResults = solveForPool(vPool, sPool, pf, occ, sk, silkMode);
       activeIdx = 0;
+      customSwap = null;
+      openSubSlot = null;
       renderResults(vPool, sPool, pf, occ, sk);
     }
 
     function renderResults(vPool, sPool, pf, occ, sk) {
+      pf = pf || document.getElementById("poseFilter").value;
+      occ = occ || document.getElementById("occSel").value;
+      sk = sk !== undefined ? sk : (+document.getElementById("skillRange").value || 0);
       const box = document.getElementById("resultArea");
       if (!currentResults.length) { box.innerHTML = '<div class="empty-box">Các cành đang chọn chưa đủ loại cho dáng này. Hãy tick thêm cành hoặc chọn <b>Tự chọn dáng tốt nhất</b>.</div>'; return; }
-      const r = currentResults[activeIdx] || currentResults[0], pose = poseMap[r.poseId], vase = vaseMap[r.vaseId], is5 = r.stars === 5;
+      const baseR = currentResults[activeIdx] || currentResults[0];
+      const r = (customSwap && customSwap.poseId === baseR.poseId)
+        ? evaluate(customSwap.poseId, customSwap.vaseId, customSwap.slots, occ, sk)
+        : baseR;
+      const pose = poseMap[r.poseId], vase = vaseMap[r.vaseId], is5 = r.stars === 5;
       const sellEst = Math.round((r.totalCost * (is5 ? 1.85 : r.stars === 4 ? 1.6 : 1.35)) / 5000) * 5000;
       const fmtPts = p => p > 0 ? `<span class="r-pts pos">+${p}đ</span>` : p < 0 ? `<span class="r-pts neg">${p}đ</span>` : `<span class="r-pts zero">Lấp dáng</span>`;
 
-      const rows = `
-    <div class="r-row"><span class="r-slot">🏺 Bình cắm</span><span class="r-stem"><span class="dot" style="background:${TONE_HEX[vase.tone] || '#bbb'}"></span>${vase.name}</span>${fmtPts(r.vasePts)}<span class="r-price">${kPrice(vase.price)}</span></div>` +
+      const renderRowWithSwap = (slotKey, slotLabel, dotColor, name, pts, price) => {
+        const subs = getValidSubs(r, slotKey, occ, sk);
+        const isOpen = openSubSlot === slotKey && subs.length > 0;
+        const swapCtrl = subs.length
+          ? `<button class="swap-btn${isOpen ? " on" : ""}" onclick="toggleSubSlot('${slotKey}')" title="Có ${subs.length} món thay thế">${isOpen ? "✕" : "⇄ Đổi"}</button>`
+          : `<span class="swap-none">—</span>`;
+        const drawer = isOpen ? `<div class="sub-drawer">
+          <div class="sub-head"><span>Thay <b>${slotLabel}</b> (${is5 ? "vẫn 5★" : "giữ/tăng điểm"} · ${subs.length} món)</span></div>
+          <div class="sub-grid">${subs.map(x => `<button class="sub-chip" onclick="swapSilkSlot('${slotKey}','${x.id}')"><span class="dot" style="background:${TONE_HEX[x.tone] || '#bbb'}"></span><span>${x.name}</span><small>${kPrice(x.price)}${x.total !== r.total ? ` · ${x.total}đ` : ""}</small></button>`).join("")}</div>
+        </div>` : "";
+        return `<div class="r-row${isOpen ? " has-sub" : ""}"><span class="r-slot">${slotLabel}</span><span class="r-stem"><span class="dot" style="background:${dotColor}"></span>${name}</span>${fmtPts(pts)}<span class="r-price">${kPrice(price)}</span>${swapCtrl}</div>${drawer}`;
+      };
+
+      const rows = renderRowWithSwap("_vase", "🏺 Bình cắm", TONE_HEX[vase.tone] || "#bbb", vase.name, r.vasePts, vase.price) +
         pose.slots.filter(sl => stemMap[r.slots[sl]]).map(sl => {
           const st = stemMap[r.slots[sl]];
-          return `<div class="r-row"><span class="r-slot">${SLOT_VI[sl] || sl}</span><span class="r-stem"><span class="dot" style="background:${TONE_HEX[st.tone]}"></span>${st.name}</span>${fmtPts(r.slotPts[sl] || 0)}<span class="r-price">${kPrice(st.price)}</span></div>`;
+          return renderRowWithSwap(sl, SLOT_VI[sl] || sl, TONE_HEX[st.tone], st.name, r.slotPts[sl] || 0, st.price);
         }).join("");
 
       const g = r.globalPts, ss = v => v > 0 ? `+${v}đ` : `${v}đ`;
@@ -1803,10 +1970,13 @@
       const altList = currentResults.length > 1 ? `<div class="alt-head">Các dáng khác làm được từ kho của bạn:</div>` +
         currentResults.map((x, i) => `<div class="alt-item ${i === activeIdx ? 'selected' : ''}" onclick="pickAlt(${i})"><div><b>${poseMap[x.poseId].name}</b> · ${vaseMap[x.vaseId].name}</div><div><b style="color:${x.stars === 5 ? 'var(--green)' : 'var(--accent)'}">${x.stars}★ (${x.total}đ)</b> · ${vnd(x.totalCost)}</div></div>`).join("") : "";
 
+      const resetBtn = customSwap ? ` <button class="sub-more" onclick="resetSilkSwap()" style="vertical-align:middle;margin-left:4px">↺ Về gốc</button>` : "";
+      const subTip = `<div class="sub-hint">💡 Thiếu món nào thì bấm <b>⇄ Đổi</b> ngay trên dòng đó để chọn món thay thế vẫn đạt 5★.</div>`;
+
       box.innerHTML = `
     <div class="winner ${is5 ? '' : 'not5'}">
       <div class="winner-top">
-        <div><div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div><div class="w-title">Dáng ${pose.name} · ${r.total} điểm</div></div>
+        <div><div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div><div class="w-title">Dáng ${pose.name} · ${r.total} điểm${resetBtn}</div></div>
         <div class="w-cost"><span>Tổng vốn (bình + ${r.count} cành + lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Bán dự kiến ~${vnd(sellEst)}</span></div>
       </div>
       <div class="meta-pills">
@@ -1821,6 +1991,7 @@
         ${(liked.length ? liked : ["Đa dạng"]).map(x => `<span class="guest-tag">${x}</span>`).join("")}
         ${avoided.length ? `<span class="guest-lbl" style="color:var(--red);margin-left:4px">🚫 Kỵ:</span>${avoided.map(x => `<span class="guest-tag avoid">${x}</span>`).join("")}` : ""}
       </div>
+      ${subTip}
       ${upgradeHtml}
     </div>${altList}`;
     }
