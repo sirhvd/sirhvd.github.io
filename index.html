@@ -1528,11 +1528,11 @@
     const SLOT_VI = {
       nhan: "★ Điểm nhấn", net_cao: "Nét cao", net_ngang: "Nét ngang",
       net_phu: "Nét phụ", net_trai: "Nét trái", net_phai: "Nét phải",
-      khoi: "Khối nền", khoi_trai: "Khối trái", khoi_phai: "Khối phải",
-      phu: "Hoa phụ", phu_trai: "Phụ trái", phu_phai: "Phụ phải", phu_duoi: "Phụ dưới",
-      la: "Lá", la_trai: "Lá trái", la_phai: "Lá phải", la_cao: "Lá cao", la_thap: "Lá thấp",
-      ru: "Cành rủ", diem: "Điểm xuyết", phun: "Cành phun", nu: "Cành nụ",
-      bup_cao: "Búp cao", bup_thap: "Búp thấp", sen_trai: "Sen trái", sen_phai: "Sen phải"
+      khoi: "Khối", khoi_trai: "Khối trái", khoi_phai: "Khối phải",
+      phu: "Bông phụ", phu_trai: "Bông phụ trái", phu_phai: "Bông phụ phải", phu_duoi: "Bông thấp",
+      la: "Lá", la_trai: "Lá bên trái", la_phai: "Lá bên phải", la_cao: "Lá cao", la_thap: "Lá thấp",
+      ru: "Cành rủ", diem: "Điểm xuyết", phun: "Chùm toả", nu: "Chùm nụ",
+      bup_cao: "Búp cao", bup_thap: "Búp thấp", sen_trai: "Sen bên trái", sen_phai: "Sen bên phải"
     };
     const WHY_VI = {
       nha_moi: "Nhà mới", van_phong: "Văn phòng", ca_phe: "Quán cà phê",
@@ -1661,13 +1661,23 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ skill: sk })); } catch (_) { }
     }
 
+    const SLOT_CLS = {
+      lech: { khoi: "stem", net_phu: "stem", net_cao: "stem", net_ngang: "stem", phu: "stem", la: "stem", nhan: "head", ru: "hang" },
+      tron: { phun: "stem", la_trai: "stem", la_phai: "stem", nu: "stem", khoi: "stem", phu_trai: "head", phu_phai: "head", nhan: "head", ru: "hang" },
+      toa: { la_trai: "stem", net_trai: "stem", net_phai: "stem", net_cao: "stem", la_phai: "stem", diem: "own", khoi_trai: "head", khoi_phai: "head", phu: "head", nhan: "head" },
+      sen: { la_cao: "stem", bup_cao: "stem", sen_trai: "stem", sen_phai: "stem", bup_thap: "stem", la_phai: "stem", nhan: "head", la_thap: "own" },
+      thac: { net_phu: "stem", net_cao: "stem", phu: "stem", diem: "own", la: "stem", nhan: "head", ru: "hang" },
+      toigian: { net_cao: "stem", la: "stem", net_ngang: "stem", diem: "own", nhan: "head" },
+      buong: { net_trai: "stem", net_phai: "stem", net_cao: "stem", phu_trai: "head", phu_phai: "head", khoi_trai: "head", khoi_phai: "head", ru: "hang", nhan: "head" },
+      vuon: { net_cao: "stem", net_phu: "stem", la: "stem", phu_trai: "head", nhan: "head", phu_duoi: "head", ru: "hang" },
+      quat: { net_trai: "stem", net_phai: "stem", net_cao: "stem", la: "stem", khoi: "head", phu: "head", nhan: "head" },
+      canh: { net_trai: "stem", net_cao: "stem", net_phai: "stem", net_ngang: "stem", nhan: "head" }
+    };
+    const OWN_SLOT_KINDS = { "toa:diem": "cuc_hoa_mi", "sen:la_thap": "la_sen", "thac:diem": "canh_qua_do", "toigian:diem": "canh_qua_do" };
     function slotAccepts(poseId, sl, s) {
-      if (poseId === "canh") return s.cls === "stem" || s.role === "net" || s.role === "net_phu";
-      if (sl === "ru") return s.cls === "hang" || s.role === "ru";
-      if (sl === "nhan") return s.cls === "head" || s.role === "nhan" || (poseId === "sen" && s.id.includes("sen"));
-      if (sl.startsWith("la")) return s.role === "la" || s.cls === "stem";
-      if (sl.startsWith("net") || sl === "phun" || sl === "nu" || sl.startsWith("bup")) return s.cls === "stem" || s.cls === "scatter";
-      if (sl.startsWith("khoi") || sl.startsWith("phu") || sl.startsWith("sen")) return s.cls === "head" || s.cls === "scatter" || s.role === "khoi" || s.role === "phu" || s.role === "nhan";
+      const cls = SLOT_CLS[poseId] && SLOT_CLS[poseId][sl];
+      if (cls === "own") return s.id === OWN_SLOT_KINDS[poseId + ":" + sl];
+      if (cls) return s.cls === cls || (poseId === "sen" && (sl === "sen_trai" || sl === "sen_phai") && (s.id === "sen_hong" || s.id === "sen_trang"));
       return true;
     }
 
