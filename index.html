@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</title>
+  <title>Cẩm Nang Thực Chiến —Cơ Ngơi của Dì Út</title>
   <style>
     :root {
       --bg: #f6efe6;
@@ -699,6 +699,179 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Supermarket Auto-Planner & Compact Tabbed Tips */
+    .mart-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .m-chip {
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .m-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .m-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .m-chip.neg.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .plan-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .plan-kpi {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+    }
+
+    .plan-kpi strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .plan-cols {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr 0.9fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .plan-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-col {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+    }
+
+    .plan-col h4 {
+      margin: 0 0 7px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .plan-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .plan-row:last-child {
+      border-bottom: 0;
+    }
+
+    .tip-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .tip-pane {
+      display: none;
+    }
+
+    .tip-pane.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 9px;
+    }
+
+    .tips-all .tip-pane {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .tips-collapsed .tip-tabs,
+    .tips-collapsed .tip-body {
+      display: none;
+    }
+
+    /* Fresh Flowers occasion tags */
+    .fl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .fl-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .fl-tag.ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #b7dfc6;
+    }
+
+    .fl-tag.best {
+      background: #ccefd9;
+      color: #145230;
+      border: 1px solid #6ec291;
+      font-weight: 700;
+    }
+
+    .fl-tag.bad {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #f3bcc2;
+    }
+
+    .fl-tag.hit {
+      box-shadow: 0 0 0 2px var(--gold);
+    }
   </style>
 </head>
 
@@ -848,47 +1021,45 @@
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="card">
-          <h2><span>🪴 Bảng giá, công ghép & biên lãi Lan / Cây cảnh</span></h2>
-          <div class="tbl-wrap">
-            <table class="data">
-              <thead>
-                <tr>
-                  <th>Loại cây</th>
-                  <th class="num">Giá gốc chậu</th>
-                  <th class="num">Mỗi cành/cây</th>
-                  <th class="num">Công ghép</th>
-                  <th class="ctr">Biên lãi (BD / Vừa / Sang)</th>
-                  <th>Ghi chú</th>
-                </tr>
-              </thead>
-              <tbody id="plantBody"></tbody>
-            </table>
-          </div>
+      <div class="card">
+        <h2><span>🪴 Bảng giá, công ghép & biên lãi Lan / Cây cảnh</span></h2>
+        <div class="tbl-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Loại cây</th>
+                <th class="num">Giá gốc chậu</th>
+                <th class="num">Mỗi cành/cây</th>
+                <th class="num">Công ghép</th>
+                <th class="ctr">Biên lãi (BD / Vừa / Sang)</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="plantBody"></tbody>
+          </table>
         </div>
+      </div>
 
-        <div class="card">
-          <h2>
-            <span>🏺 6 Mẫu Chậu Đẹp Quảng Châu</span>
-            <span class="pill gold">Bày kệ kéo thêm khách + chịu chi hơn</span>
-          </h2>
-          <div class="tbl-wrap">
-            <table class="data">
-              <thead>
-                <tr>
-                  <th>Tên chậu</th>
-                  <th>Phân hạng</th>
-                  <th>Tông lan hợp nhất</th>
-                </tr>
-              </thead>
-              <tbody id="gzPotBody"></tbody>
-            </table>
-          </div>
-          <div class="tip-box">
-            ⚠ <b>Lưu ý khách dặn chậu đẹp:</b> Giao sai kiểu chậu đẹp bị chấm tối đa <b>3 sao</b>; giao chậu sứ trắng
-            <b>khách không nhận</b>.
-          </div>
+      <div class="card">
+        <h2>
+          <span>🏺 6 Mẫu Chậu Đẹp Quảng Châu</span>
+          <span class="pill gold">Bày kệ kéo thêm khách + chịu chi hơn</span>
+        </h2>
+        <div class="tbl-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Tên chậu</th>
+                <th>Phân hạng</th>
+                <th>Tông lan hợp nhất</th>
+              </tr>
+            </thead>
+            <tbody id="gzPotBody"></tbody>
+          </table>
+        </div>
+        <div class="tip-box">
+          ⚠ <b>Lưu ý khách dặn chậu đẹp:</b> Giao sai kiểu chậu đẹp bị chấm tối đa <b>3 sao</b>; giao chậu sứ trắng
+          <b>khách không nhận</b>.
         </div>
       </div>
     </section>
@@ -896,33 +1067,116 @@
     <!-- ================= TAB 4: SIÊU THỊ ================= -->
     <section id="tab-mart" class="tab-pane">
       <div class="card">
-        <h2><span>⚡ Luật sống còn khi mở & vận hành Siêu thị</span></h2>
-        <div class="tips-grid">
-          <div class="tip-card">
-            <strong>🏗️ Chi phí dựng & Bố cục</strong>
-            • Tiền dựng: <b>2,3 triệu/m²</b> (50 m² ≈ 115tr) tăng dần tới <b>4,5 triệu/m²</b> (200 m² ≈ 900tr).<br />
-            • Lối đi bắt buộc <b>1,5 m</b> từ cửa tới mọi kệ/quầy; mặt kệ bị chắn khách không lấy được hàng.<br />
-            • Giờ mở: <b>7:00 – 22:00</b> (đông nhất sáng sớm & chiều tối tan tầm).
+        <h2>
+          <span>🤖 Gợi ý Siêu thị Tự động theo Khu vực</span>
+          <span class="pill ok" id="mpScorePill">Chọn đặc điểm bên dưới</span>
+        </h2>
+        <div class="mart-chips" id="mpFeatChips"></div>
+        <div class="toolbar">
+          <select id="mpArea" onchange="renderMartPlanner()">
+            <option value="50">Diện tích: 50 m² (nhỏ)</option>
+            <option value="80" selected>Diện tích: 80 m² (vừa)</option>
+            <option value="100">Diện tích: 100 m² (bắt đầu cần Châm hàng)</option>
+            <option value="150">Diện tích: 150 m² (khá lớn)</option>
+            <option value="200">Diện tích: 200 m² (lớn · bắt buộc Bảo vệ)</option>
+            <option value="300">Diện tích: 300 m² (đại siêu thị)</option>
+          </select>
+          <select id="mpWealth" onchange="renderMartPlanner()">
+            <option value="low">Phường: Bình dân / Ngoại thành</option>
+            <option value="mid" selected>Phường: Trung bình / Nội thành</option>
+            <option value="high">Phường: Giàu / Trung tâm</option>
+          </select>
+          <select id="mpSeason" onchange="renderMartPlanner()">
+            <option value="normal" selected>Thời điểm: Ngày thường</option>
+            <option value="hot">Thời điểm: ☀️ Mùa nắng nóng</option>
+            <option value="tet">Thời điểm: 🧧 Tết (từ rằm tháng Chạp)</option>
+            <option value="storm">Thời điểm: 🌧️ Mưa / Bão</option>
+          </select>
+          <button class="btn" onclick="clearMartFeats()">Xoá chọn</button>
+        </div>
+        <div id="mpOutput"></div>
+      </div>
+
+      <div class="card" id="martTipsCard">
+        <h2>
+          <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
+          <span style="display:flex;gap:6px;align-items:center">
+            <button class="btn" id="btnTipsAll" onclick="toggleMartTipsAll()">📖 Xem hết</button>
+            <button class="btn" id="btnTipsCol" onclick="toggleMartTipsCollapse()">Thu gọn ▴</button>
+          </span>
+        </h2>
+        <div class="tip-tabs" id="martTipTabs">
+          <button class="btn active" onclick="setMartTipTab(0,this)">📐 Mặt bằng & Xếp kệ</button>
+          <button class="btn" onclick="setMartTipTab(1,this)">💰 Định giá & Thẻ đỏ</button>
+          <button class="btn" onclick="setMartTipTab(2,this)">👷 Nhân sự & Quản lý</button>
+          <button class="btn" onclick="setMartTipTab(3,this)">📦 Hợp đồng & Kho</button>
+          <button class="btn" onclick="setMartTipTab(4,this)">🌦️ Mùa & Khu vực</button>
+        </div>
+        <div class="tip-body" id="martTipBody">
+          <div class="tip-pane active" data-t="0">
+            <div class="tip-card">
+              <strong>📐 Ép tường, Nối dãy & Lối đi</strong>
+              • <b>Tủ 1 mặt → ép sát 3 tường:</b> Tủ mát đứng, Sạp rau củ, Quầy thu ngân.<br />
+              • <b>Tủ 2 mặt → đặt giữa phòng:</b> Kệ đôi (36 ô) & Tủ đông nằm (16 rổ). Ép tường hay áp lưng sẽ <b>mất nửa số ô</b>.<br />
+              • <b>Đấu đầu (nối cạnh ngắn 1 m)</b> nhiều kệ thành dãy dài. Lối chính cần <b>3 ô (1,5 m)</b>, nhưng lối phụ bên hông / đầu dãy chỉ cần <b>2 ô (1,0 m)</b> → nhét thêm nhiều kệ!
+            </div>
+            <div class="tip-card">
+              <strong>💡 Xếp hàng & Chi phí mặt bằng</strong>
+              • <b>Không có điểm tầm mắt hay gần cửa:</b> ô trên/dưới, gần cửa hay cuối phòng bán <b>như nhau 100%</b>.<br />
+              • <b>Đẩy đồ uống ra Kệ đôi</b> (~8,3k/ô, 0 điện) để dành trọn 12 ô Tủ mát (~67k/ô + điện) cho sữa, trứng, đồ mát. Chia <b>2–3 ô</b> cho món bán cực chạy & món to.<br />
+              • Tiền dựng <b>2,3–4,5 triệu/m²</b> (miễn thuê <b>7 + m²/20</b> ngày thợ làm). Mở <b>7:00–22:00</b>; tránh tuyệt đối <b>Trong hẻm (−35% khách)</b>!
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>🏷️ Định giá & Giữ khách</strong>
-            • Siêu thị <b>không chấm sao</b> — khách tăng nhờ <b>đủ hàng (kệ không trống)</b> & <b>không đội
-              giá</b>.<br />
-            • Món <b>⚠ Khách nhớ giá</b> (gạo, dầu ăn, sữa, trứng…): đắt hơn giá gợi ý làm khách mất thiện cảm
-            ngay.<br />
-            • Món ít nhạy giá (bánh kẹo, snack, hoá phẩm…) có thể để giá nhỉnh hơn nhẹ.
+          <div class="tip-pane" data-t="1">
+            <div class="tip-card">
+              <strong>🏷️ Ngưỡng giá vàng (−2% đến +4%)</strong>
+              • Siêu thị <b>không chấm sao</b> — khách tăng nhờ <b>đủ hàng (không trống ô)</b> & <b>không đội giá</b>.<br />
+              • Để giá rẻ hơn gợi ý từ <b>2% trở lên</b> bắt đầu hút mạnh thêm khách; đội giá vượt <b>+4%</b> bắt đầu <b>mất khách</b>.<br />
+              • Món <b>⚠ Khách nhớ giá</b> giữ sát giá gợi ý; món <b>Dễ lời</b> (bánh kẹo, snack, hoá phẩm) có thể để nhỉnh <b>+3% đến +4%</b>.
+            </div>
+            <div class="tip-card">
+              <strong>🔴 Mồi thẻ đỏ & 🟡 Xả cận date 17:00</strong>
+              • <b>Thẻ đỏ (tối đa 8 món):</b> món gắn thẻ tăng sức mua <b>×1,2</b> và kéo thêm tối đa <b>+10% khách vãng lai</b>. Chỉ cần giảm <b>10%</b> cho 3–4 món nhớ giá bán chạy (vẫn còn lời) là ăn trọn trần +10% khách!<br />
+              • <b>Nhãn vàng cận date:</b> có tác dụng từ <b>17:00</b> cho hàng còn <b>≤ 1 ngày</b>, xả <b>30%</b> khách vét tới <b>95%</b>. Nếu chưa có Quản lý, nhớ vào xả trước 17h!
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>👷 Quy mô nhân sự</strong>
-            • Dưới <b>100 m²</b>: thu ngân tự châm hàng, chưa cần thuê Châm hàng.<br />
-            • Từ <b>200 m²</b>: <b>bắt buộc có Bảo vệ</b> mỗi ca, thiếu là khách thấy lộn xộn tụt hài lòng.<br />
-            • Lương đô thị: <b>Thu ngân 200k · Châm hàng 185k · Bảo vệ 180k/ngày</b>.
+          <div class="tip-pane" data-t="2">
+            <div class="tip-card">
+              <strong>👷 Quy mô nhân sự & Đứng quầy miễn phí</strong>
+              • Dưới <b>100 m²</b>: thu ngân tự châm hàng (giữ 1 quầy, chưa cần thuê Châm hàng). Từ <b>200 m²</b>: <b>bắt buộc có Bảo vệ</b> mỗi ca (thiếu tụt hài lòng). Khách chờ quầy tối đa <b>12 phút</b>.<br />
+              • <b>Trick Đứng quầy đổi người:</b> Khi mọi quầy đã có thu ngân, bấm <b>Đứng quầy</b> thay 1 người → họ tự đi châm hàng giúp không tốn lương (màn sơ đồ giờ chạy ×2, đứng quầy có khách giờ chạy chậm lại).
+            </div>
+            <div class="tip-card">
+              <strong>⭐ Tuyển người, Chia ca & Luật Quản lý 7 ngày</strong>
+              • <b>Chia ca (7h–14h / 14h–22h):</b> Dân cư/Chợ đông đều cả 2 ca; Khu trọ/Trường/Văn phòng dồn người cho <b>ca chiều</b> để tiết kiệm lương sáng.<br />
+              • <b>Nên tuyển:</b> Thu ngân <i>Nhanh tay</i> (quét nhanh +20%, lương chỉ +5%). <b>Tránh tuyệt đối:</b> <i>Tắt mắt / Ăn bớt</i> (rút ruột <b>0,4% doanh thu/ngày</b> — bán 50tr/ngày mất oan 6tr/tháng!).<br />
+              • <b>Quản lý:</b> tự dán nhãn vàng 30% & tự thay ca ốm. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau tổng kết tháng (dịu tật <i>Gắt gỏng</i> 35 ngày, giữ không đòi tăng lương 10% hay nghỉ).
+            </div>
           </div>
-          <div class="tip-card">
-            <strong>📦 Hợp đồng & Trả mặt bằng</strong>
-            • Ký HĐ <b>Bên lớn</b> 3 hoặc 6 tháng: chiết khấu <b>2% / 4% / 6%</b>, cho <b>nợ 15 ngày</b>.<br />
-            • Trả mặt bằng: bên lớn mua lại hàng còn hạn <b>70%</b> nếu có HĐ (<b>60%</b> không HĐ), rau củ bỏ.<br />
-            • <b>Chú ý:</b> Đại lý đông lạnh Bảo Ngân có <b>30% hàng cận date</b>!
+          <div class="tip-pane" data-t="3">
+            <div class="tip-card">
+              <strong>🛡️ Bảo hiểm HĐ Bên lớn (Hoàn 50% hết hạn)</strong>
+              • Ký HĐ <b>Bên lớn</b> 3 hoặc 6 tháng: chiết khấu <b>2% / 4% / 6%</b>, cho <b>nợ 15 ngày</b>, và hàng hết hạn trên kệ thuộc nhóm ký HĐ được nhận lại & <b>hoàn 50% giá vốn</b> (đại lý lẻ mất trắng 100%).<br />
+              • <b>Tránh phạt:</b> Trả nợ đúng hạn 15 ngày (trễ phạt <b>2%</b> + ngừng giao) & giữ tiến độ nhập đạt <b>≥ 90%</b> trước ngày 20 của kỳ 28 ngày (huỷ HĐ phạt <b>5%</b>). Trả mặt bằng được mua lại hàng còn hạn <b>70%</b> có HĐ (<b>60%</b> không HĐ).
+            </div>
+            <div class="tip-card">
+              <strong>🚚 Mẹo chọn Nhà cung cấp & Kho lạnh</strong>
+              • <b>HTX rau sạch Đồng Xanh:</b> nhập đắt hơn Vựa dì Bảy +8% nhưng rau <b>+1 ngày HSD</b>, ít khan ngày bão hơn (80% vs 70%) & ký HĐ được chiết khấu + hoàn 50% hàng hỏng → sạp rau lớn rất nên ký.<br />
+              • <b>Chú ý:</b> Đại lý đông lạnh <i>Bảo Ngân</i> có <b>30% hàng cận date</b>! Kho lạnh chỉ cần thuê khi game báo đầy kho.
+            </div>
+          </div>
+          <div class="tip-pane" data-t="4">
+            <div class="tip-card">
+              <strong>🌦️ Biến động Mùa, Thời tiết & Ôm hàng</strong>
+              • <b>Nắng nóng:</b> Đồ uống <b>+10%</b>, Đồ đông <b>+8%</b> (14 món nước giải khát & kem tăng vọt).<br />
+              • <b>Tết (từ rằm tháng Chạp):</b> Rau <b>+30%</b>, Bánh kẹo <b>+9%</b>, Đồ uống & Đồ mát <b>+8%</b>, Đồ khô & Gia vị <b>+6%</b>, Đồ đông <b>+5%</b> → nên ôm sẵn hàng hạn dài trước rằm.<br />
+              • <b>Mưa / Bão:</b> Rau tăng <b>+7%</b> (mưa), <b>+40%</b> (bão), <b>+18%</b> (sau bão); ngày bão khan nguồn rau <b>50%</b>.
+            </div>
+            <div class="tip-card">
+              <strong>🎯 Độ giàu & Cách dùng cột "Bán chạy nhất với"</strong>
+              • Khách <b>Giàu</b> chi giỏ <b>×1,45</b>, ghé <b>×1,3</b> mà soi giá chỉ <b>×0,6</b> (dễ ăn biên); <b>Khu trọ</b> nhiều khách bình dân (soi giá ×1,6) nên tập trung hàng rẻ, sát giá.<br />
+              • <b>Sức mua thật</b> = <i>Bán chạy nhất với</i> × <i>Khu vực</i> × <i>Mùa</i> × <i>Độ giàu</i>. Chọn khu ở khung <b>🤖 Gợi ý Tự động</b> trên cùng, rồi cuối tuần xem nút <b>Số liệu</b> để cắt mã chậm, dồn ô cho mã hết sớm.
+            </div>
           </div>
         </div>
       </div>
@@ -947,6 +1201,7 @@
             <option value="Rau củ quả">Rau củ quả</option>
           </select>
           <select id="skuSort" onchange="renderSkus()">
+            <option value="fit">Sắp theo: 🎯 Hợp khu vực đang chọn nhất</option>
             <option value="margin">Sắp theo: % Lãi cao nhất</option>
             <option value="profit">Sắp theo: Tiền lãi/món cao nhất</option>
             <option value="demand">Sắp theo: Bán chạy chung nhất</option>
@@ -1479,6 +1734,26 @@
       </div>
     </div>`;
     }
+    const FL_BEST_MAP = {};
+    APP.occasions.forEach(o => {
+      const on = o.n.toLowerCase();
+      (o.best || []).forEach(fn => {
+        if (!FL_BEST_MAP[fn]) FL_BEST_MAP[fn] = new Set();
+        FL_BEST_MAP[fn].add(on);
+      });
+    });
+    function renderFlTags(str, type, flowerName, q) {
+      if (!str) return type === "ok" ? '<span style="color:var(--muted)">Hoa phụ / lá nền</span>' : '<span style="color:var(--muted)">—</span>';
+      const bestSet = type === "ok" ? FL_BEST_MAP[flowerName] : null;
+      return `<div class="fl-tags">${str.split(" · ").map(t => {
+        const tl = t.toLowerCase();
+        const isBest = bestSet && bestSet.has(tl);
+        const isHit = q && tl.includes(q);
+        const cls = type === "bad" ? "bad" : (isBest ? "best" : "ok");
+        const pre = type === "bad" ? "✕ " : (isBest ? "★ " : "");
+        return `<span class="fl-tag ${cls}${isHit ? " hit" : ""}">${pre}${t}</span>`;
+      }).join("")}</div>`;
+    }
     function renderFlowers() {
       const q = (document.getElementById("flSearch").value || "").trim().toLowerCase();
       const list = APP.flowers.filter(f => {
@@ -1500,8 +1775,8 @@
       <td>${f.cold ? `<span class="pill gold">❄ ${f.sh}</span>` : f.sh}</td>
       <td>${f.sea}${f.fc ? `<br/><small style="color:var(--accent)">${f.fc}</small>` : ""}</td>
       <td class="num"><b>${kPrice(f.c)}</b><br/><small style="color:var(--muted)">Bó ${f.b}: ${kPrice(f.c * f.b)}</small></td>
-      <td style="font-size:0.78rem">${f.ok || '<span style="color:var(--muted)">Hoa phụ / lá nền</span>'}</td>
-      <td style="font-size:0.78rem;color:var(--red)">${f.no || '<span style="color:var(--muted)">—</span>'}</td>
+      <td>${renderFlTags(f.ok, "ok", f.n, q)}</td>
+      <td>${renderFlTags(f.no, "bad", f.n, q)}</td>
     </tr>`).join("");
     }
 
@@ -1512,12 +1787,12 @@
       document.getElementById("plantBody").innerHTML = APP.plants.map(p => {
         const mk = p.markup || {};
         return `<tr>
-      <td><b>${p.name}</b><br/><small style="color:var(--muted)">${p.bloom ? "Có nở hoa" : "Cây xanh (không canh nở)"}</small></td>
+      <td style="white-space:nowrap"><b>${p.name}</b><br/><small style="color:var(--muted)">${p.bloom ? "Có nở hoa" : "Cây xanh (không canh nở)"}</small></td>
       <td class="num">${kPrice(p.base)}</td>
       <td class="num">${kPrice(p.perHead)}/${p.unit}</td>
       <td class="num">${kPrice(p.labor)}</td>
-      <td class="ctr">×${mk.binh_dan} / ×${mk.vua} / ×${mk.sang}</td>
-      <td style="font-size:0.78rem">${p.full ? `Đầy chậu: <b>${p.full} cây</b> · Chậu cao ×${p.tallMult}` : `Chậu 1/3/5 cành & vòm 20/30 cành`}</td>
+      <td class="ctr" style="white-space:nowrap">×${mk.binh_dan} / ×${mk.vua} / ×${mk.sang}</td>
+      <td style="font-size:0.81rem;white-space:nowrap">${p.full ? `Đầy chậu: <b>${p.full} cây</b> · Chậu cao ×${p.tallMult}` : `Chậu 1/3/5 cành & vòm 20/30 cành`}</td>
     </tr>`;
       }).join("");
 
@@ -1530,8 +1805,262 @@
     }
 
     // =========================================================================
-    // TAB 4: SIÊU THỊ
+    // TAB 4: SIÊU THỊ — AUTO PLANNER + COMPACT TIPS + 132 SKUS
     // =========================================================================
+    const MART_FEATS = [
+      { id: "khu_dan_cu", name: "Khu dân cư", tr: 0.20, ppl: [1.25, 1.1, 1, 1, 1, 1.25], grp: { "Gia vị": 1.2, "Hoá phẩm": 1.2, "Đồ khô": 1.1, "Rau củ quả": 1.2 }, itm: { "Bỉm trẻ em 40 miếng": 1.3, "Nước giặt can 3,6 kg": 1.2, "Bột giặt túi 3 kg": 1.2, "Nước xả vải túi 1,4 lít": 1.2, "Nước lau sàn 1 kg": 1.2, "Túi rác 3 cuộn": 1.1 } },
+      { id: "khu_van_phong", name: "Khu văn phòng", tr: 0.20, ppl: [1, 1, 1, 1.5, 1, 0.8], wl: [1, 1, 1, 1.2, 1.3], grp: { "Đồ đông": 1.8, "Đồ uống": 1.4, "Đồ mát": 1.1, "Rau củ quả": 0.65 }, itm: { "Cà phê bột 500 g": 1.3, "Trà túi lọc": 1.2, "Sữa chua lốc 4": 1.15, "Xúc xích": 1.15, "Cà phê sữa lon": 1.3, "Nước tăng lực chai": 1.2, "Trà chai 455 ml": 1.15, "Cơm nắm": 1.4, "Bánh mì gối": 1.2, "Nước điện giải 500 ml": 1.2, "Kẹo cao su hũ": 1.2 } },
+      { id: "mat_tien", name: "Mặt tiền", tr: 0.15 },
+      { id: "gan_cho", name: "Gần chợ", tr: 0.15, ppl: [1.1, 1, 1, 1, 1, 1.3], grp: { "Rau củ quả": 1.8, "Đồ mát": 1.1 }, itm: { "Thịt heo khay": 1.3, "Trứng gà 10 quả": 1.2, "Đùi gà khay": 1.3, "Đậu hũ hộp": 1.2, "Hành lá": 1.2, "Sườn non khay": 1.2, "Cá diêu hồng": 1.3, "Giò lụa 500 g": 1.1, "Mắm tôm hũ 200 g": 1.2 } },
+      { id: "gan_truong", name: "Gần trường", tr: 0.15, ppl: [1, 1.6, 1.4, 1, 1, 1], grp: { "Bánh kẹo": 1.3, "Đồ uống": 1.25, "Rau củ quả": 0.85 }, itm: { "Sữa hộp nhỏ lốc 4": 1.3, "Sữa chua lốc 4": 1.2, "Xúc xích": 1.2, "Kem que": 1.3, "Trà chai 455 ml": 1.2, "Sữa chua uống lốc 5": 1.2, "Cơm nắm": 1.4, "Bánh mì gối": 1.3, "Kẹo dẻo túi": 1.4, "Socola thanh": 1.3, "Bánh xốp kem 300 g": 1.2, "Trà sữa chai 345 ml": 1.4, "Rong biển ăn liền lốc 3": 1.3, "Bánh gạo 150 g": 1.2, "Kẹo cao su hũ": 1.2 } },
+      { id: "khu_tro", name: "Khu trọ", tr: 0.15, ppl: [0.85, 1, 1.6, 1.1, 1.3, 0.7], wl: [1.6, 1.5, 1, 0.8, 0.6], grp: { "Đồ khô": 1.3, "Rau củ quả": 0.85 }, itm: { "Mì gói": 1.3, "Trứng gà 10 quả": 1.2, "Nước suối 500 ml": 1.1, "Bún khô 500 g": 1.2, "Bia lon lốc 6": 1.2, "Nước tăng lực chai": 1.2, "Nước suối bình 5 lít": 1.2, "Pate gan lon": 1.2, "Cơm nắm": 1.2 } },
+      { id: "cho_dau_xe", name: "Chỗ đậu xe", tr: 0.15 },
+      { id: "nga_tu", name: "Ngã tư", tr: 0.10 },
+      { id: "gan_benh_vien", name: "Gần bệnh viện", tr: 0.05, ppl: [1, 1, 1, 1, 1, 1.2], itm: { "Sữa tươi 1 lít": 1.3, "Nước suối 500 ml": 1.3, "Cam": 1.4, "Táo": 1.4, "Bánh quy hộp thiếc": 1.4, "Sữa hộp nhỏ lốc 4": 1.2, "Nước dừa hộp 1 lít": 1.3, "Sữa chua uống lốc 5": 1.2, "Nho xanh hộp": 1.3, "Lê Hàn Quốc": 1.4, "Dưa lưới": 1.2, "Nước yến lốc 6 hũ": 1.4, "Nước điện giải 500 ml": 1.3, "Yến mạch hộp 500 g": 1.2 } },
+      { id: "gan_chua", name: "Gần chùa", tr: 0, ppl: [1, 1, 1, 1, 1, 1.2], itm: { "Cam": 1.3, "Táo": 1.3, "Chuối": 1.4, "Bánh quy hộp thiếc": 1.2, "Trà túi lọc": 1.1, "Xoài cát": 1.3, "Dưa hấu": 1.2, "Thanh long ruột đỏ": 1.4, "Bưởi da xanh": 1.4 } },
+      { id: "pho_di_bo", name: "Phố đi bộ", tr: -0.05, neg: true, ppl: [1, 1, 1.2, 1.1, 1, 1], wl: [1, 1, 1, 1.15, 1.2], grp: { "Đồ uống": 1.25, "Bánh kẹo": 1.2 }, itm: { "Kem hộp 1 lít": 1.2, "Kem que": 1.3, "Bia lon lốc 6": 1.2, "Kem ốc quế": 1.3, "Kem ly lốc 4": 1.2, "Trà sữa chai 345 ml": 1.2 } },
+      { id: "hem", name: "Trong hẻm", tr: -0.35, neg: true, wl: [1.2, 1.2, 1, 1, 0.85] }
+    ];
+    const MART_NONG_SET = new Set(["Nước suối 500 ml", "Nước cam lon", "Nước ngọt 1,5 lít", "Trà túi lọc", "Kem hộp 1 lít", "Bia lon lốc 6", "Trà chai 455 ml", "Nước tăng lực chai", "Nước dừa hộp 1 lít", "Kem que", "Kem ốc quế", "Kem ly lốc 4", "Trà sữa chai 345 ml", "Nước điện giải 500 ml"]);
+    const BASE_POP = [0.08, 0.17, 0.06, 0.53, 0.03, 0.13];
+    const WARD_WL = { low: [0.08, 0.20, 0.52, 0.16, 0.04], mid: [0.02, 0.05, 0.50, 0.33, 0.10], high: [0.01, 0.03, 0.36, 0.42, 0.18] };
+    const WL_VALS = [-1.0, -0.5, 0, 0.5, 1.0];
+    const WL_SENS = [1.6, 1.35, 1.0, 0.8, 0.6];
+    const CUST_HRS = [
+      [1.6, 1.4, 0.9, 0.7, 0.7, 0.5, 0.4, 0.5, 0.6, 0.9, 1.4, 1.6, 1.3, 0.8, 0.5],
+      [0.6, 0.5, 0.5, 0.6, 1.2, 1.0, 0.6, 0.6, 0.9, 1.5, 1.5, 1.3, 1.0, 0.7, 0.5],
+      [0.5, 0.6, 0.7, 0.7, 1.0, 0.9, 0.7, 0.7, 0.8, 1.0, 1.3, 1.5, 1.6, 1.4, 1.1],
+      [0.8, 1.0, 0.7, 0.7, 1.3, 1.2, 0.7, 0.5, 0.6, 1.0, 1.6, 1.6, 1.1, 0.8, 0.5],
+      [0.7, 0.8, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.1, 1.1, 1.0, 0.9, 0.7],
+      [2.0, 1.7, 1.2, 0.9, 0.7, 0.5, 0.5, 0.6, 0.7, 0.9, 1.1, 1.1, 0.8, 0.5, 0.3]
+    ];
+
+    const MART_STORE_KEY = "auntie_ut_mart_plan_v1";
+    let martState = { feats: ["mat_tien", "khu_dan_cu"], area: 80, wealth: "mid", season: "normal" };
+    try {
+      const sv = JSON.parse(localStorage.getItem(MART_STORE_KEY) || "null");
+      if (sv && Array.isArray(sv.feats)) martState = { ...martState, ...sv };
+    } catch (e) {}
+    function saveMartState() { try { localStorage.setItem(MART_STORE_KEY, JSON.stringify(martState)); } catch (e) {} }
+
+    let currentSkuScores = new Map();
+
+    function toggleMartFeat(fid) {
+      const idx = martState.feats.indexOf(fid);
+      if (idx >= 0) martState.feats.splice(idx, 1); else martState.feats.push(fid);
+      renderMartPlanner();
+    }
+    function clearMartFeats() {
+      martState.feats = [];
+      renderMartPlanner();
+    }
+
+    function computeMartScores() {
+      const sel = MART_FEATS.filter(f => martState.feats.includes(f.id));
+      const pop = [...BASE_POP];
+      const wl = [...(WARD_WL[martState.wealth] || WARD_WL.mid)];
+      const grpMult = {};
+      const itmMult = {};
+      let traffic = 0;
+
+      for (const f of sel) {
+        traffic += f.tr;
+        if (f.ppl) f.ppl.forEach((m, i) => { pop[i] *= m; });
+        if (f.wl) f.wl.forEach((m, i) => { wl[i] *= m; });
+        if (f.grp) Object.entries(f.grp).forEach(([g, m]) => { grpMult[g] = (grpMult[g] || 1) * m; });
+        if (f.itm) Object.entries(f.itm).forEach(([n, m]) => { itmMult[n] = (itmMult[n] || 1) * m; });
+      }
+      const pSum = pop.reduce((a, b) => a + b, 0) || 1;
+      for (let i = 0; i < pop.length; i++) pop[i] /= pSum;
+      const wSum = wl.reduce((a, b) => a + b, 0) || 1;
+      for (let i = 0; i < wl.length; i++) wl[i] /= wSum;
+
+      const avgW = wl.reduce((a, p, i) => a + p * WL_VALS[i], 0);
+      const avgSens = wl.reduce((a, p, i) => a + p * WL_SENS[i], 0);
+
+      const sea = martState.season;
+      const tetGrp = { "Rau củ quả": 1.30, "Bánh kẹo": 1.09, "Đồ uống": 1.08, "Đồ mát": 1.08, "Đồ khô": 1.06, "Gia vị": 1.06, "Đồ đông": 1.05, "Hoá phẩm": 1.04 };
+
+      const scored = APP.skus.map(s => {
+        const cust = s.buy.reduce((a, v, i) => a + v * pop[i], 0);
+        const gm = grpMult[s.g] || 1;
+        const im = itmMult[s.n] || 1;
+        const rm = Math.max(0.5, 1 + (s.ri || 0) * avgW * 0.55);
+        let sm = 1;
+        if (sea === "hot") {
+          if (s.g === "Đồ uống") sm *= 1.10;
+          if (s.g === "Đồ đông") sm *= 1.08;
+          if (MART_NONG_SET.has(s.n)) sm *= 1.25;
+        } else if (sea === "tet") {
+          sm *= (tetGrp[s.g] || 1);
+        } else if (sea === "storm") {
+          if (s.g === "Rau củ quả") sm *= 1.40;
+        }
+        const score = cust * gm * im * rm * sm;
+        const margin = (s.p - s.c) / s.c;
+        return { s, score, margin, im, gm, sm };
+      });
+      currentSkuScores = new Map(scored.map(x => [x.s.n, x]));
+      return { sel, pop, avgW, avgSens, traffic, grpMult, scored };
+    }
+
+    function renderMartPlanner() {
+      const areaEl = document.getElementById("mpArea");
+      const wlEl = document.getElementById("mpWealth");
+      const seaEl = document.getElementById("mpSeason");
+      if (areaEl) martState.area = +areaEl.value || 80;
+      if (wlEl) martState.wealth = wlEl.value || "mid";
+      if (seaEl) martState.season = seaEl.value || "normal";
+      saveMartState();
+
+      document.getElementById("mpFeatChips").innerHTML = MART_FEATS.map(f => {
+        const on = martState.feats.includes(f.id);
+        const pct = f.tr > 0 ? `+${Math.round(f.tr * 100)}%` : f.tr < 0 ? `${Math.round(f.tr * 100)}%` : "0%";
+        return `<button class="m-chip ${f.neg ? "neg" : ""} ${on ? "active" : ""}" onclick="toggleMartFeat('${f.id}')">${f.name} (${pct})</button>`;
+      }).join("");
+
+      const { sel, pop, avgSens, traffic, grpMult, scored } = computeMartScores();
+      const tPct = Math.round(traffic * 100);
+      const hasHem = martState.feats.includes("hem");
+      const trCls = hasHem || tPct < 0 ? "bad" : tPct >= 30 ? "ok" : tPct > 0 ? "gold" : "";
+      const trLbl = hasHem ? `⚠ ${tPct}% khách (Né hẻm!)` : tPct >= 30 ? `${tPct >= 0 ? "+" : ""}${tPct}% khách · Rất đẹp` : `${tPct >= 0 ? "+" : ""}${tPct}% khách`;
+      const pillEl = document.getElementById("mpScorePill");
+      pillEl.className = `pill ${trCls}`;
+      pillEl.textContent = trLbl;
+
+      // Construction cost & build days
+      const m2 = martState.area;
+      const perM2 = m2 <= 50 ? 2.3 : m2 >= 200 ? 4.5 : 2.3 + (m2 - 50) / 150 * 2.2;
+      const buildCost = Math.round(m2 * perM2);
+      const buildDays = 7 + Math.floor(m2 / 20);
+
+      // Optimal fixture style
+      const fSet = new Set(martState.feats);
+      let styleName = "Cân đối (44% Kệ · 26% Mát · 7% Đông · 23% Rau)";
+      let styleTip = "Đẩy đồ uống ra Kệ đôi để chừa Tủ mát cho sữa, trứng, đồ mát.";
+      if ((fSet.has("khu_van_phong") || fSet.has("gan_truong")) && !fSet.has("gan_cho") && !fSet.has("khu_dan_cu")) {
+        styleName = "Văn phòng / Trường (62% Kệ · 28% Mát · 10% Đông · 0% Rau)";
+        styleTip = "Cắt hẳn Sạp rau khỏi lo hỏng; tăng Tủ đông & Đồ uống.";
+      } else if (fSet.has("gan_cho") || (fSet.has("gan_chua") && !fSet.has("khu_van_phong"))) {
+        styleName = "Chuyên rau củ quả (34% Kệ · 17% Mát · 5% Đông · 44% Rau)";
+        styleTip = "Sạp rau lớn nên ký HĐ HTX Đồng Xanh (+1 ngày tươi, hoàn 50% hàng hỏng).";
+      } else if (fSet.has("khu_tro") && !fSet.has("gan_cho") && !fSet.has("khu_dan_cu")) {
+        styleName = "Khu trọ tiết kiệm (60% Kệ · 22% Mát · 8% Đông · 10% Rau)";
+        styleTip = "Dồn mạnh Kệ đôi (~8,3k/ô, 0 điện); hạn chế Tủ mát đắt tiền điện.";
+      } else if (fSet.has("pho_di_bo") && !fSet.has("khu_dan_cu")) {
+        styleName = "Tiện lợi nhanh (46% Kệ · 30% Mát · 14% Đông · 10% Rau)";
+        styleTip = "Ưu tiên kem, nước mát, bánh kẹo ăn liền.";
+      }
+
+      // Peak hours & shift recommendation
+      const hrLoads = Array.from({ length: 15 }, (_, h) => pop.reduce((a, p, ci) => a + p * CUST_HRS[ci][h], 0));
+      const amAvg = hrLoads.slice(0, 7).reduce((a, b) => a + b, 0) / 7;
+      const pmAvg = hrLoads.slice(7).reduce((a, b) => a + b, 0) / 8;
+      const peakIdx = hrLoads.indexOf(Math.max(...hrLoads));
+      const peakHr = `${peakIdx + 7}h–${peakIdx + 8}h`;
+      const shiftTip = pmAvg > amAvg * 1.18
+        ? `Đỉnh <b>${peakHr}</b> · Dồn nhân lực sang <b>ca chiều (14h–22h)</b> để tiết kiệm lương sáng.`
+        : `Đỉnh <b>${peakHr}</b> · Sáng & chiều đều đông, nên chia đều người cả 2 ca.`;
+
+      const staffTip = m2 < 100
+        ? `<b>1 quầy</b> · Thu ngân tự châm hàng (chưa cần thuê Châm hàng / Bảo vệ).`
+        : m2 < 200
+          ? `<b>1–2 quầy</b> · Thuê thêm <b>Châm hàng</b> (chưa bắt buộc Bảo vệ).`
+          : `<b>2–3 quầy</b> · Cần <b>Châm hàng + BẮT BUỘC Bảo vệ</b> mỗi ca.`;
+
+      const priceTip = avgSens <= 0.92
+        ? `Khách ít soi giá (×${avgSens.toFixed(2)}) → món ít nhạy giá để <b>+3% đến +4%</b>.`
+        : avgSens >= 1.12
+          ? `Khách soi giá kỹ (×${avgSens.toFixed(2)}) → giữ sát giá gợi ý, tập trung hàng bình dân.`
+          : `Nhạy giá trung bình (×${avgSens.toFixed(2)}) → giữ sát giá món nhớ giá, ăn biên món bánh kẹo/hoá phẩm.`;
+
+      const topDemo = pop.map((p, i) => ({ n: CUST_NAMES[i], p: Math.round(p * 100) })).sort((a, b) => b.p - a.p).slice(0, 3);
+      const grpTags = Object.entries(grpMult).filter(([, m]) => Math.abs(m - 1) > 0.01)
+        .sort((a, b) => b[1] - a[1])
+        .map(([g, m]) => `<span class="pill ${m > 1 ? "ok" : "bad"}">${g} ×${m.toFixed(2).replace(/\.00$/, "")}</span>`).join(" ");
+
+      const topSell = [...scored].sort((a, b) => b.score - a.score).slice(0, 10);
+      const topRed = [...scored].filter(x => x.s.el >= 3.0 && x.margin >= 0.10).sort((a, b) => b.score - a.score).slice(0, 4);
+      const topProfit = [...scored].filter(x => x.s.el <= 2.2 && x.margin >= 0.20).sort((a, b) => (b.score * b.margin) - (a.score * a.margin)).slice(0, 6);
+
+      document.getElementById("mpOutput").innerHTML = `
+        <div class="plan-kpis">
+          <div class="plan-kpi">
+            <strong><span>📍 Mặt bằng & Định giá</span><span class="pill ${trCls}">${tPct >= 0 ? "+" : ""}${tPct}%</span></strong>
+            • ${priceTip}<br/>
+            • <b>Khách chính:</b> ${topDemo.map(d => `${d.n} (${d.p}%)`).join(" · ")}
+          </div>
+          <div class="plan-kpi">
+            <strong><span>🏗️ Dựng tiệm & Kệ tủ</span><span class="pill blue">~${buildCost} triệu</span></strong>
+            • Thợ làm <b>${buildDays} ngày</b> (miễn tiền thuê).<br/>
+            • <b>Bố cục:</b> ${styleName}<br/>
+            • <span style="color:var(--muted)">${styleTip}</span>
+          </div>
+          <div class="plan-kpi">
+            <strong><span>👷 Nhân sự & Giờ cao điểm</span></strong>
+            • ${staffTip}<br/>
+            • ${shiftTip}
+          </div>
+          <div class="plan-kpi">
+            <strong><span>📦 Nhóm hàng nổi bật khu này</span></strong>
+            ${grpTags || '<span style="color:var(--muted)">Chưa có nhóm nào đột biến — nhập đều theo danh sách dưới.</span>'}
+            ${martState.season === "storm" ? '<div style="margin-top:5px;color:var(--red)"><b>🌧️ Cảnh báo bão:</b> Rau tăng +40% nhưng nguồn cung khan 50%.</div>' : ""}
+            ${martState.season === "tet" ? '<div style="margin-top:5px;color:var(--accent)"><b>🧧 Mẹo Tết:</b> Ôm sẵn Bánh kẹo, Đồ uống, Đồ khô trước rằm tháng Chạp!</div>' : ""}
+            ${martState.season === "hot" ? '<div style="margin-top:5px;color:var(--green)"><b>☀️ Nắng nóng:</b> Ưu tiên chia 2–3 ô cho Nước giải khát & Kem!</div>' : ""}
+          </div>
+        </div>
+        <div class="plan-cols">
+          <div class="plan-col">
+            <h4><span>🔥 Top 10 món nên nhập nhất</span><span class="pill ok">Theo đúng khu</span></h4>
+            ${topSell.map((x, idx) => `<div class="plan-row">
+              <span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ` <span class="pill gold">★ ×${x.im}</span>` : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span>
+              <span class="num"><b style="color:var(--green)">+${Math.round(x.margin * 100)}%</b></span>
+            </div>`).join("")}
+          </div>
+          <div class="plan-col">
+            <h4><span>🔴 Top 4 "Mồi thẻ đỏ"</span><span class="pill bad">Giảm 10%</span></h4>
+            <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món nhớ giá bán chạy nhất khu — giảm 10% vẫn có lời & kéo trọn +10% khách!</div>
+            ${topRed.map(x => `<div class="plan-row">
+              <span><b>${x.s.n}</b><br/><small style="color:var(--muted)">${x.s.g} · Giá ${vnd(x.s.p)}</small></span>
+              <span class="num"><b style="color:var(--green)">Lãi +${Math.round(x.margin * 100)}%</b><br/><small>Giảm 10%: còn +${Math.max(0, Math.round((x.s.p * 0.9 - x.s.c) / x.s.c * 100))}%</small></span>
+            </div>`).join("")}
+          </div>
+          <div class="plan-col">
+            <h4><span>💎 Top 6 lời dày hợp khu</span><span class="pill ok">Dễ ăn biên</span></h4>
+            <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Ít nhạy giá + bán chạy khu này — có thể đặt nhỉnh +3% đến +4%.</div>
+            ${topProfit.map(x => `<div class="plan-row">
+              <span><b>${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small></span>
+              <span class="num"><b style="color:var(--green)">+${Math.round(x.margin * 100)}%</b> <small>(+${vnd(x.s.p - x.s.c)})</small></span>
+            </div>`).join("")}
+          </div>
+        </div>`;
+      renderSkus();
+    }
+
+    function setMartTipTab(idx, btn) {
+      const card = document.getElementById("martTipsCard");
+      card.classList.remove("tips-all", "tips-collapsed");
+      document.getElementById("btnTipsAll").classList.remove("active");
+      document.getElementById("btnTipsCol").textContent = "Thu gọn ▴";
+      document.querySelectorAll("#martTipTabs .btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll("#martTipBody .tip-pane").forEach(p => {
+        p.classList.toggle("active", +p.getAttribute("data-t") === idx);
+      });
+    }
+    function toggleMartTipsAll() {
+      const card = document.getElementById("martTipsCard");
+      card.classList.remove("tips-collapsed");
+      document.getElementById("btnTipsCol").textContent = "Thu gọn ▴";
+      const on = card.classList.toggle("tips-all");
+      document.getElementById("btnTipsAll").classList.toggle("active", on);
+    }
+    function toggleMartTipsCollapse() {
+      const card = document.getElementById("martTipsCard");
+      const col = card.classList.toggle("tips-collapsed");
+      document.getElementById("btnTipsCol").textContent = col ? "Mở mẹo ▾" : "Thu gọn ▴";
+    }
+
     function renderSkus() {
       const q = (document.getElementById("skuSearch").value || "").trim().toLowerCase();
       const grp = document.getElementById("skuGroup").value;
@@ -1540,8 +2069,10 @@
       let list = APP.skus.filter(s => (grp === "all" || s.g === grp) && (!q || s.n.toLowerCase().includes(q) || s.g.toLowerCase().includes(q)));
       const sumBuy = s => s.buy.reduce((a, b) => a + b, 0);
       const pct = s => (s.p - s.c) / s.c;
+      const fitOf = s => (currentSkuScores.get(s.n) || { score: sumBuy(s) }).score;
 
       list.sort((a, b) => {
+        if (sort === "fit") return fitOf(b) - fitOf(a);
         if (sort === "margin") return pct(b) - pct(a);
         if (sort === "profit") return (b.p - b.c) - (a.p - a.c);
         if (sort === "demand") return sumBuy(b) - sumBuy(a);
@@ -1557,9 +2088,11 @@
         const elBadge = s.el >= 3.0 ? `<span class="pill bad">⚠ Nhớ giá (${s.el})</span>`
           : s.el <= 1.6 ? `<span class="pill ok">Dễ lời (${s.el})</span>`
             : `<span class="pill">Vừa (${s.el})</span>`;
+        const fitInfo = currentSkuScores.get(s.n);
+        const starTag = fitInfo && fitInfo.im > 1 ? ` <span class="pill gold">★ Khu ×${fitInfo.im}</span>` : "";
         const topCust = s.buy.map((v, i) => ({ v, n: CUST_NAMES[i] })).sort((a, b) => b.v - a.v).slice(0, 2).filter(x => x.v > 0).map(x => `${x.n} (${x.v})`).join(", ");
         return `<tr>
-      <td><b>${s.n}</b><br/><small style="color:var(--muted)">Thùng ${s.pk}</small></td>
+      <td><b>${s.n}</b>${starTag}<br/><small style="color:var(--muted)">Thùng ${s.pk}</small></td>
       <td>${s.g}<br/><small style="color:var(--muted)">${s.pl}</small></td>
       <td class="num">${vnd(s.c)} → <b>${vnd(s.p)}</b></td>
       <td class="num"><b style="color:var(--green)">+${pPct}%</b><br/><small>+${vnd(prof)}</small></td>
@@ -1598,12 +2131,15 @@
       APP.occasions.map(o => `<option value="${o.id}">${o.n}</option>`).join("");
 
     document.getElementById("skillRange").value = savedSkill;
+    document.getElementById("mpArea").value = String(martState.area);
+    document.getElementById("mpWealth").value = martState.wealth;
+    document.getElementById("mpSeason").value = martState.season;
     renderInventory();
     solveAndRender();
     renderFlowerOcc();
     renderFlowers();
     renderOrchidTab();
-    renderSkus();
+    renderMartPlanner();
     renderMartMeta();
   </script>
 </body>
