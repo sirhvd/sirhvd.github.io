@@ -1637,6 +1637,7 @@
     for (const p of GAME.poses) {
       p._vaseSet = new Set(p.vases);
       p._reqOther = p.required.filter(r => r !== "nhan");
+      p._railOrder = [...p.required, ...p.slots.filter(sl => !p.required.includes(sl))];
       p._order = [...new Set([...p.required, ...p.lineSlots, ...p.slots])];
       const minLen = Math.max(p.full, p.required.length + p.lineSlots.length);
       p._targetLens = [...new Set([minLen, Math.min(p.slots.length, minLen + 1), p.slots.length])];
@@ -2011,7 +2012,7 @@
       };
 
       const rows = renderRowWithSwap("_vase", "🏺 Bình cắm", TONE_HEX[vase.tone] || "#bbb", vase.name, r.vasePts, vase.price, "Hợp bình") +
-        pose.slots.filter(sl => stemMap[r.slots[sl]]).map(sl => {
+        pose._railOrder.filter(sl => stemMap[r.slots[sl]]).map(sl => {
           const st = stemMap[r.slots[sl]], nSt = slotStemsOf(pose.id, sl);
           const nm = nSt > 1 ? `${st.name} <small style="color:var(--muted);font-weight:500">×${nSt}</small>` : st.name;
           return renderRowWithSwap(sl, SLOT_VI[sl] || sl, TONE_HEX[st.tone], nm, r.slotPts[sl] || 0, st.price * nSt, sl === "nhan" ? "Đủ nổi" : "Lấp dáng");
