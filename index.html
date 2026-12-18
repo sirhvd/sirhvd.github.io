@@ -258,13 +258,15 @@
       background: #fffaf2;
     }
 
-    .num {
+    .num,
+    table.data th.num {
       text-align: right;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
-    .ctr {
+    .ctr,
+    table.data th.ctr {
       text-align: center;
     }
 
@@ -1252,12 +1254,12 @@
         <div id="mpOutput"></div>
       </div>
 
-      <div class="card" id="martTipsCard">
+      <div class="card tips-collapsed" id="martTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
           <span style="display:flex;gap:6px;align-items:center">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('martTipsCard')">📖 Xem hết</button>
-            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('martTipsCard')">Thu gọn ▴</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('martTipsCard')">Mở mẹo ▾</button>
           </span>
         </h2>
         <div class="tip-tabs">
@@ -1384,16 +1386,16 @@
           <select id="skuSort" onchange="renderSkus()">
             <option value="fit">Sắp theo: 🎯 Hợp khu vực đang chọn nhất</option>
             <option value="margin">Sắp theo: % Lãi cao nhất</option>
-            <option value="profit">Sắp theo: Tiền lãi/món cao nhất</option>
+            <option value="profit">Sắp theo: Tiền lãi / món cao nhất</option>
             <option value="demand">Sắp theo: Bán chạy chung nhất</option>
-            <option value="c0">Bán chạy nhất: Trẻ nhỏ</option>
-            <option value="c1">Bán chạy nhất: Học sinh</option>
-            <option value="c2">Bán chạy nhất: Sinh viên</option>
-            <option value="c3">Bán chạy nhất: Người đi làm</option>
-            <option value="c4">Bán chạy nhất: Thất nghiệp</option>
-            <option value="c5">Bán chạy nhất: Hưu trí</option>
-            <option value="elastic_hi">Khách nhớ giá nhất (không đội giá)</option>
-            <option value="elastic_lo">Ít nhạy giá nhất (dễ ăn biên)</option>
+            <option value="elastic_lo">Sắp theo: 💰 Dễ tăng giá +4% nhất</option>
+            <option value="elastic_hi">Sắp theo: 🔴 Hợp làm thẻ đỏ (-10%) nhất</option>
+            <option value="c0">Khách mua nhiều: Trẻ nhỏ</option>
+            <option value="c1">Khách mua nhiều: Học sinh</option>
+            <option value="c2">Khách mua nhiều: Sinh viên</option>
+            <option value="c3">Khách mua nhiều: Người đi làm</option>
+            <option value="c4">Khách mua nhiều: Thất nghiệp</option>
+            <option value="c5">Khách mua nhiều: Hưu trí</option>
           </select>
         </div>
         <div class="tbl-wrap" style="max-height:430px;overflow-y:auto">
@@ -1401,12 +1403,11 @@
             <thead>
               <tr>
                 <th>Mặt hàng</th>
-                <th>Nhóm · Nơi bày</th>
-                <th class="num">Nhập → Gợi ý</th>
-                <th class="num">Lãi (% / món)</th>
-                <th class="ctr">HSD</th>
-                <th class="ctr">Nhạy giá</th>
-                <th>Bán chạy nhất với</th>
+                <th>Nơi bày</th>
+                <th class="num">Giá nhập</th>
+                <th class="num">Giá nên bán</th>
+                <th class="num">Tiền lãi</th>
+                <th>HSD · Khách hay mua</th>
               </tr>
             </thead>
             <tbody id="skuBody"></tbody>
@@ -2160,15 +2161,22 @@
     // =========================================================================
     // TAB 4: SIÊU THỊ — AUTO PLANNER + PRECOMPUTED 132 SKUS
     // =========================================================================
+    const roundMartPrice = n => { const step = n >= 20000 ? 500 : 100; return Math.round(n / step) * step; };
     for (const s of APP.skus) {
       s._hay = (s.n + " " + s.g).toLowerCase();
       s._prof = s.p - s.c;
       s._pct = s._prof / s.c;
-      s._pctTxt = (s._pct * 100).toFixed(0);
       s._sumBuy = s.buy.reduce((a, b) => a + b, 0);
-      s._elBadge = s.el >= 3.0 ? `<span class="pill bad">⚠ Nhớ giá (${s.el})</span>`
-        : s.el <= 1.6 ? `<span class="pill ok">Dễ lời (${s.el})</span>` : `<span class="pill">Vừa (${s.el})</span>`;
-      s._topCust = s.buy.map((v, i) => ({ v, n: CUST_NAMES[i] })).sort((a, b) => b.v - a.v).slice(0, 2).filter(x => x.v > 0).map(x => `${x.n} (${x.v})`).join(", ");
+      s._canRaise = s.el <= 2.2;
+      s._strict = s.el >= 3.0;
+      s._recP = s._canRaise ? roundMartPrice(s.p * 1.04) : s.p;
+      s._redP = roundMartPrice(s.p * 0.90);
+      s._recProf = s._recP - s.c;
+      s._recPctTxt = Math.round((s._recProf / s.c) * 100);
+      s._priceBadge = s._canRaise ? `<span class="pill ok" style="font-size:0.7rem;padding:1px 6px">+4% · gốc ${vnd(s.p)}</span>`
+        : s._strict ? '<span class="pill bad" style="font-size:0.7rem;padding:1px 6px">Giữ giá gốc</span>'
+          : '<span class="pill" style="font-size:0.7rem;padding:1px 6px">Bán đúng giá</span>';
+      s._topCust = s.buy.map((v, i) => ({ v, n: CUST_NAMES[i] })).sort((a, b) => b.v - a.v).slice(0, 2).filter(x => x.v > 0).map(x => x.n).join(", ");
     }
 
     const MART_FEATS = [
@@ -2295,28 +2303,28 @@
       const staffTip = m2 < 100 ? `<b>1 quầy</b> · Thu ngân tự châm hàng (chưa cần thuê Châm hàng / Bảo vệ).`
         : m2 < 200 ? `<b>1–2 quầy</b> · Thuê thêm <b>Châm hàng</b> (chưa bắt buộc Bảo vệ).`
           : `<b>2–3 quầy</b> · Cần <b>Châm hàng + BẮT BUỘC Bảo vệ</b> mỗi ca.`;
-      const priceTip = avgSens <= 0.92 ? `Khách ít soi giá (×${avgSens.toFixed(2)}) → món ít nhạy giá để <b>+3% đến +4%</b>.`
-        : avgSens >= 1.12 ? `Khách soi giá kỹ (×${avgSens.toFixed(2)}) → giữ sát giá gợi ý, tập trung hàng bình dân.`
-          : `Nhạy giá trung bình (×${avgSens.toFixed(2)}) → giữ sát giá món nhớ giá, ăn biên món bánh kẹo/hoá phẩm.`;
+      const priceTip = avgSens <= 0.92 ? `Khách dễ tính → các món màu xanh cứ mạnh dạn <b>tăng +4%</b>.`
+        : avgSens >= 1.12 ? `Khách hay soi giá → bán <b>đúng giá gợi ý</b>, tập trung hàng bình dân.`
+          : `Khách bình thường → giữ giá món thiết yếu, <b>tăng +4%</b> các món màu xanh.`;
 
       const topDemo = pop.map((p, i) => ({ n: CUST_NAMES[i], p: Math.round(p * 100) })).sort((a, b) => b.p - a.p).slice(0, 3);
       const grpTags = Object.entries(grpMult).filter(([, m]) => Math.abs(m - 1) > 0.01).sort((a, b) => b[1] - a[1])
-        .map(([g, m]) => `<span class="pill ${m > 1 ? "ok" : "bad"}">${g} ×${m.toFixed(2).replace(/\.00$/, "")}</span>`).join(" ");
+        .map(([g, m]) => `<span class="pill ${m > 1 ? "ok" : "bad"}">${g} ${m > 1 ? "bán mạnh" : "bán chậm"}</span>`).join(" ");
 
       const topSell = [...scored].sort((a, b) => b.score - a.score).slice(0, 10);
-      const topRed = scored.filter(x => x.s.el >= 3.0 && x.margin >= 0.10).sort((a, b) => b.score - a.score).slice(0, 4);
-      const topProfit = scored.filter(x => x.s.el <= 2.2 && x.margin >= 0.20).sort((a, b) => (b.score * b.margin) - (a.score * a.margin)).slice(0, 6);
+      const topRed = scored.filter(x => x.s._strict && x.margin >= 0.10).sort((a, b) => b.score - a.score).slice(0, 4);
+      const topProfit = scored.filter(x => x.s._canRaise && x.margin >= 0.20).sort((a, b) => (b.score * b.margin) - (a.score * a.margin)).slice(0, 6);
 
       $("mpOutput").innerHTML = `<div class="plan-kpis">
-        <div class="plan-kpi"><strong><span>📍 Mặt bằng & Định giá</span><span class="pill ${trCls}">${tPct >= 0 ? "+" : ""}${tPct}%</span></strong>• ${priceTip}<br/>• <b>Khách chính:</b> ${topDemo.map(d => `${d.n} (${d.p}%)`).join(" · ")}</div>
-        <div class="plan-kpi"><strong><span>🏗️ Dựng tiệm & Kệ tủ</span><span class="pill blue">~${buildCost} triệu</span></strong>• Thợ làm <b>${buildDays} ngày</b> (miễn tiền thuê).<br/>• <b>Bố cục:</b> ${styleName}<br/>• <span style="color:var(--muted)">${styleTip}</span></div>
-        <div class="plan-kpi"><strong><span>👷 Nhân sự & Giờ cao điểm</span></strong>• ${staffTip}<br/>• ${shiftTip}</div>
-        <div class="plan-kpi"><strong><span>📦 Nhóm hàng nổi bật khu này</span></strong>${grpTags || '<span style="color:var(--muted)">Chưa có nhóm nào đột biến — nhập đều theo danh sách dưới.</span>'}${martState.season === "storm" ? '<div style="margin-top:5px;color:var(--red)"><b>🌧️ Cảnh báo bão:</b> Rau tăng +40% nhưng nguồn cung khan 50%.</div>' : ""}${martState.season === "tet" ? '<div style="margin-top:5px;color:var(--accent)"><b>🧧 Mẹo Tết:</b> Ôm sẵn Bánh kẹo, Đồ uống, Đồ khô trước rằm tháng Chạp!</div>' : ""}${martState.season === "hot" ? '<div style="margin-top:5px;color:var(--green)"><b>☀️ Nắng nóng:</b> Ưu tiên chia 2–3 ô cho Nước giải khát & Kem!</div>' : ""}</div>
+        <div class="plan-kpi"><strong><span>📍 Khách & Cách đặt giá</span><span class="pill ${trCls}">${tPct >= 0 ? "+" : ""}${tPct}% khách</span></strong>• ${priceTip}<br/>• <b>Khách chính:</b> ${topDemo.map(d => `${d.n} (${d.p}%)`).join(" · ")}</div>
+        <div class="plan-kpi"><strong><span>🏗️ Dựng tiệm & Bố cục kệ</span><span class="pill blue">~${buildCost} triệu</span></strong>• Thợ làm <b>${buildDays} ngày</b> (miễn thuê).<br/>• <b>Bố cục:</b> ${styleName}<br/>• <span style="color:var(--muted)">${styleTip}</span></div>
+        <div class="plan-kpi"><strong><span>👷 Nhân sự & Ca làm</span></strong>• ${staffTip}<br/>• ${shiftTip}</div>
+        <div class="plan-kpi"><strong><span>📦 Nhóm hàng theo khu</span></strong>${grpTags || '<span style="color:var(--muted)">Các nhóm bán đều nhau — nhập theo Top 10 bên dưới.</span>'}${martState.season === "storm" ? '<div style="margin-top:5px;color:var(--red)"><b>🌧️ Bão:</b> Rau bán rất chạy (+40%) nhưng dễ khan hàng.</div>' : ""}${martState.season === "tet" ? '<div style="margin-top:5px;color:var(--accent)"><b>🧧 Tết:</b> Ôm sẵn Bánh kẹo, Đồ uống, Đồ khô trước rằm tháng Chạp!</div>' : ""}${martState.season === "hot" ? '<div style="margin-top:5px;color:var(--green)"><b>☀️ Nắng nóng:</b> Dành 2–3 ô cho Nước giải khát & Kem!</div>' : ""}</div>
       </div>
       <div class="plan-cols">
-        <div class="plan-col"><h4><span>🔥 Top 10 món nên nhập nhất</span><span class="pill ok">Theo đúng khu</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ` <span class="pill gold">★ ×${x.im}</span>` : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">+${Math.round(x.margin * 100)}%</b></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>🔴 Top 4 "Mồi thẻ đỏ"</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món nhớ giá bán chạy nhất khu — giảm 10% vẫn có lời & kéo trọn +10% khách!</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">${x.s.g} · Giá ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--green)">Lãi +${Math.round(x.margin * 100)}%</b><br/><small>Giảm 10%: còn +${Math.max(0, Math.round((x.s.p * 0.9 - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>💎 Top 6 lời dày hợp khu</span><span class="pill ok">Dễ ăn biên</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Ít nhạy giá + bán chạy khu này — có thể đặt nhỉnh +3% đến +4%.</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small></span><span class="num"><b style="color:var(--green)">+${Math.round(x.margin * 100)}%</b> <small>(+${vnd(x.s._prof)})</small></span></div>`).join("")}</div>
+        <div class="plan-col"><h4><span>🔥 Top 10 món nên nhập</span><span class="pill ok">Bán chạy nhất</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">Lãi +${x.s._recPctTxt}%</b></span></div>`).join("")}</div>
+        <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giảm 10% trên 4 món này để kéo thêm <b>+10% khách</b> mà vẫn có lãi:</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Đặt ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
+        <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Đặt +4%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Khách ít để ý giá gốc — đặt sẵn mức dưới để ăn thêm lời:</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>+${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
       </div>`;
       renderSkus();
     }
@@ -2329,8 +2337,8 @@
 
       list.sort((a, b) => {
         if (sort === "fit") return fitOf(b) - fitOf(a);
-        if (sort === "margin") return b._pct - a._pct;
-        if (sort === "profit") return b._prof - a._prof;
+        if (sort === "margin") return (b._recProf / b.c) - (a._recProf / a.c);
+        if (sort === "profit") return b._recProf - a._recProf;
         if (sort === "demand") return b._sumBuy - a._sumBuy;
         if (sort === "elastic_hi") return b.el - a.el;
         if (sort === "elastic_lo") return a.el - b.el;
@@ -2341,15 +2349,14 @@
       $("skuCountPill").textContent = `${list.length} / ${APP.skus.length} mặt hàng`;
       $("skuBody").innerHTML = list.map(s => {
         const fitInfo = currentSkuScores.get(s.n);
-        const starTag = fitInfo && fitInfo.im > 1 ? ` <span class="pill gold">★ Khu ×${fitInfo.im}</span>` : "";
+        const starTag = fitInfo && fitInfo.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : "";
         return `<tr>
           <td><b>${s.n}</b>${starTag}<br/><small style="color:var(--muted)">Thùng ${s.pk}</small></td>
           <td>${s.g}<br/><small style="color:var(--muted)">${s.pl}</small></td>
-          <td class="num">${vnd(s.c)} → <b>${vnd(s.p)}</b></td>
-          <td class="num"><b style="color:var(--green)">+${s._pctTxt}%</b><br/><small>+${vnd(s._prof)}</small></td>
-          <td class="ctr">${s.life} ngày</td>
-          <td class="ctr">${s._elBadge}</td>
-          <td style="font-size:0.78rem">${s._topCust}</td>
+          <td class="num">${vnd(s.c)}</td>
+          <td class="num"><b style="color:${s._canRaise ? "var(--green)" : "var(--ink)"}">${vnd(s._recP)}</b><br/>${s._priceBadge}</td>
+          <td class="num"><b style="color:var(--green)">+${s._recPctTxt}%</b><br/><small>+${vnd(s._recProf)}</small></td>
+          <td style="font-size:0.79rem"><b>${s.life} ngày</b><br/><small style="color:var(--muted)">${s._topCust}</small></td>
         </tr>`;
       }).join("");
     }
