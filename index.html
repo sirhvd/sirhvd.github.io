@@ -1000,6 +1000,167 @@
     .fp-stat b {
       color: var(--ink);
     }
+
+    .fp-stock {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .fp-stock-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fp-stock-hd h3 {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .fp-stock-hd small {
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .fp-stock-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .fp-stab {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fp-stab:hover {
+      background: var(--soft);
+    }
+
+    .fp-stab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .fp-stab.active .fp-dot {
+      border-color: #fff;
+    }
+
+    .fp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      display: inline-block;
+    }
+
+    .fp-stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .fp-scard {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fp-scard-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fp-scard-hd strong {
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fp-scard-tip {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .fp-srow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.79rem;
+    }
+
+    .fp-srow:last-of-type {
+      border-bottom: 0;
+    }
+
+    .fp-slot-tag {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fp-scard-more {
+      margin-top: auto;
+      padding-top: 8px;
+      text-align: right;
+    }
+
+    .fp-sbar {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .fp-fix-hit {
+      cursor: pointer;
+    }
+
+    .fp-fix-hit:hover rect {
+      filter: brightness(0.95);
+    }
   </style>
 </head>
 
@@ -1358,6 +1519,13 @@
         </div>
         <div class="fp-stage" id="fpSvgBox"></div>
         <div class="fp-stats" id="fpStats"></div>
+        <div class="fp-stock">
+          <div class="fp-stock-hd">
+            <h3>📦 Bày món gì trên từng Kệ / Tủ cho lãi nhất? <small id="fpStockSub"></small></h3>
+            <div class="fp-stock-tabs" id="fpStockTabs"></div>
+          </div>
+          <div id="fpStockBody"></div>
+        </div>
       </div>
 
       <div class="card tips-collapsed" id="martTipsCard">
@@ -2465,7 +2633,7 @@
         <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giảm 10% trên 4 món này để kéo thêm <b>+10% khách</b> mà vẫn có lãi:</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Đặt ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
         <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Tăng thêm lời</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món khách không nhớ giá — cứ tăng lên mức dưới để ăn thêm lời (không mất khách):</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Gốc ${vnd(x.s.p)} · Tăng +${vnd(x.s._recDiff)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>Lãi +${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
       </div>`;
-      renderMartFloorplan();
+      renderMartFloorplan(scored, new Set(topRed.map(x => x.s.n)));
       renderSkus();
     }
 
@@ -2484,7 +2652,14 @@
       budget:   { ke: 0.68, mat: 0.14, dong: 0.10, sap: 0.08 }
     };
     const martCountersOf = a => Math.max(a < 100 ? 1 : 2, Math.min(8, Math.floor(a / 65)));
-    let martStyleKey = "balanced";
+    let martStyleKey = "balanced", martStockTab = "summary", lastMartStockPlan = null;
+    const MART_SLOT_AREA = { ke: 2.5 / 36, mat: 1.5 / 12, dong: 2.0 / 16, sap: 2.0 / 6 };
+    const MART_STOCK_META = {
+      ke:   { label: "Kệ đôi",  unit: "ô",  tip: "Đẩy đồ uống ra Kệ đôi (0đ tiền điện); món đầu bảng bày nhiều ô để không đứt hàng giờ cao điểm." },
+      mat:  { label: "Tủ mát",  unit: "ô",  tip: "Ưu tiên phủ kín Thịt / Sữa / Sữa chua trước; còn dư ô mới nhét thêm nước lạnh bán chạy." },
+      dong: { label: "Tủ đông", unit: "rổ", tip: "Đúng 16 món Đồ đông — dồn thêm rổ cho Kem hộp, Há cảo, Bánh bao để hút khách & tránh hết hàng." },
+      sap:  { label: "Sạp rau", unit: "ô",  tip: "Rau củ HSD ngắn (2–4 ngày) — chỉ chọn nhóm bán chạy & lời cao; từ 2 sạp trở lên nên ký HĐ HTX Đồng Xanh." }
+    };
 
     // 1:1 exact in-game reachOf(3) & reachOf(2) + martReach (#33542/#33543/#78507/#110759) + martLayoutStats (#33551)
     function evalMartReach(cols, rows, kho, door, items, builtInQuays) {
@@ -2815,7 +2990,157 @@
       return best;
     }
 
-    function renderMartFloorplan() {
+    function buildMartStockPlan(fp, scored, redSet) {
+      const area = fp.area, needM2 = fp.needM2;
+      // Exact #33795 martWant small-store focus (MART_SMALL_TO = 100, MART_SMALL_FOCUS = 1.45)
+      const focus = area < 100 ? 1 + 0.45 * (100 - Math.max(50, area)) / 50 : 1;
+      const rawW = scored.map(x => Math.pow(Math.max(0.01, x.score), focus));
+      const wSum = rawW.reduce((a, b) => a + b, 0) || 1;
+      const recs = scored.map((x, idx) => {
+        const s = x.s, isRed = redSet.has(s.n);
+        const want = rawW[idx] / wSum;
+        const need = Math.max(0.015, needM2 * want);
+        const effP = isRed ? s._redP : s._recP;
+        const prof = Math.max(100, effP - s.c);
+        const profPct = prof / s.c;
+        const spoilPen = (s.life <= 3 && area <= 110) ? (0.86 + 0.14 * Math.min(1, want * 140)) : 1;
+        const profitFactor = (0.65 + 0.35 * Math.min(2.2, profPct / 0.28) + 0.20 * Math.min(2.0, Math.log10(Math.max(1000, prof)) - 2.8)) * spoilPen;
+        return {
+          x, s, isRed, effP, want, need, prof, profPct, profitFactor,
+          canKe: s.pl.includes("Kệ đôi"), canMat: s.pl.includes("Tủ mát"),
+          canDong: s.pl.includes("Tủ đông"), canSap: s.pl.includes("Sạp rau"),
+          shown: 0, curApp: 0, slots: { ke: 0, mat: 0, dong: 0, sap: 0 }
+        };
+      });
+
+      const allocate = (pool, kind, totalSlots, stopWhenCapped) => {
+        const aSlot = MART_SLOT_AREA[kind];
+        let left = totalSlots;
+        // Cache nxtApp per item so Math.pow runs only once per chosen slot (O(slots), <0.5ms even at 500m²)
+        for (const r of pool) r._nxtApp = Math.min(1.08, Math.pow((r.shown + aSlot) / r.need, 0.8));
+        while (left > 0 && pool.length > 0) {
+          let bestR = null, bestScore = -1;
+          for (const r of pool) {
+            const dApp = r._nxtApp - r.curApp;
+            let sc = 0;
+            if (dApp > 1e-6) {
+              sc = r.want * dApp * r.profitFactor * (r.shown === 0 ? 1.18 : 1.0) * 1000;
+            } else if (!stopWhenCapped) {
+              sc = (r.want * r.profitFactor * 10) / ((r.slots[kind] + 1) * 1.35);
+            }
+            if (sc > bestScore) { bestScore = sc; bestR = r; }
+          }
+          if (!bestR || bestScore <= 0) break;
+          bestR.slots[kind]++;
+          bestR.shown += aSlot;
+          bestR.curApp = bestR._nxtApp;
+          bestR._nxtApp = Math.min(1.08, Math.pow((bestR.shown + aSlot) / bestR.need, 0.8));
+          left--;
+        }
+        return left;
+      };
+
+      allocate(recs.filter(r => r.canDong), "dong", fp.st.dongSlots, false);
+      allocate(recs.filter(r => r.canSap), "sap", fp.st.sapSlots, false);
+      const matRem = allocate(recs.filter(r => r.canMat && !r.canKe), "mat", fp.st.matSlots, true);
+      if (matRem > 0) allocate(recs.filter(r => r.canMat), "mat", matRem, false);
+      allocate(recs.filter(r => r.canKe), "ke", fp.st.keSlots, false);
+
+      const byKind = {};
+      for (const k of ["ke", "mat", "dong", "sap"]) {
+        const picked = recs.filter(r => r.slots[k] > 0)
+          .map(r => ({
+            s: r.s, slots: r.slots[k], im: r.x.im, isRed: r.isRed, effP: r.effP,
+            prof: r.prof, profPctTxt: Math.round(r.profPct * 100),
+            dualInMat: (k === "mat" && r.canKe), estShare: r.want * r.prof
+          }))
+          .sort((a, b) => (b.slots - a.slots) || (b.estShare - a.estShare));
+        const totalPool = recs.filter(r => k === "ke" ? r.canKe : k === "mat" ? r.canMat : k === "dong" ? r.canDong : r.canSap).length;
+        byKind[k] = {
+          picked, count: fp.st[k], availSlots: fp.st[k + "Slots"],
+          usedSlots: picked.reduce((a, b) => a + b.slots, 0),
+          totalPool, skipped: Math.max(0, totalPool - picked.length)
+        };
+      }
+      return { fp, byKind };
+    }
+
+    function setMartStockTab(tab) {
+      martStockTab = tab;
+      renderMartStockPlan();
+    }
+
+    function renderMartStockPlan() {
+      const tabsEl = $("fpStockTabs"), bodyEl = $("fpStockBody"), subEl = $("fpStockSub");
+      if (!tabsEl || !bodyEl || !lastMartStockPlan) return;
+      const { fp, byKind } = lastMartStockPlan;
+      if (subEl) subEl.textContent = `(khớp đúng ${fp.st.slots} ô trên sơ đồ · bấm vào tủ trên hình để lọc nhanh)`;
+
+      const tabDefs = [
+        { k: "summary", label: "✨ Tóm tắt 4 tủ", dot: "" },
+        ...["ke", "mat", "dong", "sap"].map(k => ({
+          k, label: `${MART_STOCK_META[k].label} (${byKind[k].availSlots} ${MART_STOCK_META[k].unit})`,
+          dot: MART_FIX[k].bd
+        }))
+      ];
+      tabsEl.innerHTML = tabDefs.map(t =>
+        `<button class="fp-stab${martStockTab === t.k ? " active" : ""}" onclick="setMartStockTab('${t.k}')">${t.dot ? `<i class="fp-dot" style="background:${t.dot}"></i>` : ""}${t.label}</button>`
+      ).join("");
+
+      const fmtPriceCol = (it) => {
+        if (it.isRed) return `<b style="color:var(--red)">${vnd(it.effP)}</b><br/><small style="color:var(--red)">🔴 Thẻ đỏ −10%</small>`;
+        if (it.s._canRaise && it.s._recDiff > 0) return `<b style="color:var(--green)">${vnd(it.effP)}</b><br/><small style="color:var(--green)">Tăng +${vnd(it.s._recDiff)}</small>`;
+        return `<b>${vnd(it.effP)}</b><br/><small style="color:var(--muted)">Giữ giá gốc</small>`;
+      };
+
+      if (martStockTab === "summary") {
+        bodyEl.innerHTML = `<div class="fp-stock-grid">${["ke", "mat", "dong", "sap"].map(k => {
+          const f = MART_FIX[k], m = MART_STOCK_META[k], d = byKind[k];
+          if (d.availSlots === 0) {
+            return `<div class="fp-scard" style="border-color:${f.bd}55"><div class="fp-scard-hd"><strong style="color:${f.tx}"><i class="fp-dot" style="background:${f.bd}"></i>${m.label}</strong><span class="pill">0 ${m.unit}</span></div><div class="fp-scard-tip">Khu Văn phòng / Trường nên <b>bỏ Sạp rau</b> để tránh hỏng hàng & dồn ô cho Đồ uống / Đồ đông bán chạy hơn.</div></div>`;
+          }
+          const topList = d.picked.slice(0, 7);
+          const rows = topList.map(it =>
+            `<div class="fp-srow"><span><b>${it.s.n}</b>${it.im > 1 ? ' <span style="color:var(--accent)">★</span>' : ""}${it.isRed ? ' <span title="Gắn thẻ đỏ -10%">🔴</span>' : ""}<br/><small style="color:var(--muted)">Bán ${vnd(it.effP)} · Lãi +${vnd(it.prof)}</small></span><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></div>`
+          ).join("");
+          return `<div class="fp-scard" style="border-color:${f.bd}66">
+            <div class="fp-scard-hd"><strong style="color:${f.tx}"><i class="fp-dot" style="background:${f.bd}"></i>${d.count} ${m.label}</strong><span class="pill" style="background:${f.bg};color:${f.tx}">${d.availSlots} ${m.unit} · ${d.picked.length} món</span></div>
+            <div class="fp-scard-tip">${m.tip}</div>
+            ${rows}
+            <div class="fp-scard-more"><button class="btn" onclick="setMartStockTab('${k}')">Xem đủ ${d.picked.length} món (${d.availSlots} ${m.unit}) →</button></div>
+          </div>`;
+        }).join("")}</div>`;
+        return;
+      }
+
+      const k = byKind[martStockTab] ? martStockTab : "ke";
+      const f = MART_FIX[k], m = MART_STOCK_META[k], d = byKind[k];
+      if (d.availSlots === 0) {
+        bodyEl.innerHTML = `<div class="fp-sbar"><span><b>${m.label}:</b> Sơ đồ hiện tại không đặt ${m.label} (khu Văn phòng / Trường nên bỏ Sạp rau khỏi lo hỏng).</span><button class="btn" onclick="setMartStockTab('summary')">← Về tóm tắt 4 tủ</button></div>`;
+        return;
+      }
+      const skipNote = d.skipped > 0
+        ? ` · <span style="color:var(--muted)">Đã bỏ qua <b>${d.skipped} món</b> bán chậm/dễ hỏng để dồn ô cho nhóm lời cao.</span>`
+        : ` · <span style="color:var(--green)">Phủ trọn 100% nhóm hàng!</span>`;
+      const rows = d.picked.map((it, idx) => `<tr>
+        <td><b>${idx + 1}. ${it.s.n}</b>${it.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${it.dualInMat ? ' <span class="pill blue">Ô trống tủ mát</span>' : ""}<br/><small style="color:var(--muted)">${it.s.g} · Thùng ${it.s.pk} · ${it.s.life <= 3 ? `<span style="color:var(--red)">HSD ${it.s.life} ngày</span>` : `HSD ${it.s.life} ngày`}</small></td>
+        <td class="ctr"><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></td>
+        <td class="num">${fmtPriceCol(it)}</td>
+        <td class="num"><b style="color:var(--green)">+${it.profPctTxt}%</b><br/><small style="color:var(--muted)">+${vnd(it.prof)}</small></td>
+      </tr>`).join("");
+      bodyEl.innerHTML = `<div class="fp-sbar" style="border-left:4px solid ${f.bd}">
+        <span><b style="color:${f.tx}">${d.count} ${m.label} · ${d.picked.length} món = ${d.usedSlots}/${d.availSlots} ${m.unit}</b>${skipNote}<br/><small style="color:var(--muted)">💡 ${m.tip}</small></span>
+        <button class="btn" onclick="setMartStockTab('summary')">← Tóm tắt 4 tủ</button>
+      </div>
+      <div class="tbl-wrap" style="max-height:360px;overflow-y:auto">
+        <table class="data">
+          <thead><tr><th>Món nên bày (xếp theo số ô & lãi)</th><th class="ctr">Số ${m.unit} bày</th><th class="num">Giá nên bán</th><th class="num">Tiền lãi / món</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function renderMartFloorplan(scored, redSet) {
       const box = $("fpSvgBox");
       if (!box) return;
       const fp = buildMartFloorplan(martState.area, martStyleKey);
@@ -2867,7 +3192,7 @@
         `<text x="${dx + dwPx / 2}" y="${dy + dhPx / 2 + 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a5b13">Trống 1,5m</text>` +
         `<text x="${dx + dwPx / 2}" y="${padT + H + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#237a4b">🚪 CỬA VÀO (${door.w / 2}m)</text>`;
 
-      // Fixtures (exact open slots & only open-face triangles)
+      // Fixtures (exact open slots & only open-face triangles; click shelf/cooler/freezer/produce to inspect stock)
       const fixSvg = items.map(it => {
         const f = MART_FIX[it.k];
         const rx = padL + it.x * cs + 1.5, ry = padT + it.y * cs + 1.5;
@@ -2879,7 +3204,8 @@
         const fs = rw >= 66 ? 10 : 8.5;
         const fTri = it.fOpen ? `<text x="${cx}" y="${ry + rh - 2}" text-anchor="middle" font-size="7.5" fill="${f.bd}">▾</text>` : "";
         const bTri = it.bOpen ? `<text x="${cx}" y="${ry + 8}" text-anchor="middle" font-size="7.5" fill="${f.bd}">▴</text>` : "";
-        return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="${f.bg}" stroke="${f.bd}" stroke-width="1.5"/>${bTri}<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${f.tx}">${lbl}</text>${fTri}`;
+        const inner = `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="${f.bg}" stroke="${f.bd}" stroke-width="1.5"/>${bTri}<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${f.tx}">${lbl}</text>${fTri}`;
+        return it.k === "quay" ? inner : `<g class="fp-fix-hit" onclick="setMartStockTab('${it.k}')"><title>Bấm để xem món nên bày trên ${f.name}</title>${inner}</g>`;
       }).join("");
 
       box.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg">` +
@@ -2914,6 +3240,10 @@
         <div class="fp-stat"><b>🛍️ ${st.slots} ô hàng · <span style="color:${trColor}">Hút khách ${trPct}%</span></b><br/><small style="color:var(--muted)">Bày ${st.m2.toFixed(1).replace(".", ",")} / trần ${capM2.toFixed(1).replace(".", ",")} m² · ${slotBreak}</small></div>
         <div class="fp-stat"><b>💰 Chi phí kệ + điện tủ: ~${(st.totalMo / 1e6).toFixed(2).replace(".", ",")}tr/tháng</b><br/><small style="color:var(--muted)">Chỉ ~${Math.round(st.perSlot / 1000)}k/ô · Điện tủ ${st.kwh.toFixed(1).replace(".0", "")} kWh/ngày (4k/kWh)</small></div>
         <div class="fp-stat"><b>💡 Mẹo xếp đúng sơ đồ</b><br/><small style="color:var(--muted)">${layoutNote}</small></div>`;
+      if (scored) {
+        lastMartStockPlan = buildMartStockPlan(fp, scored, redSet || new Set());
+        renderMartStockPlan();
+      }
     }
 
     function renderSkus() {
