@@ -2968,8 +2968,11 @@
                     }
                   }
 
-                  // 4. Mid bands (strongly prioritize missing dong/sap/mat so NO category is ever starved to 0!)
-                  for (const y of midBands) {
+                  // 4. Mid bands (when checkouts sit under kho, fill the band below checkouts first so 1-sided sap/dong/mat use the right pocket instead of clipping Kệ đôi to 18!)
+                  const orderedMid = (underKhoQuayLeftX < cols && midBands.length > 1)
+                    ? [...midBands].sort((a, b) => ((a >= kho.h + 2 && a < kho.h + 5) ? 0 : 1) - ((b >= kho.h + 2 && b < kho.h + 5) ? 0 : 1))
+                    : midBands;
+                  for (const y of orderedMid) {
                     if (plan.b2b === y) {
                       const maxUpX = (y < kho.h + 3) ? kho.x : cols;
                       const upArr = packUp(maxUpX - hwX, wantDong - pDong);
