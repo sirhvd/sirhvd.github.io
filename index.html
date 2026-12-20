@@ -1558,7 +1558,7 @@
         <div class="fp-legend">
           <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36 ô giữa / 18 ô sát tường · 0 điện)</span>
           <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô · ép tường trên)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (16 rổ · ép tường vẫn đủ 16 rổ)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (8 rổ · ép tường vẫn đủ 8 rổ)</span>
           <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô · ép tường)</span>
           <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Quầy thu ngân</span>
           <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho hàng</span>
@@ -1595,7 +1595,7 @@
             <div class="tip-card">
               <strong>📐 Luật lối đi 3×3 (1,5 m) & Ép tường</strong>
               • <b>Luật lối đi thật trong game:</b> Mọi kệ/tủ hàng đều bắt buộc <b>khung 3×3 ô (1,5 m)</b> đi lọt từ cửa vào (chỉ <b>Quầy thu ngân & Kho</b> đi lọt 2 ô / 1,0 m) → luôn mở <b>1 trục dọc rộng 3 ô (1,5 m)</b> bên trái từ cửa lên sát tường trên!<br />
-              • <b>Tường trên & Tường dưới:</b> Tủ 1 mặt (Tủ mát, Sạp rau) ép sát tường trên chạm sát Kho. <b>Tủ đông nằm</b> không bị chia đôi rổ → ép sát <b>tường cửa vào</b> vẫn giữ đủ <b>16/16 rổ</b>, nhường toàn bộ dãy giữa cho <b>Kệ đôi 36 ô</b>!
+              • <b>Tường trên & Tường dưới:</b> Tủ 1 mặt (Tủ mát, Sạp rau) ép sát tường trên chạm sát Kho. <b>Tủ đông nằm</b> không bị chia đôi rổ → ép sát <b>tường cửa vào</b> vẫn giữ đủ <b>8/8 rổ</b>, nhường toàn bộ dãy giữa cho <b>Kệ đôi 36 ô</b>!
             </div>
             <div class="tip-card">
               <strong>💡 Nhét càng nhiều ô có càng lãi không?</strong>
@@ -1756,7 +1756,7 @@
                 </tr>
                 <tr>
                   <td><b>Tủ đông nằm</b><br /><small style="color:var(--muted)">Cá viên, há cảo, kem</small></td>
-                  <td class="ctr"><b>16 rổ</b></td>
+                  <td class="ctr"><b>8 rổ</b></td>
                   <td class="num">500k</td>
                   <td class="ctr">4 kWh</td>
                 </tr>
@@ -1767,7 +1767,7 @@
                   <td class="ctr">0</td>
                 </tr>
                 <tr>
-                  <td><b>Quầy thu ngân</b><br /><small style="color:var(--muted)">Có sẵn 1 quầy khi dựng</small></td>
+                  <td><b>Quầy thu ngân</b><br /><small style="color:var(--muted)">Có sẵn 1–8 quầy miễn phí tuỳ m²</small></td>
                   <td class="ctr">Thanh toán</td>
                   <td class="num">600k</td>
                   <td class="ctr">0,6 kWh</td>
@@ -2677,7 +2677,7 @@
       </div>
       <div class="plan-cols">
         <div class="plan-col"><h4><span>🔥 Top 10 món nên nhập</span><span class="pill ok">Bán chạy nhất</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">Lãi +${x.s._recPctTxt}%</b></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giảm 10% trên 4 món này để kéo thêm <b>+10% khách</b> mà vẫn có lãi:</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giá gốc ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Đặt ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
+        <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giữ nguyên giá gốc rồi <b>bật nút Thẻ đỏ (−10%)</b> trong game để kéo <b>+10% khách</b> (game tự trừ thành giá lẻ trăm đồng):</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giữ giá ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Thẻ đỏ → ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
         <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Tăng thêm lời</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món khách không nhớ giá — cứ tăng lên mức dưới để ăn thêm lời (không mất khách):</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Gốc ${vnd(x.s.p)} · Tăng +${vnd(x.s._recDiff)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>Lãi +${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
       </div>`;
       renderMartFloorplan(scored, new Set(topRed.map(x => x.s.n)));
@@ -2687,7 +2687,7 @@
     const MART_FIX = {
       ke:   { name: "Kệ đôi",   short: "Kệ",   w: 5, h: 2, slots: 36, split: true,  area: 2.5, rent: 300000, kwh: 0,   faces: ["front", "back"], bg: "#d9f4e4", bd: "#2c8a56", tx: "#145230" },
       mat:  { name: "Tủ mát",   short: "Mát",  w: 3, h: 2, slots: 12, split: false, area: 1.5, rent: 800000, kwh: 5,   faces: ["front"],         bg: "#dceeff", bd: "#2868a6", tx: "#16426e" },
-      dong: { name: "Tủ đông",  short: "Đông", w: 4, h: 2, slots: 16, split: false, area: 2.0, rent: 500000, kwh: 4,   faces: ["front", "back"], bg: "#efe3ff", bd: "#7442b3", tx: "#48217a" },
+      dong: { name: "Tủ đông",  short: "Đông", w: 4, h: 2, slots: 8,  split: false, area: 2.0, rent: 500000, kwh: 4,   faces: ["front", "back"], bg: "#efe3ff", bd: "#7442b3", tx: "#48217a" },
       sap:  { name: "Sạp rau",  short: "Rau",  w: 4, h: 2, slots: 6,  split: false, area: 2.0, rent: 150000, kwh: 0,   faces: ["front"],         bg: "#ffecd6", bd: "#c96d1a", tx: "#7a3b06" },
       quay: { name: "Thu ngân", short: "Quầy", w: 4, h: 2, slots: 0,  split: false, area: 0.0, rent: 600000, kwh: 0.6, faces: ["front"],         bg: "#fff3c4", bd: "#b88412", tx: "#6e4b00" }
     };
@@ -2700,12 +2700,12 @@
     };
     const martCountersOf = a => Math.max(a < 100 ? 1 : 2, Math.min(8, Math.floor(a / 65)));
     let martStyleKey = "balanced", martStockTab = "summary", selectedMartFixUid = null, lastMartStockPlan = null;
-    const MART_SLOT_AREA = { ke: 2.5 / 36, mat: 1.5 / 12, dong: 2.0 / 16, sap: 2.0 / 6 };
+    const MART_SLOT_AREA = { ke: 2.5 / 36, mat: 1.5 / 12, dong: 2.0 / 8, sap: 2.0 / 6 };
     const MART_GRP_ORDER = { "Đồ uống": 0, "Bánh kẹo": 1, "Đồ khô": 2, "Gia vị": 3, "Hoá phẩm": 4, "Đồ mát": 5, "Đồ đông": 6, "Rau củ quả": 7 };
     const MART_STOCK_META = {
       ke:   { label: "Kệ đôi",  unit: "ô",  tip: "Đẩy đồ uống ra Kệ đôi (0đ tiền điện); mỗi kệ gom gọn theo từng nhóm hàng để dễ xếp trong game." },
       mat:  { label: "Tủ mát",  unit: "ô",  tip: "Ưu tiên phủ đủ 17 món Đồ mát trước để khách khỏi tìm không thấy; còn dư ô mới nhét thêm nước lạnh." },
-      dong: { label: "Tủ đông", unit: "rổ", tip: "Phủ đủ 16/16 món Đồ đông trước rồi mới nhân đôi rổ cho Kem hộp, Há cảo, Bánh bao bán chạy." },
+      dong: { label: "Tủ đông", unit: "rổ", tip: "Mỗi Tủ đông có 8 rổ (nhóm Đồ đông có 16 món) — 1 tủ chọn Top 8 bán chạy & lời cao; từ 2 tủ (16 rổ) phủ trọn 16/16 món!" },
       sap:  { label: "Sạp rau", unit: "ô",  tip: "Rau củ HSD ngắn (2–4 ngày) — chọn các món bán chạy & lời cao nhất khu này; từ 2 sạp nên ký HĐ HTX Đồng Xanh." }
     };
 
@@ -2916,7 +2916,7 @@
                   let tx = 0;
                   for (const k of topArr) if (add(k, tx, 0)) { tx += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
 
-                  // 2. Bottom wall (Tủ đông keeps 16/16 baskets on 1 face; fill rest with 0-elec Kệ 18!)
+                  // 2. Bottom wall (Tủ đông keeps 8/8 baskets on 1 face; fill rest with 0-elec Kệ 18!)
                   if (plan.hasBot) {
                     const botY = rows - 2, botArr = packUp(cols - (door.x + door.w), Math.min(wantDong - pDong, botDongCap));
                     let bx = cols - botArr.reduce((s, k) => s + MART_FIX[k].w, 0);
@@ -2999,7 +2999,7 @@
                               for (let m = 0; m <= maxM; m++) {
                                 const used = k * 5 + d * 4 + s * 4 + m * 3;
                                 const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
-                                const sl = k * 36 + d * 16 + s * 6 + m * 12;
+                                const sl = k * 36 + d * 8 + s * 6 + m * 12;
                                 const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
                                 const sc = k * 520 + d * 780 + s * 640 + hitM * 680 + (overM ? (area <= 50 ? 220 : -150) : 0) + m2 * 40 + sl + used * 4;
                                 if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
@@ -3223,7 +3223,7 @@
       ).join("");
 
       const fmtPriceCol = (it) => {
-        if (it.isRed) return `<b style="color:var(--red)">${vnd(it.effP)}</b><br/><small style="color:var(--red)">🔴 Thẻ đỏ −10%</small>`;
+        if (it.isRed) return `<b>${vnd(it.s.p)}</b><br/><small style="color:var(--red)">🔴 Bật thẻ đỏ −10% → ${vnd(it.effP)}</small>`;
         if (it.s._canRaise && it.s._recDiff > 0) return `<b style="color:var(--green)">${vnd(it.effP)}</b><br/><small style="color:var(--green)">Tăng +${vnd(it.s._recDiff)}</small>`;
         return `<b>${vnd(it.effP)}</b><br/><small style="color:var(--muted)">Giữ giá gốc</small>`;
       };
@@ -3244,7 +3244,7 @@
         const pos = list.findIndex(x => x.uid === fix.uid);
         const prevUid = pos > 0 ? list[pos - 1].uid : null;
         const nextUid = pos < list.length - 1 ? list[pos + 1].uid : null;
-        const sideLbl = k === "ke" ? (fix.openFaces === 1 ? "sát tường · 1 mặt" : "giữa nhà · 2 mặt") : (k === "dong" ? "đủ 16 rổ" : "1 mặt mở");
+        const sideLbl = k === "ke" ? (fix.openFaces === 1 ? "sát tường · 1 mặt" : "giữa nhà · 2 mặt") : (k === "dong" ? "đủ 8 rổ" : "1 mặt mở");
         const stripHtml = `<div class="fp-fstrip">
           <button class="fp-fchip" onclick="setMartStockTab('${k}')">Tất cả ${list.length} ${m.label}</button>
           ${list.map(x => `<button class="fp-fchip${x.uid === fix.uid ? " active" : ""}" onclick="selectMartFixture(${x.uid})">${f.short} #${x.num} (${x.openSlots})</button>`).join("")}
@@ -3274,7 +3274,7 @@
           }
           const topList = d.picked.slice(0, 6);
           const rows = topList.map(it =>
-            `<div class="fp-srow"><span><b>${it.s.n}</b>${it.im > 1 ? ' <span style="color:var(--accent)">★</span>' : ""}${it.isRed ? ' <span title="Gắn thẻ đỏ -10%">🔴</span>' : ""}<br/><small style="color:var(--muted)">Bán ${vnd(it.effP)} · Lãi +${vnd(it.prof)}</small></span><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></div>`
+            `<div class="fp-srow"><span><b>${it.s.n}</b>${it.im > 1 ? ' <span style="color:var(--accent)">★</span>' : ""}${it.isRed ? ' <span title="Giữ giá gốc rồi bật nút Thẻ đỏ -10%">🔴</span>' : ""}<br/><small style="color:var(--muted)">${it.isRed ? `Gốc ${vnd(it.s.p)} · Thẻ đỏ → ${vnd(it.effP)}` : `Bán ${vnd(it.effP)}`} · Lãi +${vnd(it.prof)}</small></span><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></div>`
           ).join("");
           const firstUid = list.length ? list[0].uid : null;
           return `<div class="fp-scard" style="border-color:${f.bd}66">
@@ -3415,7 +3415,7 @@
       const layoutNote = b2b !== null
         ? "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b>, rồi xếp dãy áp lưng + tường dưới đúng lưới 0,5m!"
         : hasBotWall
-          ? "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b> để mở trục trái 1,5m; ép <b>Tủ đông sát tường dưới</b> (giữ đủ 16/16 rổ)!"
+          ? "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b> để mở trục trái 1,5m; ép <b>Tủ đông sát tường dưới</b> (giữ đủ 8/8 rổ)!"
           : "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b> để mở trục trái 1,5m; sát tường dưới là lối đi 1,5m của dãy cuối.";
       $("fpStats").innerHTML = `
         <div class="fp-stat"><b>📦 Thiết bị cần thuê</b><br/>${parts}</div>
