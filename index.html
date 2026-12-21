@@ -4013,7 +4013,7 @@
       return { overlap, khoOk, blocked, st };
     }
 
-    function buildMartFloorplan(area, scored) {
+    function buildMartFloorplan(area, scored, redSet) {
       const halfH = Math.max(5, Math.min(16, Math.round(Math.sqrt(area / 2))));
       const rows = halfH * 2, cols = Math.max(rows, Math.round((area / halfH) * 2));
       const khoCells = Math.round(Math.max(8, area * 0.1) * 4);
@@ -4064,6 +4064,10 @@
             const shift = kho.h - y;
             addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
           }
+          if (y >= kho.h && y < kho.h + 3 && (kho.h + 3) - y <= slack) {
+            const shift = (kho.h + 3) - y;
+            addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
+          }
           if (y >= kho.h && y < kho.h + 4 && (kho.h + 4) - y <= slack) {
             const shift = (kho.h + 4) - y;
             addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
@@ -4076,11 +4080,58 @@
         if (penB >= 5 && (rows - 2) - (penB + 4) >= 3) addModes(bandsStd.slice(0, -1), penB, true);
       }
 
-      const sapOpts = sh.sap > 0 ? uniq([targetSap, capSap, Math.min(capSap + 1, 18)]) : [0];
-      const matOpts = uniq([targetMat, capMat]);
-      const dongOpts = uniq([targetDong, capDong]);
+      const sapOpts = sh.sap > 0 ? uniq([targetSap, capSap, Math.min(capSap + 1, 20)]) : [0];
+      const matOpts = uniq(area >= 150 ? [Math.max(1, targetMat - 1), targetMat, capMat] : [targetMat, capMat]);
+      const dongOpts = uniq(area >= 150 ? [targetDong, capDong, Math.min(capDong + 1, 10)] : [targetDong, capDong]);
+      const pdCache = new Map(), puCache = new Map();
+      const packDown = (W, rS, rM, rD) => {
+        if (W < 3) return [];
+        rS = Math.max(0, rS); rM = Math.max(0, rM); rD = Math.max(0, rD);
+        const key = `${W}|${rS}|${rM}|${rD}`;
+        const hit = pdCache.get(key);
+        if (hit) return hit;
+        let bestRow = null;
+        for (let s = 0; s <= Math.min(rS, Math.floor(W / 4)); s++) {
+          for (let m = 0; m <= Math.min(rM, Math.floor((W - s * 4) / 3)); m++) {
+            const remSM = W - s * 4 - m * 3;
+            const maxD = Math.min(rD, Math.floor(remSM / 4));
+            for (let d = 0; d <= maxD; d++) {
+              const rem = remSM - d * 4, k = Math.floor(rem / 5), left = rem - k * 5;
+              const used = s * 4 + m * 3 + d * 4 + k * 5;
+              const sc = s * 660 + m * 680 + d * 450 + k * 340 + used * 6 - left * 2;
+              if (!bestRow || sc > bestRow.sc) bestRow = { s, m, d, k, sc };
+            }
+          }
+        }
+        const out = [];
+        for (let i = 0; i < bestRow.s; i++) out.push("sap");
+        for (let i = 0; i < bestRow.m; i++) out.push("mat");
+        for (let i = 0; i < bestRow.d; i++) out.push("dong");
+        for (let i = 0; i < bestRow.k; i++) out.push("ke");
+        pdCache.set(key, out);
+        return out;
+      };
+      const packUp = (W, rD) => {
+        if (W < 4) return [];
+        rD = Math.max(0, rD);
+        const key = `${W}|${rD}`;
+        const hit = puCache.get(key);
+        if (hit) return hit;
+        let bestRow = null;
+        for (let d = 0; d <= Math.min(rD, Math.floor(W / 4)); d++) {
+          const k = Math.floor((W - d * 4) / 5), used = d * 4 + k * 5;
+          const sc = d * 550 + k * 360 + used * 8;
+          if (!bestRow || sc > bestRow.sc) bestRow = { d, k, sc };
+        }
+        const out = [];
+        for (let i = 0; i < bestRow.d; i++) out.push("dong");
+        for (let i = 0; i < bestRow.k; i++) out.push("ke");
+        puCache.set(key, out);
+        return out;
+      };
 
       let best = null;
+      const byTuple = new Map();
       for (const plan of bandPlans) {
         const bands = plan.bands;
         for (const wantSap of sapOpts) {
@@ -4101,37 +4152,6 @@
                     const add = (k, x, y) => { const f = MART_FIX[k]; if (occ(x, y, f.w, f.h)) return false; items.push({ k, x, y, w: f.w, h: f.h }); return true; };
 
                     let pSap = 0, pMat = 0, pDong = 0;
-                    const packDown = (W, rS, rM, rD) => {
-                      let bestRow = null;
-                      for (let s = 0; s <= Math.min(rS, Math.floor(W / 4)); s++) {
-                        for (let m = 0; m <= Math.min(rM, Math.floor((W - s * 4) / 3)); m++) {
-                          for (let d = 0; d <= Math.min(rD, Math.floor((W - s * 4 - m * 3) / 4)); d++) {
-                            const rem = W - s * 4 - m * 3 - d * 4, k = Math.floor(rem / 5), left = rem - k * 5;
-                            const used = s * 4 + m * 3 + d * 4 + k * 5;
-                            const sc = s * 660 + m * 680 + d * 450 + k * 340 + used * 6 - left * 2;
-                            if (!bestRow || sc > bestRow.sc) bestRow = { s, m, d, k, sc };
-                          }
-                        }
-                      }
-                      const out = [];
-                      for (let i = 0; i < bestRow.s; i++) out.push("sap");
-                      for (let i = 0; i < bestRow.m; i++) out.push("mat");
-                      for (let i = 0; i < bestRow.d; i++) out.push("dong");
-                      for (let i = 0; i < bestRow.k; i++) out.push("ke");
-                      return out;
-                    };
-                    const packUp = (W, rD) => {
-                      let bestRow = null;
-                      for (let d = 0; d <= Math.min(rD, Math.floor(W / 4)); d++) {
-                        const k = Math.floor((W - d * 4) / 5), used = d * 4 + k * 5;
-                        const sc = d * 550 + k * 360 + used * 8;
-                        if (!bestRow || sc > bestRow.sc) bestRow = { d, k, sc };
-                      }
-                      const out = [];
-                      for (let i = 0; i < bestRow.d; i++) out.push("dong");
-                      for (let i = 0; i < bestRow.k; i++) out.push("ke");
-                      return out;
-                    };
 
                     // 1. Top wall flush against kho (reserve right end for checkouts if qMode === "top")
                     const topQuayW = (plan.qMode === "top") ? Math.min(counters, Math.floor((kho.x - 4) / 4)) * 4 : 0;
@@ -4192,19 +4212,29 @@
                       }
                     }
 
-                    // 4. Mid bands (when checkouts sit under kho, fill the band below checkouts first so 1-sided sap/dong/mat use the right pocket instead of clipping Kệ đôi to 18!)
-                    const orderedMid = (underKhoQuayLeftX < cols && midBands.length > 1)
-                      ? [...midBands].sort((a, b) => ((a >= kho.h + 2 && a < kho.h + 5) ? 0 : 1) - ((b >= kho.h + 2 && b < kho.h + 5) ? 0 : 1))
+                    // 4. Mid bands (fill bands directly under kho/checkouts first so 1-sided sap/dong/mat use the right pocket instead of clipping Kệ đôi to 18!)
+                    const isUnderKhoPocket = y => (underKhoQuayLeftX < cols ? (y >= kho.h + 2 && y < kho.h + 5) : (y >= kho.h && y < kho.h + 3));
+                    const orderedMid = midBands.length > 1
+                      ? [...midBands].sort((a, b) => (isUnderKhoPocket(a) ? 0 : 1) - (isUnderKhoPocket(b) ? 0 : 1))
                       : midBands;
                     for (const y of orderedMid) {
                       if (plan.b2b === y) {
                         const maxUpX = (y < kho.h + 3) ? kho.x : cols;
                         const upArr = packUp(maxUpX - hwX, wantDong - pDong);
-                        let x = hwX;
-                        for (const k of upArr) if (add(k, x, y)) { x += MART_FIX[k].w; if (k === "dong") pDong++; }
+                        let x = hwX, upKeStart = maxUpX, upKeEnd = hwX;
+                        for (const k of upArr) {
+                          if (add(k, x, y)) {
+                            if (k === "ke") { if (upKeStart === maxUpX) upKeStart = x; upKeEnd = x + MART_FIX[k].w; }
+                            x += MART_FIX[k].w; if (k === "dong") pDong++;
+                          }
+                        }
                         const loArr = packDown(cols - frontQuayEndX, wantSap - pSap, wantMat - pMat, wantDong - pDong);
                         x = frontQuayEndX;
-                        for (const k of loArr) if (add(k, x, y + 2)) { x += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                        for (const k of loArr) {
+                          const w = MART_FIX[k].w;
+                          if (k === "ke" && x < upKeEnd && x + w > upKeStart) x = upKeEnd;
+                          if (add(k, x, y + 2)) { x += w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                        }
                       } else {
                         const startX = (y === frontBandY && frontQuayEndX > hwX) ? frontQuayEndX : hwX;
                         let maxX = cols;
@@ -4215,19 +4245,19 @@
                           const needD = Math.max(0, wantDong - pDong), needS = Math.max(0, wantSap - pSap), needM = Math.max(0, wantMat - pMat);
                           let bestMid = null;
                           for (let k = 0; k <= Math.floor(availW / 5); k++) {
-                            for (let d = 0; d <= Math.min(needD, Math.floor((availW - k * 5) / 4)); d++) {
-                              const r1 = availW - k * 5 - d * 4;
+                            const r0 = availW - k * 5;
+                            for (let d = 0; d <= Math.min(needD, Math.floor(r0 / 4)); d++) {
+                              const r1 = r0 - d * 4;
                               for (let s = 0; s <= Math.min(needS, Math.floor(r1 / 4)); s++) {
                                 const r2 = r1 - s * 4;
-                                const maxM = Math.min(needM + (r2 >= 3 && area <= 100 ? 1 : 0), Math.floor(r2 / 3));
-                                for (let m = 0; m <= maxM; m++) {
-                                  const used = k * 5 + d * 4 + s * 4 + m * 3;
-                                  const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
-                                  const sl = k * 36 + d * 8 + s * 6 + m * 12;
-                                  const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
-                                  const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? (area <= 50 ? 220 : -150) : 0) + m2 * 40 + used * 4;
-                                  if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
-                                }
+                                const m = area <= 50
+                                  ? Math.min(needM + (r2 >= 3 ? 1 : 0), Math.floor(r2 / 3))
+                                  : Math.min(needM, Math.floor(r2 / 3));
+                                const used = k * 5 + d * 4 + s * 4 + m * 3;
+                                const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
+                                const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
+                                const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? 220 : 0) + m2 * 40 + used * 4;
+                                if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
                               }
                             }
                           }
@@ -4277,8 +4307,12 @@
                       const appeal = wSum > 0 ? app / wSum : 1;
                       const trafficMult = Math.pow(appeal, 1.75);
                       const obj = grossScale * trafficMult - ev.st.totalMo;
-                      if (!best || obj > best.obj) {
-                        best = { area, cols, rows, kho, door, bands, b2b: plan.b2b, hasBotWall: plan.hasBot, items: items.map(x => ({ ...x })), st: ev.st, blocked: 0, needM2, capM2, trafficMult, obj };
+                      const tKey = `${ev.st.mat}|${ev.st.dong}|${ev.st.sap}`;
+                      const prevT = byTuple.get(tKey);
+                      if (!prevT || obj > prevT.obj) {
+                        const cand = { area, cols, rows, kho, door, bands, b2b: plan.b2b, hasBotWall: plan.hasBot, items: items.map(x => ({ ...x })), st: ev.st, blocked: 0, needM2, capM2, trafficMult, obj };
+                        byTuple.set(tKey, cand);
+                        if (!best || obj > best.obj) best = cand;
                       }
                     }
                   }
@@ -4287,6 +4321,17 @@
             }
           }
         }
+      }
+      if (best && scored && byTuple.size > 1) {
+        const rs = redSet || new Set();
+        const topCands = [...byTuple.values()].sort((a, b) => b.obj - a.obj).slice(0, 8);
+        let bestReal = best, bestNet = -1e18;
+        for (const c of topCands) {
+          const sp = buildMartStockPlan(c, scored, rs, true);
+          const realNet = grossScale * sp.realTrafficMult - c.st.totalMo - 0.12 * grossScale * (1 - sp.covWant);
+          if (realNet > bestNet) { bestNet = realNet; bestReal = c; }
+        }
+        best = bestReal;
       }
       return best;
     }
@@ -4304,7 +4349,7 @@
       return fixLists;
     }
 
-    function buildMartStockPlan(fp, scored, redSet) {
+    function buildMartStockPlan(fp, scored, redSet, lightOnly) {
       const area = fp.area, needM2 = fp.needM2;
       const floorArea = Math.max(25, area - 15);
       // Exact #33795 martWant small-store focus (MART_SMALL_TO = 100, MART_SMALL_FOCUS = 1.45)
@@ -4444,6 +4489,12 @@
       if (rem > 0) rem = boostAntiOut(keAll, "ke", rem);
       if (rem > 0) allocate(keAll, "ke", rem, false);
 
+      let covCnt = 0, covWant = 0;
+      for (const r of recs) if (r.shown > 0) { covCnt++; covWant += r.want; }
+      const realAppeal = recs.reduce((s, r) => s + r.want * r.curApp, 0);
+      const realTrafficMult = Math.pow(realAppeal, 1.75);
+      if (lightOnly) return { covCnt, covWant, realAppeal, realTrafficMult };
+
       const fixLists = numberMartFixtures(fp);
       const byKind = {}, byFixture = new Map();
       for (const k of ["ke", "mat", "dong", "sap"]) {
@@ -4486,10 +4537,6 @@
         }
       }
 
-      let covCnt = 0, covWant = 0;
-      for (const r of recs) if (r.shown > 0) { covCnt++; covWant += r.want; }
-      const realAppeal = recs.reduce((s, r) => s + r.want * r.curApp, 0);
-      const realTrafficMult = Math.pow(realAppeal, 1.75);
       return { fp, byKind, byFixture, fixLists, covCnt, covPct: Math.round(covWant * 100), realAppeal, realTrafficMult };
     }
 
@@ -4630,7 +4677,7 @@
       const box = $("fpSvgBox");
       if (!box) return;
       if (!Array.isArray(scored)) scored = computeMartScores().scored;
-      const fp = buildMartFloorplan(martState.area, scored);
+      const fp = buildMartFloorplan(martState.area, scored, redSet);
       numberMartFixtures(fp);
       closeMartFixtureModal();
       const { cols, rows, kho, door, bands, b2b, hasBotWall, items, st, blocked, capM2 } = fp;
@@ -4721,7 +4768,7 @@
       $("fpDimLbl").textContent = `(${dimStr} · ${cols}×${rows} ô · mỗi ô 0,5m)`;
       const badge = $("fpBadge");
       badge.className = `pill ${blocked === 0 ? "ok" : "bad"}`;
-      badge.textContent = blocked === 0 ? "✓ Đạt chuẩn khung 3×3 (1,5m) trong game · Kho mở" : `⚠ ${blocked} tủ bị chắn`;
+      badge.textContent = blocked === 0 ? "✓ Thông lối 1,5m toàn bộ · Kho mở" : `⚠ ${blocked} tủ bị chắn`;
 
       const parts = [
         st.ke ? `<b>${st.ke}</b> Kệ đôi` : "", st.mat ? `<b>${st.mat}</b> Tủ mát` : "",
