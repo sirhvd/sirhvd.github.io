@@ -2368,76 +2368,6 @@
 
     <!-- ================= TAB 4: SIÊU THỊ ================= -->
     <section id="tab-mart" class="tab-pane">
-      <div class="card">
-        <h2>
-          <span>🛒 Bước 1: Chọn thông tin siêu thị của bạn</span>
-          <span class="pill ok" id="mpScorePill">Chọn đặc điểm bên dưới</span>
-        </h2>
-        <div class="mp-subhd">
-          <span>📍 Đặc điểm mặt bằng:</span>
-          <button class="mp-clear-btn" onclick="clearMartFeats()">✕ Bỏ chọn</button>
-        </div>
-        <div class="mart-chips" id="mpFeatChips"></div>
-        <div class="mp-setup-grid">
-          <label class="area-box" title="Nhập đúng diện tích m² siêu thị của bạn (50–500 m²)">
-            <span>📐 Diện tích:</span>
-            <input type="number" id="mpArea" min="50" max="500" step="1" value="80" oninput="onMartAreaInput()"
-              onchange="renderMartPlanner()" />
-            <span>m²</span>
-            <small id="mpDimHint">6×13,5m</small>
-          </label>
-          <select id="mpWealth" onchange="renderMartPlanner()" title="Xem ở nút Dân số › Mức sống trên bản đồ khu phố">
-            <option value="low">Phường: Bình dân</option>
-            <option value="mid" selected>Phường: Trung bình</option>
-            <option value="high">Phường: Giàu</option>
-          </select>
-          <select id="mpSeason" onchange="renderMartPlanner()">
-            <option value="normal" selected>Mùa: Ngày thường</option>
-            <option value="hot">Mùa: ☀️ Nắng nóng</option>
-            <option value="tet">Mùa: 🧧 Tết</option>
-            <option value="storm">Mùa: 🌧️ Mưa / Bão</option>
-          </select>
-        </div>
-        <div id="mpOutput"></div>
-      </div>
-
-      <div class="card">
-        <h2>
-          <span>🗺️ Bước 2: Xếp kệ &amp; chạm từng Kệ / Tủ xem món bày <small id="fpDimLbl"
-              style="font-weight:500;color:var(--muted);margin-left:6px"></small></span>
-          <span class="pill ok" id="fpBadge">100% thông lối 1,5m</span>
-        </h2>
-        <div class="fp-legend">
-          <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36/18 ô · 0
-            điện)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (8
-            rổ)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Thu ngân</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho</span>
-        </div>
-        <div class="fp-zoom-bar">
-          <span>👆 Chạm Kệ / Tủ trên sơ đồ để xem món bày · <b>Màn hình nhỏ:</b> bấm Phóng to để vuốt &amp; chạm dễ
-            hơn</span>
-          <span class="fp-zoom-btns">
-            <button class="btn active" id="fpZoomFit" onclick="setMartFpZoom('fit')">📐 Vừa màn hình</button>
-            <button class="btn" id="fpZoom100" onclick="setMartFpZoom('100')">🔍 Phóng to (1:1)</button>
-            <button class="btn" id="fpZoom140" onclick="setMartFpZoom('140')">🔎 Rất to (140%)</button>
-          </span>
-        </div>
-        <div class="fp-stage" id="fpSvgBox"></div>
-        <div class="fp-stats" id="fpStats"></div>
-        <div class="fp-stock collapsed" id="fpStockBox">
-          <div class="fp-stock-top">
-            <h3>📦 Bày món gì trên từng Kệ / Tủ cho lãi nhất? <small id="fpStockSub"></small></h3>
-            <button class="btn" id="fpStockToggleBtn" onclick="toggleMartStockBox()">Mở danh sách ▾</button>
-          </div>
-          <div class="fp-stock-tabs" id="fpStockTabs"></div>
-          <div id="fpStockBody"></div>
-        </div>
-      </div>
-
       <div class="card tips-collapsed" id="martTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
@@ -2609,6 +2539,76 @@
               ngày đạt ~70–85% sức hút tối đa, lúc đó tăng giá nhóm ăn biên để chốt lãi tối đa!
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🛒 Bước 1: Chọn thông tin siêu thị của bạn</span>
+          <span class="pill ok" id="mpScorePill">Chọn đặc điểm bên dưới</span>
+        </h2>
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm mặt bằng:</span>
+          <button class="mp-clear-btn" onclick="clearMartFeats()">✕ Bỏ chọn</button>
+        </div>
+        <div class="mart-chips" id="mpFeatChips"></div>
+        <div class="mp-setup-grid">
+          <label class="area-box" title="Nhập đúng diện tích m² siêu thị của bạn (50–500 m²)">
+            <span>📐 Diện tích:</span>
+            <input type="number" id="mpArea" min="50" max="500" step="1" value="80" oninput="onMartAreaInput()"
+              onchange="renderMartPlanner()" />
+            <span>m²</span>
+            <small id="mpDimHint">6×13,5m</small>
+          </label>
+          <select id="mpWealth" onchange="renderMartPlanner()" title="Xem ở nút Dân số › Mức sống trên bản đồ khu phố">
+            <option value="low">Phường: Bình dân</option>
+            <option value="mid" selected>Phường: Trung bình</option>
+            <option value="high">Phường: Giàu</option>
+          </select>
+          <select id="mpSeason" onchange="renderMartPlanner()">
+            <option value="normal" selected>Mùa: Ngày thường</option>
+            <option value="hot">Mùa: ☀️ Nắng nóng</option>
+            <option value="tet">Mùa: 🧧 Tết</option>
+            <option value="storm">Mùa: 🌧️ Mưa / Bão</option>
+          </select>
+        </div>
+        <div id="mpOutput"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🗺️ Bước 2: Xếp kệ &amp; chạm từng Kệ / Tủ xem món bày <small id="fpDimLbl"
+              style="font-weight:500;color:var(--muted);margin-left:6px"></small></span>
+          <span class="pill ok" id="fpBadge">100% thông lối 1,5m</span>
+        </h2>
+        <div class="fp-legend">
+          <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36/18 ô · 0
+            điện)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (8
+            rổ)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Thu ngân</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho</span>
+        </div>
+        <div class="fp-zoom-bar">
+          <span>👆 Chạm Kệ / Tủ trên sơ đồ để xem món bày · <b>Màn hình nhỏ:</b> bấm Phóng to để vuốt &amp; chạm dễ
+            hơn</span>
+          <span class="fp-zoom-btns">
+            <button class="btn active" id="fpZoomFit" onclick="setMartFpZoom('fit')">📐 Vừa màn hình</button>
+            <button class="btn" id="fpZoom100" onclick="setMartFpZoom('100')">🔍 Phóng to (1:1)</button>
+            <button class="btn" id="fpZoom140" onclick="setMartFpZoom('140')">🔎 Rất to (140%)</button>
+          </span>
+        </div>
+        <div class="fp-stage" id="fpSvgBox"></div>
+        <div class="fp-stats" id="fpStats"></div>
+        <div class="fp-stock collapsed" id="fpStockBox">
+          <div class="fp-stock-top">
+            <h3>📦 Bày món gì trên từng Kệ / Tủ cho lãi nhất? <small id="fpStockSub"></small></h3>
+            <button class="btn" id="fpStockToggleBtn" onclick="toggleMartStockBox()">Mở danh sách ▾</button>
+          </div>
+          <div class="fp-stock-tabs" id="fpStockTabs"></div>
+          <div id="fpStockBody"></div>
         </div>
       </div>
 
