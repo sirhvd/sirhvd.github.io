@@ -493,17 +493,16 @@
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 4px 12px;
       margin-bottom: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 14px;
+      display: flex;
+      flex-direction: column;
       font-size: var(--fs-body);
-      line-height: 1.44;
+      line-height: 1.48;
     }
-    .mb-row { display: flex; align-items: flex-start; gap: 6px; }
-    .mb-row.full { grid-column: 1 / -1; padding-top: 5px; border-top: 1px dashed var(--border); }
-    .mb-ico { flex-shrink: 0; line-height: 1.35; }
+    .mb-row { display: flex; align-items: flex-start; gap: 7px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+    .mb-row:last-child { border-bottom: 0; }
+    .mb-ico { flex-shrink: 0; line-height: 1.4; }
     .mb-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
 
     .plan-m-tabs { display: none; gap: 5px; margin-bottom: 8px; }
@@ -797,7 +796,7 @@
 
     /* ================= MOBILE & SMALL TABLET VERTICAL CARDS (<= 768px) ================= */
     @media (max-width: 768px) {
-      .mart-brief { grid-template-columns: 1fr; gap: 6px; padding: 9px 10px; }
+      .mart-brief { padding: 3px 10px; }
       .plan-m-tabs { display: flex; }
       .plan-cols { grid-template-columns: 1fr; }
       .plan-cols > .plan-col { display: none; }
@@ -869,11 +868,11 @@
       .brand-row { margin-bottom: 6px; }
       .brand-row h1 { line-height: 1.25; }
 
-      .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; }
+      .nav-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; overflow: visible; }
       .nav-btn { flex-direction: column; gap: 2px; padding: 6px 2px 7px; border-radius: 10px 10px 0 0; min-height: 48px; text-align: center; }
-      .nav-ic { font-size: 1.1rem; line-height: 1.1; }
+      .nav-ic { font-size: 1.08rem; line-height: 1.1; }
       .nav-full { display: none; }
-      .nav-short { display: block; font-size: 0.74rem; line-height: 1.15; letter-spacing: -0.01em; }
+      .nav-short { display: block; font-size: 0.71rem; line-height: 1.15; letter-spacing: -0.02em; }
 
       .wrap { margin: 10px auto 26px; padding: 0 max(8px, env(safe-area-inset-left, 0px)); }
       .card { padding: 11px; border-radius: 12px; margin-bottom: 10px; }
@@ -961,7 +960,7 @@
       .fp-zoom-bar { flex-direction: column; align-items: stretch; }
       .fp-zoom-btns { justify-content: space-between; }
       .fp-zoom-btns .btn { flex: 1; text-align: center; }
-      .nav-short { font-size: 0.7rem; }
+      .nav-short { font-size: 0.66rem; }
     }
 
     @media (pointer: coarse) {
@@ -978,10 +977,11 @@
         <h1>📘 Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</h1>
       </div>
       <nav class="nav-tabs">
-        <button class="nav-btn active" onclick="openTab('silk', this)"><span class="nav-ic">🌺</span><span class="nav-full">Build Hoa Lụa 5★</span><span class="nav-short">Hoa Lụa 5★</span></button>
+        <button class="nav-btn active" onclick="openTab('silk', this)"><span class="nav-ic">🌺</span><span class="nav-full">Build Hoa Lụa 5★</span><span class="nav-short">Hoa Lụa</span></button>
         <button class="nav-btn" onclick="openTab('flower', this)"><span class="nav-ic">💐</span><span class="nav-full">Tiệm Hoa Tươi</span><span class="nav-short">Hoa Tươi</span></button>
         <button class="nav-btn" onclick="openTab('orchid', this)"><span class="nav-ic">🪴</span><span class="nav-full">Tiệm Lan &amp; Cây Cảnh</span><span class="nav-short">Lan &amp; Cây</span></button>
         <button class="nav-btn" onclick="openTab('mart', this)"><span class="nav-ic">🛒</span><span class="nav-full">Siêu Thị</span><span class="nav-short">Siêu Thị</span></button>
+        <button class="nav-btn" onclick="openTab('hotel', this)"><span class="nav-ic">🏨</span><span class="nav-full">Khách Sạn</span><span class="nav-short">Khách Sạn</span></button>
       </nav>
     </div>
   </header>
@@ -1546,6 +1546,142 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= TAB 5: KHÁCH SẠN ================= -->
+    <section id="tab-hotel" class="tab-pane">
+      <div class="card">
+        <h2>
+          <span>🧮 Kiểm tra nhanh Lô đất, Số phòng &amp; Nhân sự Khách sạn</span>
+          <span class="pill ok" id="htRoomPill">20 phòng · Điểm vàng</span>
+        </h2>
+        <div class="mp-setup-grid">
+          <label class="area-box" title="Nhập diện tích (m²) mảnh đất dự định xây khách sạn">
+            <span>📐 Diện tích đất:</span>
+            <input type="number" id="htArea" min="20" max="300" step="1" value="74" oninput="renderHotelCalc()" />
+            <span>m²</span>
+            <small id="htFloorHint">4 phòng/tầng</small>
+          </label>
+          <select id="htGrade" onchange="renderHotelCalc()">
+            <option value="nghi">Hạng: Nhà nghỉ (giá mềm, ăn giờ)</option>
+            <option value="mini" selected>Hạng: Khách sạn Mini</option>
+            <option value="cao">Hạng: Khách sạn Cao cấp (lời nhất)</option>
+          </select>
+          <select id="htZone" onchange="renderHotelCalc()">
+            <option value="du_lich" selected>Khu: Phố đi bộ / Du lịch (đông nhất)</option>
+            <option value="van_phong">Khu: Văn phòng (Doanh nhân ×2,5)</option>
+            <option value="benh_vien">Khu: Gần bệnh viện (Nuôi bệnh ×4)</option>
+            <option value="gan_chua">Khu: Gần chùa (Hành hương ×4)</option>
+            <option value="gan_cho">Khu: Gần chợ / Ngã tư (Tài xế ×2,5)</option>
+            <option value="dan_cu">Khu: Dân cư / Trường học</option>
+            <option value="hem">Vị trí: Trong hẻm</option>
+          </select>
+        </div>
+        <div id="htOutput"></div>
+      </div>
+
+      <div class="card" id="hotelTipsCard">
+        <h2>
+          <span>📚 Cẩm nang Mẹo, Bẫy cần tránh &amp; Cơ chế Khách sạn</span>
+          <span class="hd-acts">
+            <button class="btn js-tips-all" onclick="toggleCardTipsAll('hotelTipsCard')">📖 Xem hết</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('hotelTipsCard')">Thu gọn ▴</button>
+          </span>
+        </h2>
+        <div class="tip-tabs">
+          <button class="btn active" onclick="setCardTipTab('hotelTipsCard',0,this)">🏗️ Chọn đất, Mẫu xây &amp; Hầm xe</button>
+          <button class="btn" onclick="setCardTipTab('hotelTipsCard',1,this)">⚖️ Giấy tờ &amp; Công an</button>
+          <button class="btn" onclick="setCardTipTab('hotelTipsCard',2,this)">💰 Giá phòng &amp; Sao App</button>
+          <button class="btn" onclick="setCardTipTab('hotelTipsCard',3,this)">🌸 Combo tiệm nhà &amp; Xe nước</button>
+          <button class="btn" onclick="setCardTipTab('hotelTipsCard',4,this)">👷 Nhân sự &amp; Tính cách</button>
+        </div>
+        <div class="tip-body">
+          <div class="tip-pane active" data-t="0">
+            <div class="tip-card">
+              <strong>📐 Điểm vàng 74–80 m² (Trần cứng 20 phòng)</strong>
+              • <b>Diện tích chỉ quyết định số phòng</b> (còn Hạng do mẫu thiết kế lúc xây chọn — Mini/Cao cấp cần mặt tiền <b>≥ 4×9 m = 36 m²</b>, Nhà nghỉ <b>≥ 3×5 m</b>).<br />
+              • Khách sạn cao tối đa <b>6 tầng</b> (trệt làm sảnh + <b>5 tầng phòng</b>), mỗi tầng khóa trần <b>4 phòng</b> → tối đa chỉ <b>20 phòng</b> (đạt đủ từ <b>74 m²</b>: 10 m² thang + 4×16 m²).<br />
+              • <b>Tránh lô 70–73 m²</b> (thiếu 1–4 m² tụt còn <b>15 phòng</b>, mất 25% doanh thu!) và <b>tránh lô quá rộng (&gt;100 m²)</b> (không thêm phòng mà đội tiền xây).
+            </div>
+            <div class="tip-card">
+              <strong>🏆 Chọn Mẫu xây &amp; Hạng nào lời nhất?</strong>
+              • <b>Cao cấp (Tân cổ điển):</b> tổng lãi ròng cao nhất nếu đúng <b>Phường Giàu + Du lịch / Văn phòng</b>, nhưng nặng chi phí (9 NV lương ×1,15, 70% đặt App mất hoa hồng, không có khách giờ).<br />
+              • <b>⭐ Mini Hiện đại (món hời ẩn!):</b> tiền xây chỉ nhỉnh hơn Mini thường <b>+3%</b> mà giá phòng cao hơn <b>+20%</b>, chỉ cần 6 NV &amp; vẫn ăn khách giờ (35%) → <b>chơi Mini luôn chọn mẫu Hiện đại, đừng chọn mẫu thường!</b><br />
+              • <b>Nhà nghỉ:</b> vốn xây rẻ hơn ~3 tỷ (không thang máy), không cần Bảo vệ, cực mạnh khách giờ (80%) → hợp nhất <b>Phường bình dân / Hẻm / Gần bệnh viện, chợ</b>.
+            </div>
+            <div class="tip-card">
+              <strong>🚗 Làm chỗ đỗ Ô tô NGAY lúc xây &amp; Né tự giành khách</strong>
+              • <b>Làm chỗ đỗ ô tô ngay từ đầu:</b> xây xong mới gọi anh Tư sửa thêm bị đội giá <b>×1,5 lần</b> (và chờ sửa nhiều ngày). Có chỗ đậu xe giúp tăng giá phòng (<b>+3%</b> Mini / <b>+6%</b> Cao cấp), kéo mạnh khách ô tô <b>×1,5</b> và khách đoàn <b>+30%</b>.<br />
+              • <b>Không xây 2 khách sạn cùng hạng trong cùng 1 khu:</b> khách khu đó bị chia cho tất cả khách sạn trong khu → tự chia khách với chính mình! *(1 Cao cấp giữa khu Nhà nghỉ thì ít đụng khách).*
+            </div>
+          </div>
+          <div class="tip-pane" data-t="1">
+            <div class="tip-card">
+              <strong>📋 2 giấy bắt buộc trước khi hết 7 ngày gia hạn</strong>
+              • <b>1. Bổ sung ngành "Dịch vụ lưu trú"</b> vào giấy Hộ kinh doanh (thiếu sẽ bị công an báo phường lập biên bản phạt).<br />
+              • <b>2. Xin giấy An ninh trật tự (ANTT):</b> lệ phí chỉ <b>300.000đ</b>, chờ <b>5 ngày làm việc</b>.<br />
+              • <b>Chưa có giấy ANTT mà đón khách:</b> công an kiểm tra gấp 3 lần (<b>12%/tối</b> thay vì 4%/tối), bắt gặp phạt thẳng <b>10.000.000đ/lần</b>!
+            </div>
+            <div class="tip-card">
+              <strong>🚔 Quên khai báo lưu trú phạt 500k/khách</strong>
+              • Mỗi khách nhận phòng bắt buộc bấm <b>Khai báo lưu trú</b> trên máy lễ tân. Công an ghé kiểm tra buổi tối thấy khách chưa khai sẽ phạt <b>500.000đ/khách</b> (tối đa <b>5.000.000đ/lần</b>).<br />
+              • <b>Mẹo siêu nhàn:</b> Thuê <b>Lễ tân</b> đi làm → lễ tân tự khai báo cho mọi khách, kể cả khai bù giúp những khách chủ tự nhận trước đó!
+            </div>
+          </div>
+          <div class="tip-pane" data-t="2">
+            <div class="tip-card">
+              <strong>🏷️ Đổi Hạng miễn phí &amp; Cấm "treo biển sang hơn nhà"</strong>
+              • Tab <i>Lưu trú</i> buổi tối cho <b>đổi hạng miễn phí</b> ngay lập tức.<br />
+              • <b>Tuyệt đối không nâng hạng khống</b> (xây mẫu Nhà nghỉ/Mini nhưng treo biển Cao cấp): khách vào thấy không xứng hạng sẽ chấm <b>2–3★</b>, tụt sạch điểm App!<br />
+              • Ngược lại, <b>hạ hạng không bị phạt sao</b> (chỉ bớt khách sộp).
+            </div>
+            <div class="tip-card">
+              <strong>⭐ Giữ ≥ 4,7★ App &amp; Bẫy hoa hồng khách bùng phòng</strong>
+              • Giữ App <b>≥ 4,2★</b> để tăng tiếng vang (<b>≥ 4,7★</b> lên nhanh nhất; dưới <b>4,0★</b> bị tụt). Đặt đắt hơn giá gợi ý hoặc phụ thu lễ quá tay bị trừ sao rất nặng (hệ số phạt 1,5). <b>Thứ 7 &amp; CN</b> khách tự tăng <b>×1,3</b>.<br />
+              • <b>Bẫy No-show (khách đặt App không tới):</b> sang hôm sau nhớ vào tab <i>Đặt</i> bấm <b>báo App</b> — nếu quên, App vẫn thu hoa hồng như thể khách đã ở! *(Có lễ tân thì tự báo giúp).*
+            </div>
+          </div>
+          <div class="tip-pane" data-t="3">
+            <div class="tip-card">
+              <strong>🌸🍰 Lấy hoa &amp; bánh từ tiệm nhà (Gói Trang trí phòng)</strong>
+              • Khách đặt trước hay kèm gói trang trí: <b>Sinh nhật (600k)</b>, <b>Kỷ niệm (500k)</b>, <b>Tân hôn (800k)</b> *(Cao cấp còn nhân <b>×1,35</b>)*!<br />
+              • Nếu bạn đã mở <b>Tiệm Hoa tươi / Tiệm Bánh</b>, khách sạn tự lấy đồ tiệm nhà: riêng bánh sinh nhật lấy tiệm nhà chỉ tốn vốn <b>120k</b> thay vì mua ngoài <b>250k</b> → lãi gọn cả 2 đầu!
+            </div>
+            <div class="tip-card">
+              <strong>🥤 Trick Xe nước đậu ngay trước cửa Khách sạn</strong>
+              • Có <b>Xe nước</b> thì buổi tối chọn điểm đẩy xe ngay <b>trước cửa Khách sạn của mình</b>.<br />
+              • Khách đang ở khách sạn rất hay xuống mua nước — <b>VÀ bạn kiêm luôn đứng quầy lễ tân:</b> có khách tới quầy hay điện thoại bàn reo là màn xe nước báo ngay, bấm sang tiếp <b>không tốn tiền xe, không mất thời gian di chuyển</b>!
+            </div>
+          </div>
+          <div class="tip-pane" data-t="4">
+            <div class="tip-card">
+              <strong>🌙 Mẹo tiết kiệm lương ở Nhà nghỉ &amp; Tạp vụ ngoài</strong>
+              • <b>Nhà nghỉ không xếp ca đêm:</b> lễ tân ca ngày tự ngủ trực đêm, <b>không cần thuê Bảo vệ</b> (khách khuya bấm chuông vẫn nhận). Nhà nghỉ <b>≤ 6 phòng</b> lễ tân rảnh tay tự dọn luôn, chưa cần thuê Buồng phòng.<br />
+              • <b>Tạp vụ dọn ngoài rất rẻ:</b> chỉ <b>30.000đ/lượt (25 phút)</b> → phòng ít hoặc ngày cao điểm check-out dồn gọi tạp vụ ngoài lời hơn nuôi thêm người cả tháng.
+            </div>
+            <div class="tip-card">
+              <strong>🥤 Minibar &amp; Đứng quầy mặc cả</strong>
+              • <b>Minibar:</b> nước suối là <b>miễn phí (0đ)</b>, chỉ <b>nước ngọt lon</b> mới có lãi (vốn 9k, bán <b>15k</b> → lời +6k/lon). Nhớ gọi thùng trước khi cạn kho để đỡ bị mua lẻ.<br />
+              • <b>Nghe máy:</b> lễ tân luôn giữ cứng giá niêm yết &amp; tự giảm giá đoàn; chủ tự đứng quầy có thể linh hoạt bớt nhẹ để chốt khách hỏi giá.
+            </div>
+            <div class="tip-tbl-block">
+              <h4>👥 Bảng 18 Tính cách nhân viên Khách sạn (săn tuyển &amp; né gấp)</h4>
+              <div class="tbl-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Tính cách</th>
+                      <th>Vị trí</th>
+                      <th>Tác động thực tế</th>
+                    </tr>
+                  </thead>
+                  <tbody id="htTraitBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="fx-modal-bg" id="fxModalBg" onclick="if(event.target===this)closeMartFixtureModal()">
@@ -1625,7 +1761,7 @@
     }
 
     // Lazy tab initialization (renders non-active tabs only when first opened)
-    const tabReady = { silk: true, flower: false, orchid: false, mart: false };
+    const tabReady = { silk: true, flower: false, orchid: false, mart: false, hotel: false };
     function openTab(id, btn) {
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1636,6 +1772,7 @@
         if (id === "flower") { renderFlowerOcc(); renderFlowers(); }
         else if (id === "orchid") { renderOrchidTab(); }
         else if (id === "mart") { renderMartPlanner(); renderMartMeta(); }
+        else if (id === "hotel") { renderHotelCalc(); renderHotelTraits(); }
       }
     }
 
@@ -2405,7 +2542,7 @@
       $("mpOutput").innerHTML = `<div class="mart-brief">
         <div class="mb-row"><span class="mb-ico">🏷️</span><div><b>Đặt giá:</b> ${priceTip} · <small style="color:var(--muted)">Dựng ~${buildCost}tr (${buildDays} ngày)</small></div></div>
         <div class="mb-row"><span class="mb-ico">👷</span><div><b>Nhân sự:</b> ${staffTip} · <small style="color:var(--muted)">${shiftTip}</small></div></div>
-        <div class="mb-row full"><span class="mb-ico">🔥</span><div><b>Bán chạy khu này:</b> <span class="mb-tags">${grpTags || '<span style="color:var(--muted)">Các nhóm bán đều</span>'}</span>${seaAlert}<br/><small style="color:var(--muted)">💡 ${styleTip}</small></div></div>
+        <div class="mb-row"><span class="mb-ico">🔥</span><div><b>Bán chạy khu này:</b> <span class="mb-tags">${grpTags || '<span class="muted">Các nhóm bán đều</span>'}</span>${seaAlert}<br/><small class="muted">💡 ${styleTip}</small></div></div>
       </div>
       <div class="plan-m-tabs">
         <button class="btn${martPlanTab === 0 ? " active" : ""}" onclick="setMartPlanTab(0)">🔥 Top 10</button>
@@ -3291,6 +3428,95 @@
         <td data-lbl="Lịch giao & Lưu ý"><div>${s.drop} · Ổn định ${s.khan}%${s.nd ? `<br/><span class="pill bad">⚠ ${s.nd}% cận date</span>` : ""}</div></td>
       </tr>`).join("");
       $("traitBody").innerHTML = [...APP.traits].sort((a, b) => (a.bad ? 1 : 0) - (b.bad ? 1 : 0)).map(t => `<tr>
+        <td><span class="pill ${t.bad ? "bad" : "ok"}">${t.bad ? "✕" : "✓"} ${t.n}</span></td>
+        <td data-lbl="Vị trí">${t.role}</td>
+        <td data-lbl="Tác động thực tế"><div>${t.eff}${t.w !== 1 ? ` <small class="muted">(Lương ×${t.w})</small>` : ""}</div></td>
+      </tr>`).join("");
+    }
+
+    // =========================================================================
+    // TAB 5: KHÁCH SẠN (Exact hotelRoomsOf #36243 + Staff Seats & Traits #2522)
+    // =========================================================================
+    const HOTEL_TRAITS = [
+      { n: "Khéo miệng", role: "Lễ tân", eff: "Khách chịu chi thêm +8% ngân sách", w: 1.05, bad: false },
+      { n: "Nói tiếng Anh", role: "Lễ tân", eff: "Kéo thêm +40% khách Tây (rất ngon ở Cao cấp / Du lịch)", w: 1.1, bad: false },
+      { n: "Chu đáo", role: "Lễ tân", eff: "Cộng +0,1★ đánh giá App", w: 1, bad: false },
+      { n: "Nhanh nhẹn", role: "Lễ tân", eff: "Cộng +0,05★ đánh giá App", w: 1, bad: false },
+      { n: "Nhanh tay", role: "Buồng phòng", eff: "Dọn phòng nhanh gấp ×1,5 (cực hời!)", w: 1.05, bad: false },
+      { n: "Kỹ tính", role: "Buồng phòng", eff: "Cộng +0,1★ nhưng dọn chậm hơn (×0,75)", w: 1, bad: false },
+      { n: "Thật thà", role: "Buồng phòng", eff: "Cộng +0,05★ đánh giá App", w: 1, bad: false },
+      { n: "Niềm nở", role: "Bảo vệ", eff: "Cộng +0,1★ đánh giá App", w: 1, bad: false },
+      { n: "Tỉnh ngủ", role: "Bảo vệ", eff: "Cộng +0,05★ đánh giá App", w: 1, bad: false },
+      { n: "Lực lưỡng", role: "Bảo vệ", eff: "Cộng +0,05★ đánh giá App", w: 1.05, bad: false },
+      { n: "Mặt lạnh", role: "Lễ tân", eff: "Trừ −0,1★ & khách bớt chi −4%", w: 0.92, bad: true },
+      { n: "Hay quên", role: "Lễ tân", eff: "Trừ −0,05★ đánh giá App", w: 0.92, bad: true },
+      { n: "Ngủ gật ca đêm", role: "Lễ tân", eff: "Trừ −0,05★ đánh giá App", w: 0.95, bad: true },
+      { n: "Tắt mắt", role: "Buồng phòng", eff: "Chôm đồ kho minibar (2 món/lần) — né tuyệt đối!", w: 0.92, bad: true },
+      { n: "Ẩu", role: "Buồng phòng", eff: "Trừ −0,1★ đánh giá App", w: 0.92, bad: true },
+      { n: "Chậm", role: "Buồng phòng", eff: "Dọn phòng chậm còn một nửa (×0,5)", w: 0.95, bad: true },
+      { n: "Hay ngủ gật", role: "Bảo vệ", eff: "Trừ −0,05★ đánh giá App", w: 0.92, bad: true },
+      { n: "Hay nhậu", role: "Bảo vệ", eff: "Trừ −0,05★ đánh giá App", w: 0.95, bad: true }
+    ];
+
+    const HOTEL_ZONES = {
+      du_lich: "Đông khách nhất game! Mạnh khách Tây, Gia đình, Phượt → rất hợp <b>Mini / Cao cấp</b> (nhớ làm chỗ đỗ ô tô ngay lúc xây).",
+      van_phong: "Khách <b>Doanh nhân &amp; Công tác ×2,5</b> — cực hợp <b>Cao cấp (m2) / Hiện đại (m1)</b>, giá cao &amp; dễ lấp phòng ngày thường.",
+      benh_vien: "Khách <b>Nuôi bệnh ×4</b> quanh năm (ở dài 3–10 đêm) → cực hợp <b>Nhà nghỉ / Mini</b> giá mềm, kín phòng rất đều.",
+      gan_chua: "Khách <b>Hành hương ×4</b> (rất đông dịp lễ, rằm, đầu năm) → hợp <b>Nhà nghỉ / Mini</b>.",
+      gan_cho: "Khách <b>Tài xế ×2,5</b> (hay thuê giờ &amp; nghỉ 1 đêm) → hợp <b>Nhà nghỉ</b> (tỉ lệ đặt giờ tới 80%).",
+      dan_cu: "Lưu lượng khách lưu trú thưa nhất (chỉ đông nhẹ dịp Tết/về quê &amp; cặp đôi) → cân nhắc <b>Nhà nghỉ</b> vốn nhẹ thay vì Cao cấp.",
+      hem: "Trong hẻm <b>không có chỗ đỗ ô tô</b> &amp; mặc định hợp <b>Nhà nghỉ</b> — không nên xây mẫu sang hay treo biển Cao cấp!"
+    };
+
+    function renderHotelCalc() {
+      const area = Math.max(20, Math.min(300, +($("htArea").value) || 74));
+      const grade = ($("htGrade") || {}).value || "mini";
+      const zone = ($("htZone") || {}).value || "du_lich";
+      const perFloor = Math.max(1, Math.min(4, Math.floor((area - 10) / 16)));
+      const rooms = perFloor * 5;
+
+      if ($("htFloorHint")) $("htFloorHint").textContent = `${perFloor} phòng/tầng`;
+      const pill = $("htRoomPill");
+      let landAdvice, pillCls = "ok", pillTxt = `${rooms} phòng · Điểm vàng`;
+      if (area >= 74 && area <= 85) {
+        landAdvice = `<b>Lô đất chuẩn điểm vàng!</b> Đạt trần tối đa <b>20/20 phòng</b> mà tiền xây tiết kiệm nhất.`;
+      } else if (area >= 68 && area < 74) {
+        pillCls = "bad"; pillTxt = `${rooms} phòng · Thiếu ${74 - area} m²!`;
+        landAdvice = `<b class="c-red">Hơi tiếc!</b> Chỉ thiếu <b>${74 - area} m²</b> nữa là lên đủ <b>20 phòng</b> (+33% doanh thu) — nên ráng tìm lô từ <b>74 m²</b>!`;
+      } else if (area > 85 && area <= 105) {
+        pillCls = "gold"; pillTxt = `${rooms} phòng · Chạm trần`;
+        landAdvice = `Đã chạm trần tối đa <b>20 phòng</b> (dư ${area - 74} m² tiện làm thêm chỗ đậu ô tô tầng trệt).`;
+      } else if (area > 105) {
+        pillCls = "bad"; pillTxt = `${rooms} phòng · Dư ${area - 74} m²`;
+        landAdvice = `<b class="c-red">Phí tiền xây!</b> Game khóa trần <b>20 phòng</b> (từ 74 m² đã đủ) — dư <b>${area - 74} m²</b> không thêm phòng mà đội tiền xây theo m² sàn!`;
+      } else {
+        pillCls = "gold"; pillTxt = `${rooms} phòng (${perFloor}/tầng)`;
+        landAdvice = `Xây được <b>${rooms} phòng</b> (${perFloor} phòng/tầng × 5 tầng). Mốc lên thêm phòng: <b>42 m²</b> (10p) · <b>58 m²</b> (15p) · <b>74 m²</b> (20p).`;
+      }
+      if (pill) { pill.className = `pill ${pillCls}`; pill.textContent = pillTxt; }
+
+      const seats = { nghi: [1, 0, 8], mini: [2, 1, 8], cao: [3, 2, 5] }[grade];
+      const [lt, bv, perBp] = seats;
+      const bp = (grade === "nghi" && rooms <= 6) ? 0 : Math.max(1, Math.ceil(rooms / perBp));
+      const staffNote = grade === "nghi"
+        ? (bp === 0 ? "≤ 6 phòng lễ tân tự dọn + không xếp ca đêm lễ tân tự trực đêm (tiết kiệm tối đa!)." : "Không xếp ca đêm thì lễ tân ca ngày tự trực đêm, không cần thuê Bảo vệ.")
+        : (grade === "cao" ? "Cao cấp cần 1 buồng phòng / 5 phòng (lương ×1,15) — nhớ ưu tiên Buồng phòng Nhanh tay!" : "1 buồng phòng / 8 phòng · lễ tân &amp; bảo vệ chia ca ngày/đêm.");
+
+      const warn = (zone === "hem" && grade !== "nghi")
+        ? `<br/><span class="c-red">⚠ <b>Cảnh báo:</b> Lô trong hẻm không nên làm ${grade === "cao" ? "Cao cấp" : "Mini"} vì thiếu chỗ đỗ ô tô và khách sộp ít vào hẻm!</span>`
+        : (grade !== "nghi" && area < 36)
+          ? `<br/><span class="c-red">⚠ <b>Chưa đủ diện tích:</b> Xây mẫu ${grade === "cao" ? "Cao cấp" : "Mini"} cần lô tối thiểu <b>4×9 m (36 m²)</b>! Dưới 36 m² chỉ xây được Nhà nghỉ.</span>`
+          : (grade !== "nghi" ? `<br/><small class="muted">🚗 Mẹo: Làm chỗ đỗ ô tô ngay lúc xây (+${grade === "cao" ? "6%" : "3%"} giá phòng, ×1,5 khách ô tô, +30% khách đoàn).</small>` : "");
+
+      $("htOutput").innerHTML = `<div class="mart-brief">
+        <div class="mb-row"><span class="mb-ico">🏢</span><div><b>Quy mô (${rooms} phòng · 6 tầng):</b> ${landAdvice}</div></div>
+        <div class="mb-row"><span class="mb-ico">👷</span><div><b>Đội hình chuẩn:</b> <b>${lt}</b> Lễ tân · <b>${bp}</b> Buồng phòng · <b>${bv}</b> Bảo vệ<br/><small class="muted">${staffNote}</small></div></div>
+        <div class="mb-row"><span class="mb-ico">📍</span><div><b>Gợi ý khu vực:</b> ${HOTEL_ZONES[zone]}${warn}</div></div>
+      </div>`;
+    }
+
+    function renderHotelTraits() {
+      $("htTraitBody").innerHTML = HOTEL_TRAITS.map(t => `<tr>
         <td><span class="pill ${t.bad ? "bad" : "ok"}">${t.bad ? "✕" : "✓"} ${t.n}</span></td>
         <td data-lbl="Vị trí">${t.role}</td>
         <td data-lbl="Tác động thực tế"><div>${t.eff}${t.w !== 1 ? ` <small class="muted">(Lương ×${t.w})</small>` : ""}</div></td>
