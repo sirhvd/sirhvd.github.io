@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</title>
   <style>
     :root {
@@ -22,11 +22,18 @@
       --blue: #1e5788;
       --blue-bg: #e8f2fb;
       --border: #e5d6c3;
+
+      /* Unified Type Scale */
+      --fs-title: 1.15rem;
+      --fs-h2: 1rem;
+      --fs-h3: 0.9rem;
+      --fs-body: 0.86rem;
+      --fs-sm: 0.8rem;
+      --fs-xs: 0.75rem;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
@@ -34,82 +41,73 @@
       background: var(--bg);
       color: var(--ink);
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.48;
+      overflow-x: clip;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+
+    /* Utility classes */
+    .muted { color: var(--muted); }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-accent { color: var(--accent); }
+    .hd-acts { display: flex; gap: 6px; align-items: center; }
+    .sub-note { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 7px; }
+    .occ-note { margin-top: 8px; font-size: var(--fs-sm); color: #7a1820; }
 
     /* Header + Main Navigation Tabs */
     header {
       background: linear-gradient(135deg, #4a2c1c, #6f402b);
       color: #fff9f0;
-      padding: 12px 16px 0;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
       position: sticky;
       top: 0;
       z-index: 20;
       box-shadow: 0 3px 14px rgba(56, 36, 23, 0.18);
     }
-
-    .head-in {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .brand-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .brand-row h1 {
-      margin: 0;
-      font-size: 1.12rem;
-    }
+    .head-in { max-width: 1180px; margin: 0 auto; }
+    .brand-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .brand-row h1 { margin: 0; font-size: var(--fs-title); }
 
     .nav-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 9px 15px;
       border: 0;
       border-radius: 11px 11px 0 0;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
       color: #f3e4d2;
       font: inherit;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: var(--fs-h3);
       cursor: pointer;
       white-space: nowrap;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
       transition: background 0.15s;
+      -webkit-tap-highlight-color: transparent;
     }
+    .nav-short { display: none; }
+    .nav-btn:focus:not(:focus-visible) { outline: none; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .nav-btn.active { background: var(--bg); color: var(--ink); }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .nav-btn.active {
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 14px auto 34px;
-      padding: 0 14px;
-    }
-
-    .tab-pane {
-      display: none;
-    }
-
-    .tab-pane.active {
-      display: block;
-    }
+    /* Layout & Cards */
+    .wrap { max-width: 1180px; margin: 14px auto 34px; padding: 0 14px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
     .card {
       background: var(--card);
@@ -119,30 +117,21 @@
       box-shadow: 0 4px 16px rgba(56, 36, 23, 0.05);
       margin-bottom: 14px;
     }
-
     .card h2 {
       margin: 0 0 10px;
-      font-size: 0.98rem;
+      font-size: var(--fs-h2);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
+    .card h3 { margin: 12px 0 6px; font-size: var(--fs-h3); color: var(--accent); }
 
-    .card h3 {
-      margin: 12px 0 6px;
-      font-size: 0.88rem;
-      color: var(--accent);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    /* Form Controls, Buttons & Pills */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .search-input { flex: 1 1 200px; min-width: 180px; }
+    .occ-select { min-width: 240px; }
 
     input[type="text"],
     select {
@@ -152,17 +141,21 @@
       background: #fff;
       color: var(--ink);
       font: inherit;
-      font-size: 0.84rem;
+      font-size: var(--fs-body);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--accent);
+      margin-top: 4px;
+      cursor: pointer;
     }
 
-    button {
-      touch-action: manipulation;
-    }
-
+    button { touch-action: manipulation; }
     button.btn {
       font: inherit;
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
       padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -170,16 +163,8 @@
       color: var(--ink);
       cursor: pointer;
     }
-
-    button.btn:hover {
-      filter: brightness(0.96);
-    }
-
-    button.btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    button.btn:hover { filter: brightness(0.96); }
+    button.btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .pill {
       display: inline-flex;
@@ -187,36 +172,17 @@
       gap: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       background: var(--soft);
       color: var(--ink);
       border: 1px solid var(--border);
     }
-
-    .pill.ok {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: #b7dfc6;
-    }
-
-    .pill.bad {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: #f3bcc2;
-    }
-
-    .pill.gold {
-      background: var(--gold-bg);
-      color: #784f00;
-      border-color: #ebd082;
-    }
-
-    .pill.blue {
-      background: var(--blue-bg);
-      color: var(--blue);
-      border-color: #bdd8f2;
-    }
+    .pill.sm { padding: 1px 7px; font-size: 0.74rem; }
+    .pill.ok { background: var(--green-bg); color: var(--green); border-color: #b7dfc6; }
+    .pill.bad { background: var(--red-bg); color: var(--red); border-color: #f3bcc2; }
+    .pill.gold { background: var(--gold-bg); color: #784f00; border-color: #ebd082; }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: #bdd8f2; }
 
     .dot {
       width: 10px;
@@ -228,181 +194,56 @@
     }
 
     /* Tables */
-    .tbl-wrap {
-      overflow-x: auto;
-    }
-
-    table.data {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; border-radius: 8px; }
+    table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
     table.data th {
       text-align: left;
-      padding: 8px 8px;
+      padding: 8px;
       background: var(--soft);
       border-bottom: 2px solid var(--border);
-      font-size: 0.77rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
       white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
+    table.data td { padding: 7px 8px; border-bottom: 1px dashed var(--border); vertical-align: top; }
+    table.data tr:hover td { background: #fffaf2; }
+    .num, table.data th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ctr, table.data th.ctr { text-align: center; }
 
-    table.data td {
-      padding: 7px 8px;
-      border-bottom: 1px dashed var(--border);
-      vertical-align: top;
-    }
-
-    table.data tr:hover td {
-      background: #fffaf2;
-    }
-
-    .num,
-    table.data th.num {
-      text-align: right;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ctr,
-    table.data th.ctr {
-      text-align: center;
-    }
-
-    /* Quick rule cards */
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-    }
-
+    /* Tips & Occasion Lookup */
     .tip-card {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px 12px;
-      font-size: 0.82rem;
+      font-size: var(--fs-body);
     }
+    .tip-card strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: var(--fs-h3); }
 
-    .tip-card strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-      font-size: 0.85rem;
-    }
+    .occ-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 720px) { .occ-box { grid-template-columns: 1fr; } }
+    .occ-panel { border-radius: 11px; padding: 11px 12px; font-size: var(--fs-body); }
+    .occ-panel.good { background: var(--green-bg); border: 1px solid #b7dfc6; }
+    .occ-panel.bad { background: var(--red-bg); border: 1px solid #f3bcc2; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 
-    /* Occasion lookup box (Fresh Flowers) */
-    .occ-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .occ-box {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .occ-panel {
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 0.83rem;
-    }
-
-    .occ-panel.good {
-      background: var(--green-bg);
-      border: 1px solid #b7dfc6;
-    }
-
-    .occ-panel.bad {
-      background: var(--red-bg);
-      border: 1px solid #f3bcc2;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    /* Silk Tab single-column layout */
-    .silk-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      padding: 9px;
-      border-radius: 10px;
-      font: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      border: 1.5px solid var(--border);
-      background: var(--soft);
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .mode-btn.active.cheap {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    .mode-btn.active.best {
-      background: linear-gradient(135deg, #e7ab32, #cb8615);
-      color: #2b1709;
-      border-color: #c88414;
-    }
-
-    .opt-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 680px) {
-      .opt-bar {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .opt-bar {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* Tab 1: Silk Builder */
+    .silk-wrap { max-width: 820px; margin: 0 auto; }
+    .opt-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 680px) { .opt-bar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .opt-bar { grid-template-columns: 1fr; } }
     .opt-bar label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 3px;
     }
-
-    .opt-bar select {
-      width: 100%;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      margin-top: 6px;
-    }
+    .opt-bar select { width: 100%; }
 
     .winner {
       border: 1.5px solid #8cc9a3;
@@ -411,49 +252,13 @@
       padding: 12px;
       margin-bottom: 10px;
     }
-
-    .winner.not5 {
-      border-color: #e6c69c;
-      background: linear-gradient(180deg, #fffaf1, #faeedc);
-    }
-
-    .winner-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .stars {
-      color: var(--gold);
-      font-size: 1.2rem;
-      letter-spacing: 2px;
-    }
-
-    .w-title {
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .w-cost {
-      text-align: right;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .w-cost strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--green);
-    }
-
-    .meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 9px;
-    }
+    .winner.not5 { border-color: #e6c69c; background: linear-gradient(180deg, #fffaf1, #faeedc); }
+    .winner-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .stars { color: var(--gold); font-size: 1.22rem; letter-spacing: 2px; }
+    .w-title { font-size: var(--fs-h2); font-weight: 800; }
+    .w-cost { text-align: right; font-size: var(--fs-sm); color: var(--muted); }
+    .w-cost strong { display: block; font-size: var(--fs-h2); color: var(--green); }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
 
     .recipe-list {
       background: #fff;
@@ -462,66 +267,51 @@
       padding: 6px 10px;
       margin-bottom: 9px;
     }
-
     .r-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 5px 0;
+      padding: 6px 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.82rem;
+      font-size: var(--fs-body);
     }
-
-    .r-row:last-child {
-      border-bottom: 0;
+    .r-row.is-vase {
+      background: #fdf3df;
+      border: 1px solid #ead1a1;
+      border-radius: 9px;
+      padding: 7px 9px;
+      margin: 2px -4px 6px;
     }
+    .r-row.is-vase.has-sub { margin-bottom: 3px; }
+    .r-row.has-sub { border-bottom: 0; padding-bottom: 4px; }
+    .r-row:last-child { border-bottom: 0; }
 
     .r-slot {
-      color: var(--muted);
-      font-weight: 600;
-      min-width: 86px;
-    }
-
-    .r-stem {
-      flex: 1;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-    }
-
-    .r-pts {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 1px 6px;
+      justify-content: center;
+      min-width: 98px;
+      padding: 2px 8px;
       border-radius: 6px;
-      min-width: 58px;
-      text-align: center;
+      background: #f3e8d8;
+      border: 1px solid #e1ccb0;
+      color: #5b3b24;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .r-slot.is-focal { background: #fdebe6; border-color: #efb8a8; color: #9c341d; }
+    .r-slot.is-vase { background: #fae4b8; border-color: #e1bc70; color: #6c4300; }
 
-    .r-pts.pos {
-      background: var(--green-bg);
-      color: var(--green);
-    }
-
-    .r-pts.neg {
-      background: var(--red-bg);
-      color: var(--red);
-    }
-
-    .r-pts.zero {
-      background: var(--soft);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .r-price {
-      color: var(--muted);
-      font-size: 0.76rem;
-      min-width: 36px;
-      text-align: right;
-    }
+    .r-stem { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .r-pts { font-size: var(--fs-xs); font-weight: 700; padding: 1px 6px; border-radius: 6px; min-width: 60px; text-align: center; }
+    .r-pts.pos { background: var(--green-bg); color: var(--green); }
+    .r-pts.neg { background: var(--red-bg); color: var(--red); }
+    .r-pts.zero { background: var(--soft); color: var(--muted); font-weight: 600; }
+    .r-price { color: var(--muted); font-size: var(--fs-sm); min-width: 38px; text-align: right; }
 
     .r-sum {
       display: flex;
@@ -530,24 +320,16 @@
       padding: 7px 2px 2px;
       margin-top: 4px;
       border-top: 1px solid var(--border);
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
       color: var(--muted);
     }
-
-    .r-sum b {
-      color: var(--ink);
-    }
-
-    .r-row.has-sub {
-      border-bottom: 0;
-      padding-bottom: 4px;
-    }
+    .r-sum b { color: var(--ink); }
 
     .swap-btn {
       font: inherit;
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
@@ -556,13 +338,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
-    .swap-btn:hover,
-    .swap-btn.on {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .swap-btn:hover, .swap-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .sub-drawer {
       background: #fffaf1;
@@ -570,27 +346,10 @@
       border-radius: 10px;
       padding: 8px 9px;
       margin: 2px 0 8px;
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
     }
-
-    .sub-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 0.73rem;
-    }
-
-    .sub-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      max-height: 165px;
-      overflow-y: auto;
-    }
-
+    .sub-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; color: var(--muted); font-size: var(--fs-xs); }
+    .sub-grid { display: flex; flex-wrap: wrap; gap: 5px; max-height: 165px; overflow-y: auto; }
     .sub-chip {
       display: inline-flex;
       align-items: center;
@@ -601,21 +360,13 @@
       background: #fff;
       color: var(--ink);
       font: inherit;
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       cursor: pointer;
       transition: all 0.12s;
     }
-
-    .sub-chip:hover {
-      border-color: var(--accent);
-      background: #fff1dc;
-    }
-
-    .sub-chip small {
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .sub-chip:hover { border-color: var(--accent); background: #fff1dc; }
+    .sub-chip small { color: var(--muted); font-weight: 500; }
 
     .sub-more {
       border: 1px dashed var(--border);
@@ -624,32 +375,23 @@
       border-radius: 999px;
       padding: 2px 8px;
       font: inherit;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       cursor: pointer;
     }
-
-    .sub-more:hover {
-      background: #fff4e4;
-    }
-
-    .sub-hint {
-      margin-top: 7px;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
+    .sub-more:hover { background: #fff4e4; }
+    .sub-hint { margin-top: 7px; font-size: var(--fs-xs); color: var(--muted); }
 
     .gu-hint {
       margin: -2px 0 10px;
-      padding: 6px 9px;
+      padding: 7px 10px;
       border-radius: 9px;
       background: #fff8e6;
       border: 1px solid #ecd6a2;
-      font-size: 0.75rem;
+      font-size: var(--fs-sm);
       color: #6b4600;
-      line-height: 1.38;
+      line-height: 1.42;
     }
-
     .guest-box {
       display: flex;
       flex-wrap: wrap;
@@ -660,14 +402,9 @@
       background: #fff7e6;
       border: 1px solid #ecd29b;
       border-left: 4px solid var(--gold);
-      font-size: 0.77rem;
+      font-size: var(--fs-sm);
     }
-
-    .guest-lbl {
-      font-weight: 700;
-      color: #6e4700;
-    }
-
+    .guest-lbl { font-weight: 700; color: #6e4700; }
     .guest-tag {
       padding: 2px 8px;
       border-radius: 999px;
@@ -675,14 +412,9 @@
       border: 1px solid #e7c985;
       color: var(--ink);
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
     }
-
-    .guest-tag.avoid {
-      background: var(--red-bg);
-      border-color: #f3bcc2;
-      color: var(--red);
-    }
+    .guest-tag.avoid { background: var(--red-bg); border-color: #f3bcc2; color: var(--red); }
 
     .tip-box {
       margin-top: 8px;
@@ -690,66 +422,61 @@
       border-radius: 9px;
       background: #fff6e0;
       border: 1px solid #ebd082;
-      font-size: 0.79rem;
+      font-size: var(--fs-sm);
       color: #6b4600;
     }
-
-    .alt-head {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 10px 0 6px;
-    }
-
+    .alt-head { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
     .alt-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+      gap: 10px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 9px;
       background: #fff;
       margin-bottom: 5px;
       cursor: pointer;
-      font-size: 0.81rem;
+      font-size: var(--fs-body);
     }
-
-    .alt-item:hover {
-      border-color: var(--accent);
-      background: #fffaf3;
-    }
-
-    .alt-item.selected {
-      border-color: var(--accent);
-      background: #fff4e4;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 780px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-    }
+    .alt-left { min-width: 0; flex: 1; }
+    .alt-vase { color: var(--muted); }
+    .alt-right { flex-shrink: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .alt-item:hover { border-color: var(--accent); background: #fffaf3; }
+    .alt-item.selected { border-color: var(--accent); background: #fff4e4; }
 
     /* Supermarket Auto-Planner & Compact Tabbed Tips */
-    .mart-chips {
+    .mp-subhd {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--muted);
     }
+    .mp-clear-btn {
+      font: inherit;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mp-clear-btn:hover { background: var(--soft); }
 
+    .mart-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .m-chip {
       font: inherit;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--soft);
@@ -757,158 +484,83 @@
       cursor: pointer;
       transition: all 0.14s;
     }
+    .m-chip:hover { border-color: var(--accent); }
+    .m-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .m-chip.neg.active { background: var(--red); border-color: var(--red); color: #fff; }
 
-    .m-chip:hover {
-      border-color: var(--accent);
-    }
-
-    .m-chip.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .m-chip.neg.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-
-    .plan-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 9px;
-      margin-bottom: 10px;
-    }
-
-    .plan-kpi {
+    .mp-setup-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .mart-brief {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 11px;
-      font-size: 0.8rem;
-    }
-
-    .plan-kpi strong {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-      font-size: 0.83rem;
-      color: var(--ink);
-    }
-
-    .plan-cols {
+      padding: 9px 12px;
+      margin-bottom: 10px;
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr 0.9fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: var(--fs-body);
+      line-height: 1.44;
     }
+    .mb-row { display: flex; align-items: flex-start; gap: 6px; }
+    .mb-row.full { grid-column: 1 / -1; padding-top: 5px; border-top: 1px dashed var(--border); }
+    .mb-ico { flex-shrink: 0; line-height: 1.35; }
+    .mb-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
 
-    @media (max-width: 900px) {
-      .plan-cols {
-        grid-template-columns: 1fr;
-      }
-    }
+    .plan-m-tabs { display: none; gap: 5px; margin-bottom: 8px; }
+    .plan-m-tabs .btn { flex: 1; text-align: center; padding: 6px; font-size: var(--fs-sm); }
 
+    .plan-cols { display: grid; grid-template-columns: 1.25fr 0.85fr 0.9fr; gap: 10px; }
     .plan-col {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px 11px;
-      font-size: 0.8rem;
+      font-size: var(--fs-body);
     }
-
     .plan-col h4 {
       margin: 0 0 7px;
-      font-size: 0.84rem;
+      font-size: var(--fs-h3);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
+    .plan-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .plan-row > :first-child { flex: 1; min-width: 0; }
+    .plan-row > :last-child { flex-shrink: 0; text-align: right; white-space: nowrap; }
+    .plan-row:last-child { border-bottom: 0; }
 
-    .plan-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
+    .tip-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .tip-pane { display: none; }
+    .tip-pane.active, .tips-all .tip-pane { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+    .tips-all .tip-pane { margin-bottom: 9px; }
+    .tips-collapsed .tip-tabs, .tips-collapsed .tip-body { display: none; }
+
+    .tip-tbl-block {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
     }
+    .tip-tbl-block h4 { margin: 0 0 8px; font-size: var(--fs-h3); color: var(--accent); }
 
-    .plan-row:last-child {
-      border-bottom: 0;
-    }
-
-    .tip-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-
-    .tip-pane {
-      display: none;
-    }
-
-    .tip-pane.active {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 9px;
-    }
-
-    .tips-all .tip-pane {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 9px;
-      margin-bottom: 9px;
-    }
-
-    .tips-collapsed .tip-tabs,
-    .tips-collapsed .tip-body {
-      display: none;
-    }
-
-    /* Fresh Flowers occasion tags */
-    .fl-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
+    /* Fresh Flowers Occasion Tags */
+    .fl-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 180px; max-width: 260px; white-space: normal; }
+    .fl-sea { min-width: 120px; max-width: 210px; white-space: normal; }
     .fl-tag {
       display: inline-flex;
       align-items: center;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
       line-height: 1.3;
     }
-
-    .fl-tag.ok {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid #b7dfc6;
-    }
-
-    .fl-tag.best {
-      background: #ccefd9;
-      color: #145230;
-      border: 1px solid #6ec291;
-      font-weight: 700;
-    }
-
-    .fl-tag.bad {
-      background: var(--red-bg);
-      color: var(--red);
-      border: 1px solid #f3bcc2;
-    }
-
-    .fl-tag.hit {
-      box-shadow: 0 0 0 2px var(--gold);
-    }
+    .fl-tag.ok { background: var(--green-bg); color: var(--green); border: 1px solid #b7dfc6; }
+    .fl-tag.best { background: #ccefd9; color: #145230; border: 1px solid #6ec291; font-weight: 700; }
+    .fl-tag.bad { background: var(--red-bg); color: var(--red); border: 1px solid #f3bcc2; }
+    .fl-tag.hit { box-shadow: 0 0 0 2px var(--gold); }
 
     /* Supermarket Floor-Plan Blueprint */
     .area-box {
@@ -919,11 +571,10 @@
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: var(--card);
-      font-size: 0.84rem;
+      font-size: var(--fs-body);
       font-weight: 600;
       color: var(--ink);
     }
-
     .area-box input {
       width: 58px;
       padding: 3px 6px;
@@ -935,36 +586,23 @@
       font-weight: 700;
       text-align: center;
     }
+    .area-box small { color: var(--accent); font-weight: 700; }
 
-    .area-box small {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .fp-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: var(--fs-sm); color: var(--muted); margin-bottom: 10px; }
+    .fp-leg { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); }
+    .fp-sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-block; }
 
-    .fp-legend {
+    .fp-zoom-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .fp-leg {
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      color: var(--ink);
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: var(--fs-sm);
+      color: var(--muted);
     }
-
-    .fp-sw {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      display: inline-block;
-    }
+    .fp-zoom-btns { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .fp-stage {
       background: #fffdf9;
@@ -972,67 +610,92 @@
       border-radius: 12px;
       padding: 10px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       text-align: center;
     }
+    .fp-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .fp-stage.zoomed svg { max-width: none; }
 
-    .fp-stage svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+    .fp-fix-hit { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .fp-fix-hit:hover rect { filter: brightness(0.94); }
+    .fp-fix-hit.selected rect { stroke: var(--accent); stroke-width: 3; filter: drop-shadow(0 0 4px rgba(181, 84, 42, 0.55)); }
+
+    .fp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+    .fp-stat { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: var(--fs-body); }
+    .fp-stat b { color: var(--ink); }
+
+    .fp-stock { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--border); }
+    .fp-stock.collapsed .fp-stock-tabs, .fp-stock.collapsed #fpStockBody { display: none; }
+    .fp-stock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fp-stock.collapsed .fp-stock-top { margin-bottom: 0; }
+    .fp-stock-top h3 { margin: 0; font-size: var(--fs-h3); }
+    .fp-stock-top small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+    .fp-stock-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+
+    /* Fixture Detail Popup Modal */
+    .fx-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 24, 14, 0.54);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-
-    .fp-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
+    .fx-modal-bg.open { display: flex; }
+    .fx-modal {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(38, 24, 14, 0.28);
     }
-
-    .fp-stat {
+    .fx-modal-hd {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
       background: var(--soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .fx-modal-hd strong { display: block; font-size: var(--fs-h2); }
+    .fx-modal-hd small { color: var(--muted); font-size: var(--fs-sm); }
+    .fx-close {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.79rem;
-    }
-
-    .fp-stat b {
+      background: #fff;
       color: var(--ink);
+      font: inherit;
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-
-    .fp-stock {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1.5px dashed var(--border);
-    }
-
-    .fp-stock-hd {
+    .fx-close:hover { background: var(--red-bg); color: var(--red); border-color: #f3bcc2; }
+    .fx-modal-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      padding: 8px 14px 4px;
+      border-bottom: 1px dashed var(--border);
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
     }
+    .fx-modal-body { padding: 10px 14px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
 
-    .fp-stock-hd h3 {
-      margin: 0;
-      font-size: 0.92rem;
-    }
-
-    .fp-stock-hd small {
-      font-weight: 500;
-      color: var(--muted);
-      margin-left: 4px;
-    }
-
-    .fp-stock-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
+    /* Stocking Summary Cards & Chips */
     .fp-stab {
       padding: 5px 10px;
       border-radius: 999px;
@@ -1040,112 +703,38 @@
       background: #fff;
       color: var(--ink);
       font: inherit;
-      font-size: 0.77rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
+    .fp-stab:hover { background: var(--soft); }
+    .fp-stab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fp-stab.active .fp-dot { border-color: #fff; }
+    .fp-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); display: inline-block; }
 
-    .fp-stab:hover {
-      background: var(--soft);
-    }
+    .fp-stock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .fp-scard { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+    .fp-scard-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .fp-scard-hd strong { font-size: var(--fs-h3); display: inline-flex; align-items: center; gap: 6px; }
+    .fp-scard-tip { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 6px; line-height: 1.42; }
 
-    .fp-stab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .fp-srow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: var(--fs-body); }
+    .fp-srow > :first-child { flex: 1; min-width: 0; }
+    .fp-srow > :last-child { flex-shrink: 0; text-align: right; white-space: nowrap; }
+    .fp-srow:last-of-type { border-bottom: 0; }
 
-    .fp-stab.active .fp-dot {
-      border-color: #fff;
-    }
-
-    .fp-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      display: inline-block;
-    }
-
-    .fp-stock-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    .fp-scard {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .fp-scard-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .fp-scard-hd strong {
-      font-size: 0.86rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .fp-scard-tip {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-
-    .fp-srow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.79rem;
-    }
-
-    .fp-srow:last-of-type {
-      border-bottom: 0;
-    }
-
-    .fp-slot-tag {
-      display: inline-block;
-      min-width: 44px;
-      text-align: center;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .fp-scard-more {
-      margin-top: auto;
-      padding-top: 8px;
-      text-align: right;
-    }
+    .fp-slot-tag { display: inline-block; min-width: 44px; text-align: center; padding: 1px 6px; border-radius: 6px; font-size: var(--fs-xs); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .fp-scard-more { margin-top: auto; padding-top: 8px; text-align: right; }
 
     .fp-sbar {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 8px 10px;
-      font-size: 0.79rem;
+      font-size: var(--fs-body);
       margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
@@ -1153,28 +742,7 @@
       justify-content: space-between;
       gap: 6px;
     }
-
-    .fp-fix-hit {
-      cursor: pointer;
-    }
-
-    .fp-fix-hit:hover rect {
-      filter: brightness(0.94);
-    }
-
-    .fp-fix-hit.selected rect {
-      stroke: var(--accent);
-      stroke-width: 3;
-      filter: drop-shadow(0 0 4px rgba(181, 84, 42, 0.55));
-    }
-
-    .fp-fstrip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 8px;
-    }
-
+    .fp-fstrip { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
     .fp-fchip {
       padding: 3px 9px;
       border-radius: 999px;
@@ -1182,30 +750,222 @@
       background: #fff;
       color: var(--ink);
       font: inherit;
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       cursor: pointer;
     }
-
-    .fp-fchip:hover {
-      background: var(--soft);
-    }
-
-    .fp-fchip.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .fp-fchip:hover { background: var(--soft); }
+    .fp-fchip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .fp-cover-note {
       background: #fff8ee;
       border: 1px solid #efd5b1;
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
+      padding: 7px 10px;
+      font-size: var(--fs-sm);
       color: var(--ink);
       margin-bottom: 9px;
       line-height: 1.45;
+    }
+
+    /* ================= TABLET RESPONSIVE (641px – 1024px) ================= */
+    @media (max-width: 1024px) {
+      .wrap { padding: 0 max(12px, env(safe-area-inset-left, 0px)); }
+      .nav-btn { flex: 1 0 auto; text-align: center; padding: 9px 12px; }
+      .opt-bar, .plan-cols, .fp-stats, .fp-stock-grid { grid-template-columns: 1fr 1fr; }
+      .plan-cols > .plan-col:first-child { grid-column: 1 / -1; }
+    }
+
+    /* ================= TABLET PORTRAIT (769px – 900px) ================= */
+    @media (max-width: 900px) and (min-width: 769px) {
+      table.data { width: max-content; min-width: 100%; }
+      table.data th, table.data td { white-space: nowrap; }
+      table.data th:first-child, table.data td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--card);
+        box-shadow: 2px 0 6px -2px rgba(56, 36, 23, 0.14);
+        min-width: 120px;
+        max-width: 165px;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+      table.data th:first-child { z-index: 3; background: var(--soft); }
+      table.data tr:hover td:first-child { background: #fffaf2; }
+    }
+
+    /* ================= MOBILE & SMALL TABLET VERTICAL CARDS (<= 768px) ================= */
+    @media (max-width: 768px) {
+      .mart-brief { grid-template-columns: 1fr; gap: 6px; padding: 9px 10px; }
+      .plan-m-tabs { display: flex; }
+      .plan-cols { grid-template-columns: 1fr; }
+      .plan-cols > .plan-col { display: none; }
+      .plan-cols > .plan-col.m-on { display: block; }
+
+      .tbl-wrap { overflow-x: visible; }
+      table.data, table.data tbody { display: block; width: 100%; }
+      table.data thead { display: none; }
+      table.data tr {
+        display: block;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 9px 11px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 6px rgba(56, 36, 23, 0.04);
+      }
+      table.data tr:last-child { margin-bottom: 0; }
+      table.data tr:hover td, table.data tr:hover td:first-child { background: transparent; }
+
+      table.data td:first-child {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 0 0 7px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.92rem;
+        white-space: normal !important;
+      }
+      table.data td:not(:first-child) {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+        border-bottom: 1px dashed var(--border);
+        text-align: right;
+        white-space: normal !important;
+        font-size: var(--fs-body);
+      }
+      table.data td:last-child { border-bottom: 0; padding-bottom: 0; }
+      table.data td:not(:first-child)::before {
+        content: attr(data-lbl);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: var(--fs-xs);
+        text-align: left;
+        flex-shrink: 0;
+        padding-top: 1px;
+      }
+      table.data td.m-block { flex-direction: column; align-items: stretch; gap: 4px; text-align: left; }
+      table.data td.m-block .fl-tags, table.data td.fl-sea { min-width: 0; max-width: none; }
+    }
+
+    /* ================= MOBILE RESPONSIVE (<= 640px) ================= */
+    @media (max-width: 640px) {
+      :root {
+        --fs-title: 1rem;
+        --fs-h2: 0.95rem;
+        --fs-h3: 0.88rem;
+      }
+
+      header { padding: calc(8px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px)); }
+      .brand-row { margin-bottom: 6px; }
+      .brand-row h1 { line-height: 1.25; }
+
+      .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; }
+      .nav-btn { flex-direction: column; gap: 2px; padding: 6px 2px 7px; border-radius: 10px 10px 0 0; min-height: 48px; text-align: center; }
+      .nav-ic { font-size: 1.1rem; line-height: 1.1; }
+      .nav-full { display: none; }
+      .nav-short { display: block; font-size: 0.74rem; line-height: 1.15; letter-spacing: -0.01em; }
+
+      .wrap { margin: 10px auto 26px; padding: 0 max(8px, env(safe-area-inset-left, 0px)); }
+      .card { padding: 11px; border-radius: 12px; margin-bottom: 10px; }
+      .card h2 { gap: 6px; margin-bottom: 8px; }
+      .pill { white-space: normal; line-height: 1.28; }
+
+      /* Prevent iOS Safari zoom on input focus & ensure easy tapping */
+      input[type="text"], input[type="number"], select { font-size: 16px; min-height: 38px; max-width: 100%; }
+      button.btn, .m-chip, .fp-stab, .fp-fchip { min-height: 34px; }
+
+      .toolbar { gap: 6px; }
+      .search-input, .occ-select { flex: 1 0 100%; width: 100%; min-width: 100%; }
+      .m-chip { font-size: 0.76rem; padding: 4px 9px; min-height: 30px; }
+
+      .mp-setup-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .mp-setup-grid .area-box { grid-column: 1 / -1; justify-content: space-between; padding: 4px 10px; }
+      .mp-setup-grid select { width: 100%; min-width: 0; padding: 6px 8px; font-size: var(--fs-body); min-height: 36px; }
+      #skuGroup, #skuSort { flex: 1 1 calc(50% - 4px); min-width: 135px; }
+      .area-box input { width: 68px; min-height: 30px; }
+
+      .fp-stock-grid, .tip-pane.active, .tips-all .tip-pane { grid-template-columns: 1fr; }
+      .tip-tabs, .fp-stock-tabs { flex-wrap: wrap; gap: 5px; }
+      .tip-tabs .btn, .fp-stab { font-size: 0.78rem; padding: 6px 10px; }
+
+      .fp-fstrip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+      .fp-fstrip > * { flex: 0 0 auto; white-space: nowrap; }
+
+      /* Silk Tab mobile polish */
+      .winner { padding: 10px; }
+      .winner-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .w-cost {
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        text-align: left;
+        padding-top: 4px;
+        border-top: 1px dashed rgba(56, 36, 23, 0.14);
+      }
+      .w-cost strong { display: inline; }
+      .recipe-list { padding: 6px 8px; }
+
+      .r-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+          "slot pts swap"
+          "stem price swap";
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 4px;
+        padding: 7px 0;
+      }
+      .r-row.is-vase { padding: 8px 9px; margin: 2px -2px 6px; }
+      .r-slot { grid-area: slot; justify-self: start; min-width: 0; width: fit-content; padding: 2px 7px; line-height: 1.2; }
+      .r-stem { grid-area: stem; min-width: 0; font-size: 0.88rem; line-height: 1.28; }
+      .r-pts { grid-area: pts; justify-self: end; min-width: 60px; margin-left: 0; }
+      .r-price { grid-area: price; justify-self: end; min-width: 0; font-variant-numeric: tabular-nums; }
+      .swap-btn { grid-area: swap; align-self: center; min-width: 56px; padding: 5px 8px; font-size: 0.78rem; text-align: center; }
+      .sub-chip { padding: 6px 9px; font-size: 0.78rem; }
+
+      .alt-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; }
+      .alt-left, .alt-right { display: flex; flex-direction: column; gap: 2px; }
+      .alt-sep { display: none; }
+      .alt-vase, .alt-price { font-size: var(--fs-sm); color: var(--muted); }
+
+      /* Floorplan & Modal mobile polish */
+      .fp-legend { font-size: var(--fs-xs); gap: 4px 8px; }
+      .fp-stage { padding: 6px; }
+      .fp-sbar { flex-direction: column; align-items: stretch; }
+
+      .fx-modal-bg { align-items: flex-end; padding: 0; }
+      .fx-modal { border-radius: 16px 16px 0 0; border-bottom: 0; max-height: 85vh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .fx-modal-hd { padding: 10px 12px; }
+      .fx-modal-nav { padding: 7px 12px 4px; }
+      .fx-modal-body { padding: 8px 12px 14px; }
+    }
+
+    /* ================= SMALL PHONES (<= 460px) ================= */
+    @media (max-width: 460px) {
+      .opt-bar, .fp-stats { grid-template-columns: 1fr; }
+      #skuGroup, #skuSort { flex: 1 1 100%; }
+      .fp-zoom-bar { flex-direction: column; align-items: stretch; }
+      .fp-zoom-btns { justify-content: space-between; }
+      .fp-zoom-btns .btn { flex: 1; text-align: center; }
+      .nav-short { font-size: 0.7rem; }
+    }
+
+    @media (pointer: coarse) {
+      input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
     }
   </style>
 </head>
@@ -1218,10 +978,10 @@
         <h1>📘 Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</h1>
       </div>
       <nav class="nav-tabs">
-        <button class="nav-btn active" onclick="openTab('silk', this)">🌺 Build Hoa Lụa 5★</button>
-        <button class="nav-btn" onclick="openTab('flower', this)">💐 Tiệm Hoa Tươi</button>
-        <button class="nav-btn" onclick="openTab('orchid', this)">🪴 Tiệm Lan & Cây Cảnh</button>
-        <button class="nav-btn" onclick="openTab('mart', this)">🛒 Siêu Thị</button>
+        <button class="nav-btn active" onclick="openTab('silk', this)"><span class="nav-ic">🌺</span><span class="nav-full">Build Hoa Lụa 5★</span><span class="nav-short">Hoa Lụa 5★</span></button>
+        <button class="nav-btn" onclick="openTab('flower', this)"><span class="nav-ic">💐</span><span class="nav-full">Tiệm Hoa Tươi</span><span class="nav-short">Hoa Tươi</span></button>
+        <button class="nav-btn" onclick="openTab('orchid', this)"><span class="nav-ic">🪴</span><span class="nav-full">Tiệm Lan &amp; Cây Cảnh</span><span class="nav-short">Lan &amp; Cây</span></button>
+        <button class="nav-btn" onclick="openTab('mart', this)"><span class="nav-ic">🛒</span><span class="nav-full">Siêu Thị</span><span class="nav-short">Siêu Thị</span></button>
       </nav>
     </div>
   </header>
@@ -1231,11 +991,7 @@
     <section id="tab-silk" class="tab-pane active">
       <div class="silk-wrap">
         <div class="card">
-          <h2><span>🌺 Công thức Hoa Lụa 5 sao tốt nhất</span></h2>
-          <div class="mode-tabs">
-            <button class="mode-btn cheap active" id="tabCheap" onclick="setMode('cheap')">💰 5★ Giá rẻ nhất</button>
-            <button class="mode-btn best" id="tabBest" onclick="setMode('best')">✨ 5★ Đẹp nhất</button>
-          </div>
+          <h2><span>🌺 Công thức Hoa Lụa 5 sao giá rẻ nhất</span></h2>
           <div class="opt-bar">
             <div>
               <label><span>Dáng cắm</span></label>
@@ -1279,8 +1035,8 @@
           <span class="pill gold">5★ ≥ 90đ (bo +10%) · Dính 1 cành kỵ = 1★ bỏ về</span>
         </h2>
         <div class="toolbar">
-          <select id="flOccSel" onchange="renderFlowerOcc()" style="min-width:240px"></select>
-          <span id="flOccTones" style="font-size:0.82rem;color:var(--muted)"></span>
+          <select id="flOccSel" class="occ-select" onchange="renderFlowerOcc()"></select>
+          <span id="flOccTones" class="sub-note" style="margin-bottom:0"></span>
         </div>
         <div id="flOccDetail"></div>
       </div>
@@ -1288,7 +1044,7 @@
       <div class="card" id="flowerTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm hoa tươi</span>
-          <span style="display:flex;gap:6px;align-items:center">
+          <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('flowerTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Thu gọn ▴</button>
           </span>
@@ -1345,7 +1101,7 @@
             </div>
             <div class="tip-card">
               <strong>💍 Đơn cưới lớn & Thuê xe cưới</strong>
-              • Đạt <b>80 tiếng vang</b> mở khoá các đơn cưới giá trị cao (biên lãi dày).<br />
+              • Đạt <b>80 độ nổi tiếng</b> mở khoá các đơn cưới giá trị cao (biên lãi dày).<br />
               • Có <b>xe sang</b> cho thuê cưới kiếm thêm <b>1,5 triệu/chuyến</b> (SUV 800k, Sedan/MPV 600k, Hatchback
               400k); đơn nhà giàu thuê xe ngoài có thể tới 15 triệu.
             </div>
@@ -1359,8 +1115,8 @@
           <span class="pill" id="flCountPill">48 loại</span>
         </h2>
         <div class="toolbar">
-          <input type="text" id="flSearch" placeholder="Tìm tên hoa, màu, dịp hợp hoặc kỵ..." oninput="debFlowers()"
-            style="flex:1;min-width:180px" />
+          <input type="text" id="flSearch" class="search-input" placeholder="Tìm tên hoa, màu, dịp hợp hoặc kỵ..."
+            oninput="debFlowers()" />
           <button class="btn active" onclick="setFlFilter('all', this)">Tất cả</button>
           <button class="btn" onclick="setFlFilter('main', this)">Quanh năm</button>
           <button class="btn" onclick="setFlFilter('season', this)">Theo mùa & Tết</button>
@@ -1391,7 +1147,7 @@
       <div class="card" id="orchidTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm lan, cây cảnh & Hoa lụa</span>
-          <span style="display:flex;gap:6px;align-items:center">
+          <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('orchidTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('orchidTipsCard')">Thu gọn ▴</button>
           </span>
@@ -1477,25 +1233,6 @@
       </div>
 
       <div class="card">
-        <h2><span>🪴 Bảng giá, công ghép & biên lãi Lan / Cây cảnh</span></h2>
-        <div class="tbl-wrap">
-          <table class="data">
-            <thead>
-              <tr>
-                <th>Loại cây</th>
-                <th class="num">Giá gốc chậu</th>
-                <th class="num">Mỗi cành/cây</th>
-                <th class="num">Công ghép</th>
-                <th class="ctr">Biên lãi (BD / Vừa / Sang)</th>
-                <th>Ghi chú</th>
-              </tr>
-            </thead>
-            <tbody id="plantBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
         <h2>
           <span>🏺 6 Mẫu Chậu Đẹp Quảng Châu</span>
           <span class="pill gold">Bày kệ kéo thêm khách + chịu chi hơn</span>
@@ -1523,54 +1260,68 @@
     <section id="tab-mart" class="tab-pane">
       <div class="card">
         <h2>
-          <span>🤖 Gợi ý Siêu thị Tự động theo Khu vực</span>
+          <span>🛒 Bước 1: Chọn thông tin siêu thị của bạn</span>
           <span class="pill ok" id="mpScorePill">Chọn đặc điểm bên dưới</span>
         </h2>
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm mặt bằng:</span>
+          <button class="mp-clear-btn" onclick="clearMartFeats()">✕ Bỏ chọn</button>
+        </div>
         <div class="mart-chips" id="mpFeatChips"></div>
-        <div class="toolbar">
+        <div class="mp-setup-grid">
           <label class="area-box" title="Nhập đúng diện tích m² siêu thị của bạn (50–500 m²)">
-            <span>Diện tích:</span>
-            <input type="number" id="mpArea" min="50" max="500" step="1" value="80" oninput="onMartAreaInput()" onchange="renderMartPlanner()" />
+            <span>📐 Diện tích:</span>
+            <input type="number" id="mpArea" min="50" max="500" step="1" value="80" oninput="onMartAreaInput()"
+              onchange="renderMartPlanner()" />
             <span>m²</span>
             <small id="mpDimHint">6×13,5m</small>
           </label>
-          <select id="mpWealth" onchange="renderMartPlanner()">
-            <option value="low">Phường: Bình dân / Ngoại thành</option>
-            <option value="mid" selected>Phường: Trung bình / Nội thành</option>
-            <option value="high">Phường: Giàu / Trung tâm</option>
+          <select id="mpWealth" onchange="renderMartPlanner()" title="Xem ở nút Dân số › Mức sống trên bản đồ khu phố">
+            <option value="low">Phường: Bình dân</option>
+            <option value="mid" selected>Phường: Trung bình</option>
+            <option value="high">Phường: Giàu</option>
           </select>
           <select id="mpSeason" onchange="renderMartPlanner()">
-            <option value="normal" selected>Thời điểm: Ngày thường</option>
-            <option value="hot">Thời điểm: ☀️ Mùa nắng nóng</option>
-            <option value="tet">Thời điểm: 🧧 Tết (từ rằm tháng Chạp)</option>
-            <option value="storm">Thời điểm: 🌧️ Mưa / Bão</option>
+            <option value="normal" selected>Mùa: Ngày thường</option>
+            <option value="hot">Mùa: ☀️ Nắng nóng</option>
+            <option value="tet">Mùa: 🧧 Tết</option>
+            <option value="storm">Mùa: 🌧️ Mưa / Bão</option>
           </select>
-          <button class="btn" onclick="clearMartFeats()">Xoá chọn</button>
         </div>
         <div id="mpOutput"></div>
       </div>
 
       <div class="card">
         <h2>
-          <span>🗺️ Sơ đồ Bố cục Siêu thị Tối ưu <small id="fpDimLbl" style="font-weight:500;color:var(--muted);margin-left:6px"></small></span>
+          <span>🗺️ Bước 2: Xếp kệ &amp; chạm từng Kệ / Tủ xem món bày <small id="fpDimLbl"
+              style="font-weight:500;color:var(--muted);margin-left:6px"></small></span>
           <span class="pill ok" id="fpBadge">100% thông lối 1,5m</span>
         </h2>
         <div class="fp-legend">
-          <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36 ô giữa / 18 ô sát tường · 0 điện)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô · ép tường trên)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (8 rổ · ép tường vẫn đủ 8 rổ)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô · ép tường)</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Quầy thu ngân</span>
-          <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho hàng</span>
-          <span class="fp-leg" style="color:var(--accent)">👆 Bấm vào từng Kệ / Tủ trên hình để xem món nên bày</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#d9f4e4;border-color:#2c8a56"></i>Kệ đôi (36/18 ô · 0 điện)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#dceeff;border-color:#2868a6"></i>Tủ mát (12 ô)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#efe3ff;border-color:#7442b3"></i>Tủ đông (8 rổ)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#ffecd6;border-color:#c96d1a"></i>Sạp rau (6 ô)</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#fff3c4;border-color:#b88412"></i>Thu ngân</span>
+          <span class="fp-leg"><i class="fp-sw" style="background:#e9e2d8;border-color:#8a7866"></i>Kho</span>
+        </div>
+        <div class="fp-zoom-bar">
+          <span>👆 Chạm Kệ / Tủ trên sơ đồ để xem món bày · <b>Màn hình nhỏ:</b> bấm Phóng to để vuốt &amp; chạm dễ
+            hơn</span>
+          <span class="fp-zoom-btns">
+            <button class="btn active" id="fpZoomFit" onclick="setMartFpZoom('fit')">📐 Vừa màn hình</button>
+            <button class="btn" id="fpZoom100" onclick="setMartFpZoom('100')">🔍 Phóng to (1:1)</button>
+            <button class="btn" id="fpZoom140" onclick="setMartFpZoom('140')">🔎 Rất to (140%)</button>
+          </span>
         </div>
         <div class="fp-stage" id="fpSvgBox"></div>
         <div class="fp-stats" id="fpStats"></div>
-        <div class="fp-stock">
-          <div class="fp-stock-hd">
+        <div class="fp-stock collapsed" id="fpStockBox">
+          <div class="fp-stock-top">
             <h3>📦 Bày món gì trên từng Kệ / Tủ cho lãi nhất? <small id="fpStockSub"></small></h3>
-            <div class="fp-stock-tabs" id="fpStockTabs"></div>
+            <button class="btn" id="fpStockToggleBtn" onclick="toggleMartStockBox()">Mở danh sách ▾</button>
           </div>
+          <div class="fp-stock-tabs" id="fpStockTabs"></div>
           <div id="fpStockBody"></div>
         </div>
       </div>
@@ -1578,7 +1329,7 @@
       <div class="card tips-collapsed" id="martTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
-          <span style="display:flex;gap:6px;align-items:center">
+          <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('martTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('martTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -1586,30 +1337,41 @@
         <div class="tip-tabs">
           <button class="btn active" onclick="setCardTipTab('martTipsCard',0,this)">📐 Mặt bằng & Xếp kệ</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',1,this)">💰 Định giá & Thẻ đỏ</button>
-          <button class="btn" onclick="setCardTipTab('martTipsCard',2,this)">👷 Nhân sự & Quản lý</button>
-          <button class="btn" onclick="setCardTipTab('martTipsCard',3,this)">📦 Hợp đồng & Kho</button>
+          <button class="btn" onclick="setCardTipTab('martTipsCard',2,this)">👷 Nhân sự & Tính cách</button>
+          <button class="btn" onclick="setCardTipTab('martTipsCard',3,this)">📦 Kho & Nhà cung cấp</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',4,this)">🌦️ Mùa & Khu vực</button>
-          <button class="btn" onclick="setCardTipTab('martTipsCard',5,this)">🚀 Tăng khách quen & Tiếng vang</button>
+          <button class="btn" onclick="setCardTipTab('martTipsCard',5,this)">🚀 Tăng khách quen & độ nổi tiếng</button>
         </div>
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
               <strong>📐 Luật lối đi 3×3 (1,5 m) & Ép tường</strong>
-              • <b>Luật lối đi thật trong game:</b> Mọi kệ/tủ hàng đều bắt buộc <b>khung 3×3 ô (1,5 m)</b> đi lọt từ cửa vào (chỉ <b>Quầy thu ngân & Kho</b> đi lọt 2 ô / 1,0 m) → luôn mở <b>1 trục dọc rộng 3 ô (1,5 m)</b> bên trái từ cửa lên sát tường trên!<br />
-              • <b>Tường trên & Tường dưới:</b> Tủ 1 mặt (Tủ mát, Sạp rau) ép sát tường trên chạm sát Kho. <b>Tủ đông nằm</b> không bị chia đôi rổ → ép sát <b>tường cửa vào</b> vẫn giữ đủ <b>8/8 rổ</b>, nhường toàn bộ dãy giữa cho <b>Kệ đôi 36 ô</b>!
+              • <b>Luật lối đi thật trong game:</b> Mọi kệ/tủ hàng đều bắt buộc <b>khung 3×3 ô (1,5 m)</b> đi lọt từ cửa
+              vào (chỉ <b>Quầy thu ngân & Kho</b> đi lọt 2 ô / 1,0 m) → luôn mở <b>1 trục dọc rộng 3 ô (1,5 m)</b> bên
+              trái từ cửa lên sát tường trên!<br />
+              • <b>Tường trên & Tường dưới:</b> Tủ 1 mặt (Tủ mát, Sạp rau) ép sát tường trên chạm sát Kho. <b>Tủ đông
+                nằm</b> không bị chia đôi rổ → ép sát <b>tường cửa vào</b> vẫn giữ đủ <b>8/8 rổ</b>, nhường toàn bộ dãy
+              giữa cho <b>Kệ đôi 36 ô</b>!
             </div>
             <div class="tip-card">
               <strong>💡 Nhét càng nhiều ô có càng lãi không?</strong>
-              • <b>CÓ — tới đúng ngưỡng trần 110% diện tích bày (~0,33 × (m² − 15)):</b> bày thiếu bị phạt mất 30–40% khách; bày đủ ngưỡng trần ăn trọn <b>+14,4% khách</b>! Vượt quá trần 110% <b>không thêm khách nữa</b> (chỉ đỡ công châm hàng nhưng tốn thêm tiền thuê/điện).<br />
-              • <b>Không có điểm tầm mắt hay gần cửa:</b> mọi ô bán như nhau 100%. <b>Đẩy đồ uống ra Kệ đôi</b> (0 điện) để chừa Tủ mát cho sữa, trứng, đồ mát. Tránh tuyệt đối <b>Trong hẻm (−35% khách)</b>!
+              • <b>CÓ — tới đúng ngưỡng trần 110% diện tích bày (~0,33 × (m² − 15)):</b> bày thiếu bị phạt mất 30–40%
+              khách; bày đủ ngưỡng trần ăn trọn <b>+14,4% khách</b>! Vượt quá trần 110% <b>không thêm khách nữa</b> (chỉ
+              đỡ công châm hàng nhưng tốn thêm tiền thuê/điện).<br />
+              • <b>Không có điểm tầm mắt hay gần cửa:</b> mọi ô bán như nhau 100%. <b>Đẩy đồ uống ra Kệ đôi</b> (0 điện)
+              để chừa Tủ mát cho sữa, trứng, đồ mát. Tránh tuyệt đối <b>Trong hẻm (−35% khách)</b>!
             </div>
           </div>
           <div class="tip-pane" data-t="1">
             <div class="tip-card">
               <strong>🏷️ Bước chỉnh giá (500đ / 1k / 5k) & Mẹo tăng giá</strong>
-              • <b>Bước bấm trong game:</b> món dưới <b>20k</b> nhảy <b>500đ</b> · từ <b>20k–149k</b> nhảy <b>1.000đ</b> · từ <b>150k</b> nhảy <b>5.000đ</b> (mọi giá đề xuất bên dưới đều bấm được y hệt trong game!).<br />
-              • <b>Bí mật không mất khách toàn tiệm:</b> Nhóm bánh kẹo, snack, trà chai, nước ngọt… <b>không bị tính vào chỉ số giá cả siêu thị</b> → có thể tăng thêm <b>500đ–2.000đ</b> (5–10%) mà không giảm lượng khách vào cửa!<br />
-              • Nhóm <b>Khách nhớ giá</b> (gạo, mì, thịt, rau) hoặc món giá nhỏ nhảy 1 bước đã quá +4% (như Nước suối 6.000đ) nên <b>giữ nguyên giá gốc</b>.
+              • <b>Bước bấm trong game:</b> món dưới <b>20k</b> nhảy <b>500đ</b> · từ <b>20k–149k</b> nhảy <b>1.000đ</b>
+              · từ <b>150k</b> nhảy <b>5.000đ</b> (mọi giá đề xuất bên dưới đều bấm được y hệt trong game!).<br />
+              • <b>Bí mật không mất khách toàn tiệm:</b> Nhóm bánh kẹo, snack, trà chai, nước ngọt… <b>không bị tính vào
+                chỉ số giá cả siêu thị</b> → có thể tăng thêm <b>500đ–2.000đ</b> (5–10%) mà không giảm lượng khách vào
+              cửa!<br />
+              • Nhóm <b>Khách nhớ giá</b> (gạo, mì, thịt, rau) hoặc món giá nhỏ nhảy 1 bước đã quá +4% (như Nước suối
+              6.000đ) nên <b>giữ nguyên giá gốc</b>.
             </div>
             <div class="tip-card">
               <strong>🔴 Mồi thẻ đỏ & 🟡 Xả cận date 17:00</strong>
@@ -1637,6 +1399,21 @@
               • <b>Quản lý:</b> tự dán nhãn vàng 30% & tự thay ca ốm. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau tổng
               kết tháng (dịu tật <i>Gắt gỏng</i> 35 ngày, giữ không đòi tăng lương 10% hay nghỉ).
             </div>
+            <div class="tip-tbl-block">
+              <h4>👥 Bảng Tính cách nhân viên (ưu tiên tuyển &amp; cần tránh)</h4>
+              <div class="tbl-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Tính cách</th>
+                      <th>Vị trí</th>
+                      <th>Tác động thực tế</th>
+                    </tr>
+                  </thead>
+                  <tbody id="traitBody"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
           <div class="tip-pane" data-t="3">
             <div class="tip-card">
@@ -1654,6 +1431,22 @@
               • <b>Chú ý:</b> Đại lý đông lạnh <i>Bảo Ngân</i> có <b>30% hàng cận date</b>! Kho lạnh chỉ cần thuê khi
               game báo đầy kho.
             </div>
+            <div class="tip-tbl-block">
+              <h4>🚚 Danh sách 8 Nhà cung cấp &amp; Điều kiện giao</h4>
+              <div class="tbl-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Nhà cung cấp</th>
+                      <th>Nhóm hàng</th>
+                      <th class="num">Đơn tối thiểu</th>
+                      <th>Lịch giao &amp; Lưu ý</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supBody"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
           <div class="tip-pane" data-t="4">
             <div class="tip-card">
@@ -1666,7 +1459,8 @@
             </div>
             <div class="tip-card">
               <strong>🎯 Độ giàu & Cách dùng cột "HSD · Khách hay mua"</strong>
-              • Khách <b>Giàu</b> chi giỏ <b>×1,45</b>, ghé <b>×1,3</b> mà ít soi giá (chỉ <b>×0,6</b> → tăng giá lời hơn); <b>Khu
+              • Khách <b>Giàu</b> chi giỏ <b>×1,45</b>, ghé <b>×1,3</b> mà ít soi giá (chỉ <b>×0,6</b> → tăng giá lời
+              hơn); <b>Khu
                 trọ</b> nhiều khách bình dân (soi giá ×1,6) nên tập trung hàng rẻ, sát giá gốc.<br />
               • <b>Sức mua thật</b> = <i>Khách hay mua</i> × <i>Khu vực</i> × <i>Mùa</i> × <i>Độ giàu</i>. Chọn khu
               ở khung <b>🤖 Gợi ý Tự động</b> trên cùng, rồi cuối tuần xem nút <b>Số liệu</b> để cắt mã chậm, dồn ô cho
@@ -1675,19 +1469,27 @@
           </div>
           <div class="tip-pane" data-t="5">
             <div class="tip-card">
-              <strong>🚀 Công thức tăng Khách quen & Tiếng vang nhanh nhất</strong>
-              • Game <b>không có nút chạy quảng cáo/tờ rơi</b> cho siêu thị. Mọi ngày mở cửa, độ hài lòng = <b>Đủ hàng × Giá × Xếp hàng/An ninh</b> (nhân nhau — rớt 1 yếu tố là rớt sạch!).<br />
+              <strong>🚀 Công thức tăng Khách quen & Độ nổi tiếng nhanh nhất</strong>
+              • Game <b>không có nút chạy quảng cáo/tờ rơi</b> cho siêu thị. Mọi ngày mở cửa, độ hài lòng = <b>Đủ hàng ×
+                Giá × Xếp hàng/An ninh</b> (nhân nhau — rớt 1 yếu tố là rớt sạch!).<br />
               • <b>Giai đoạn 1–2 tháng đầu (cày nhanh):</b><br />
-              &nbsp;&nbsp;1. <b>Phủ kín hàng + tuyệt đối không để trống kệ:</b> chỉ 5% lượt tìm hụt đã trừ <b>−17,5%</b> điểm Đủ hàng.<br />
-              &nbsp;&nbsp;2. <b>Bật Thẻ đỏ (−10% hoặc −20%) cho 3–6 món bán chạy nhất</b> (đủ tổng cầu ~4% để ăn trọn trần <b>+10% khách vãng lai</b>, đồng thời kéo điểm Giá từ 0,92 lên <b>1,00</b> và kéo thêm tối đa <b>+20% khách</b> vì giá mềm).<br />
-              &nbsp;&nbsp;3. <b>Khoan vội tăng giá nhóm nhớ giá</b> lúc mới mở (tăng +5% có thể làm điểm Giá rớt từ 0,92 xuống ~0,68 → chậm hẳn tốc độ kết nạp khách quen!).
+              &nbsp;&nbsp;1. <b>Phủ kín hàng + tuyệt đối không để trống kệ:</b> chỉ 5% lượt tìm hụt đã trừ <b>−17,5%</b>
+              điểm Đủ hàng.<br />
+              &nbsp;&nbsp;2. <b>Bật Thẻ đỏ (−10% hoặc −20%) cho 3–6 món bán chạy nhất</b> (đủ tổng cầu ~4% để ăn trọn
+              trần <b>+10% khách vãng lai</b>, đồng thời kéo điểm Giá từ 0,92 lên <b>1,00</b> và kéo thêm tối đa <b>+20%
+                khách</b> vì giá mềm).<br />
+              &nbsp;&nbsp;3. <b>Khoan vội tăng giá nhóm nhớ giá</b> lúc mới mở (tăng +5% có thể làm điểm Giá rớt từ 0,92
+              xuống ~0,68 → chậm hẳn tốc độ kết nạp khách quen!).
             </div>
             <div class="tip-card">
               <strong>🛡️ Giữ tốc độ cày tối đa (tránh bị tụt ngầm)</strong>
               • <b>Không để chờ thu ngân quá 6 phút</b> (mỗi phút thừa trừ −4%, mỗi 1% khách bỏ về trừ −3%!).<br />
-              • <b>Siêu thị &gt; 100 m² nên thuê Bảo vệ sớm:</b> từ trên 100 m² game đã tính thiếu an ninh (trừ dần tới <b>−12%</b> độ hài lòng và tăng mất hàng).<br />
-              • <b>Tuyệt đối không đóng cửa nghỉ giữa chừng:</b> mỗi ngày đóng cửa mất thẳng <b>−4% khách quen</b> và <b>−1,5% tiếng vang</b>.<br />
-              • Khi độ hài lòng giữ ~0,95–1,00 liên tục, tiếng vang tiến thêm <b>2% khoảng cách/ngày</b> → sau ~60–90 ngày đạt ~70–85% sức hút tối đa, lúc đó tăng giá nhóm ăn biên để chốt lãi tối đa!
+              • <b>Siêu thị &gt; 100 m² nên thuê Bảo vệ sớm:</b> từ trên 100 m² game đã tính thiếu an ninh (trừ dần tới
+              <b>−12%</b> độ hài lòng và tăng mất hàng).<br />
+              • <b>Tuyệt đối không đóng cửa nghỉ giữa chừng:</b> mỗi ngày đóng cửa mất thẳng <b>−4% khách quen</b> và
+              <b>−1,5% độ nổi tiếng</b>.<br />
+              • Khi độ hài lòng giữ ~0,95–1,00 liên tục, độ nổi tiếng tiến thêm <b>2% khoảng cách/ngày</b> → sau ~60–90
+              ngày đạt ~70–85% sức hút tối đa, lúc đó tăng giá nhóm ăn biên để chốt lãi tối đa!
             </div>
           </div>
         </div>
@@ -1699,8 +1501,8 @@
           <span class="pill blue" id="skuCountPill">132 mặt hàng</span>
         </h2>
         <div class="toolbar">
-          <input type="text" id="skuSearch" placeholder="Tìm tên mặt hàng..." oninput="debSkus()"
-            style="flex:1;min-width:160px" />
+          <input type="text" id="skuSearch" class="search-input" placeholder="Tìm tên mặt hàng..."
+            oninput="debSkus()" />
           <select id="skuGroup" onchange="renderSkus()">
             <option value="all">Tất cả nhóm hàng</option>
             <option value="Đồ khô">Đồ khô</option>
@@ -1743,102 +1545,15 @@
           </table>
         </div>
       </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h2><span>🧊 Kệ tủ & Tủ kho lạnh</span></h2>
-          <div class="tbl-wrap">
-            <table class="data">
-              <thead>
-                <tr>
-                  <th>Thiết bị</th>
-                  <th class="ctr">Sức chứa</th>
-                  <th class="num">Thuê/tháng</th>
-                  <th class="ctr">Điện/ngày</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><b>Kệ đôi</b><br /><small style="color:var(--muted)">Đồ khô, gia vị, bánh kẹo, hoá phẩm,
-                      nước</small></td>
-                  <td class="ctr"><b>36 ô</b> (2 mặt)</td>
-                  <td class="num">300k</td>
-                  <td class="ctr">0</td>
-                </tr>
-                <tr>
-                  <td><b>Tủ mát đứng</b><br /><small style="color:var(--muted)">Sữa, trứng, đồ mát, nước lạnh</small>
-                  </td>
-                  <td class="ctr"><b>12 ô</b></td>
-                  <td class="num">800k</td>
-                  <td class="ctr">5 kWh</td>
-                </tr>
-                <tr>
-                  <td><b>Tủ đông nằm</b><br /><small style="color:var(--muted)">Cá viên, há cảo, kem</small></td>
-                  <td class="ctr"><b>8 rổ</b></td>
-                  <td class="num">500k</td>
-                  <td class="ctr">4 kWh</td>
-                </tr>
-                <tr>
-                  <td><b>Sạp rau củ</b><br /><small style="color:var(--muted)">Rau củ quả tươi</small></td>
-                  <td class="ctr"><b>6 ô</b></td>
-                  <td class="num">150k</td>
-                  <td class="ctr">0</td>
-                </tr>
-                <tr>
-                  <td><b>Quầy thu ngân</b><br /><small style="color:var(--muted)">Có sẵn 1–8 quầy miễn phí tuỳ m²</small></td>
-                  <td class="ctr">Thanh toán</td>
-                  <td class="num">600k</td>
-                  <td class="ctr">0,6 kWh</td>
-                </tr>
-                <tr>
-                  <td><b>Tủ kho lạnh mát</b><br /><small style="color:var(--muted)">1,5 m² trong kho</small></td>
-                  <td class="ctr"><b>800 lít</b></td>
-                  <td class="num">800k</td>
-                  <td class="ctr">6 kWh</td>
-                </tr>
-                <tr>
-                  <td><b>Tủ kho lạnh đông</b><br /><small style="color:var(--muted)">1,5 m² trong kho</small></td>
-                  <td class="ctr"><b>500 lít</b></td>
-                  <td class="num">600k</td>
-                  <td class="ctr">7 kWh</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>🚚 8 Nhà cung cấp</h3>
-          <div class="tbl-wrap">
-            <table class="data">
-              <thead>
-                <tr>
-                  <th>Nhà cung cấp</th>
-                  <th>Nhóm hàng</th>
-                  <th class="num">Đơn tối thiểu</th>
-                  <th>Lịch giao & Lưu ý</th>
-                </tr>
-              </thead>
-              <tbody id="supBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2><span>👥 Tính cách nhân viên: Nên tuyển vs Cần tránh</span></h2>
-          <div class="tbl-wrap">
-            <table class="data">
-              <thead>
-                <tr>
-                  <th>Tính cách</th>
-                  <th>Vị trí</th>
-                  <th>Tác động thực tế</th>
-                </tr>
-              </thead>
-              <tbody id="traitBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
     </section>
+  </div>
+
+  <div class="fx-modal-bg" id="fxModalBg" onclick="if(event.target===this)closeMartFixtureModal()">
+    <div class="fx-modal" role="dialog" aria-modal="true">
+      <div class="fx-modal-hd" id="fxModalHd"></div>
+      <div class="fx-modal-nav" id="fxModalNav"></div>
+      <div class="fx-modal-body" id="fxModalBody"></div>
+    </div>
   </div>
 
   <script>
@@ -1851,12 +1566,8 @@
       do: "#d63031", hong: "#f08cae", trang: "#faf7f2", vang: "#f4c430",
       cam: "#ef7f2d", tim: "#8d58b5", xanh: "#4d9a5b", lam: "#3b82c4", nau: "#8b6b4d"
     };
-    const TONE_VI = {
-      do: "Đỏ", hong: "Hồng", trang: "Trắng", vang: "Vàng",
-      cam: "Cam", tim: "Tím", xanh: "Xanh lá", lam: "Xanh dương", nau: "Nâu"
-    };
     const SLOT_VI = {
-      nhan: "★ Điểm nhấn", net_cao: "Nét cao", net_ngang: "Nét ngang",
+      nhan: "Điểm nhấn", net_cao: "Nét cao", net_ngang: "Nét ngang",
       net_phu: "Nét phụ", net_trai: "Nét trái", net_phai: "Nét phải",
       khoi: "Khối", khoi_trai: "Khối trái", khoi_phai: "Khối phải",
       phu: "Bông phụ", phu_trai: "Bông phụ trái", phu_phai: "Bông phụ phải", phu_duoi: "Bông thấp",
@@ -1982,7 +1693,7 @@
       if (saved && typeof saved.skill === "number") savedSkill = Math.max(0, Math.min(100, saved.skill));
     } catch (_) { }
 
-    let silkMode = "cheap", currentResults = [], activeIdx = 0;
+    let currentResults = [], activeIdx = 0;
     let customSwap = null, openSubSlot = null, lastSkillPts = -1;
     const solveCache = new Map();
 
@@ -2150,16 +1861,16 @@
       };
     }
 
-    function isBetter(a, b, m) {
+    function isBetter(a, b) {
       const a5 = a.stars === 5 ? 1 : 0, b5 = b.stars === 5 ? 1 : 0;
       if (a5 !== b5) return a5 > b5;
-      if (m === "cheap" && a5 === 1) return a.totalCost !== b.totalCost ? a.totalCost < b.totalCost : a.total > b.total;
+      if (a5 === 1) return a.totalCost !== b.totalCost ? a.totalCost < b.totalCost : a.total > b.total;
       return a.total !== b.total ? a.total > b.total : a.totalCost < b.totalCost;
     }
 
     const ADJ_TONES = { hong: ["tim", "do"], do: ["hong", "cam"], cam: ["do", "vang"], vang: ["cam"], tim: ["hong"] };
 
-    function solveSilk(poseFilter, occ, skill, m, guMode) {
+    function solveSilk(poseFilter, occ, skill, guMode) {
       const poses = poseFilter === "all" ? GAME.poses : [poseMap[poseFilter]];
       const results = [];
       for (let pi = 0; pi < poses.length; pi++) {
@@ -2237,7 +1948,7 @@
                   }
                   if (!ok) continue;
                   const ev = evaluate(pose.id, vase.id, slotsObj, occ, skill, guMode);
-                  if (!bestForPose || isBetter(ev, bestForPose, m)) bestForPose = ev;
+                  if (!bestForPose || isBetter(ev, bestForPose)) bestForPose = ev;
                 }
               }
             }
@@ -2245,16 +1956,10 @@
         }
         if (bestForPose) results.push(bestForPose);
       }
-      results.sort((a, b) => isBetter(a, b, m) ? -1 : 1);
+      results.sort((a, b) => isBetter(a, b) ? -1 : 1);
       return results;
     }
 
-    function setMode(m) {
-      silkMode = m;
-      $("tabCheap").classList.toggle("active", m === "cheap");
-      $("tabBest").classList.toggle("active", m === "best");
-      solveAndRender();
-    }
     function pickAlt(i) { activeIdx = i; customSwap = null; openSubSlot = null; renderResults(); }
     function swapSilkSlot(slotKey, newId) {
       const base = customSwap || currentResults[activeIdx] || currentResults[0];
@@ -2284,7 +1989,7 @@
           if (want5 ? ev.stars === 5 : ev.total >= r.total) out.push({ id: s.id, name: s.name, tone: s.tone, price: s.price * nSt, total: ev.total });
         }
       }
-      out.sort((a, b) => silkMode === "cheap" ? (a.price - b.price || b.total - a.total) : (b.total - a.total || a.price - b.price));
+      out.sort((a, b) => a.price - b.price || b.total - a.total);
       return out;
     }
 
@@ -2304,18 +2009,18 @@
       const guHintEl = $("guHint");
       if (guHintEl) {
         guHintEl.innerHTML = gu === "order"
-          ? '📋 <b>Cách nhận biết:</b> Đầu bàn cắm có thanh vàng ghi <i>"Cắm cho ...: bình dáng ..."</i> (chỉ dặn dáng, không dặn màu).'
+          ? '📋 <b>Đơn dặn dáng (+6đ):</b> Thanh vàng ghi <i>"Cắm cho ...: bình dáng ..."</i> (không dặn màu). <b>Lưu ý:</b> trên Bàn cắm &amp; lúc bấm <i>Cắm xong</i> game <b>chưa cộng +6đ</b> nên có thể chỉ hiện <b>4★</b> — tới màn hình <b>xác nhận giao cho khách</b> mới cộng +6đ và nhảy lên <b>5★</b>!'
           : gu === "order_tone"
-            ? '🎨 <b>Cách nhận biết:</b> Thanh vàng ghi cả màu <i>"Cắm cho ...: bình dáng ..., tông ..."</i> (nhớ chọn đúng tông khách dặn).'
-            : '🪴 <b>Bày kệ (không có thanh vàng tên khách):</b> Bàn cắm chưa cộng gu khách (nên chỉ <b>Tối giản</b> ăn 5★ sẵn ở tay nghề 0), nhưng bày lên kệ gặp khách hợp dáng sẽ tự cộng <b>+6đ</b> → bình 84–88đ vẫn bán ra <b>5★</b>! Ưu tiên <b>Lệch / Tròn dày</b> (0 khách kỵ, 1 chỗ kệ) hoặc <b>Tối giản</b> (rẻ vốn, 5★ sẵn).';
+            ? '🎨 <b>Đơn dặn dáng + tông (+11đ):</b> Thanh vàng ghi cả màu <i>"Cắm cho ...: bình dáng ..., tông ..."</i> (nhớ chọn đúng tông khách dặn). <b>Lưu ý:</b> trên Bàn cắm &amp; lúc bấm <i>Cắm xong</i> game <b>chưa cộng +11đ</b> nên có thể chỉ hiện <b>3–4★</b> — tới màn hình <b>xác nhận giao cho khách</b> mới cộng đủ +11đ và nhảy lên <b>5★</b>!'
+            : '🪴 <b>Bày kệ (không có thanh vàng tên khách):</b> Bàn cắm chưa cộng gu khách (nên chỉ <b>Tối giản</b> ăn 5★ sẵn ở tay nghề 0), nhưng bày lên kệ gặp khách hợp dáng sẽ tự cộng <b>+6đ</b> → bình 84–88đ vẫn bán ra <b>5★</b>! Ưu tiên <b>Lệch / Tròn dày</b> (0 khách kỵ) hoặc <b>Tối giản</b> (rẻ vốn, 5★ sẵn).';
       }
       lastSkillPts = Math.min(5, Math.floor(sk / 20));
       $("skillLbl").textContent = `${sk} (+${lastSkillPts}đ)`;
       saveSkill();
-      const cacheKey = `${pf}|${occ}|${lastSkillPts}|${silkMode}|${gu}`;
+      const cacheKey = `${pf}|${occ}|${lastSkillPts}|${gu}`;
       let res = solveCache.get(cacheKey);
       if (!res) {
-        res = solveSilk(pf, occ, sk, silkMode, gu);
+        res = solveSilk(pf, occ, sk, gu);
         if (solveCache.size > 40) solveCache.clear();
         solveCache.set(cacheKey, res);
       }
@@ -2346,9 +2051,11 @@
           const subs = getValidSubs(r, slotKey, occ, sk, gu);
           drawer = `<div class="sub-drawer"><div class="sub-head"><span>Thay <b>${slotLabel}</b> (${is5 ? "vẫn 5★" : "giữ/tăng điểm"} · ${subs.length} món)</span></div>` +
             (subs.length ? `<div class="sub-grid">${subs.map(x => `<button class="sub-chip" onclick="swapSilkSlot('${slotKey}','${x.id}')"><span class="dot" style="background:${TONE_HEX[x.tone] || "#bbb"}"></span><span>${x.name}</span><small>${kPrice(x.price)}${x.total !== r.total ? ` · ${x.total}đ` : ""}</small></button>`).join("")}</div>`
-              : `<div style="color:var(--muted);font-size:0.74rem">Không có món khác giữ nguyên ${is5 ? "5★" : "điểm"}.</div>`) + `</div>`;
+              : `<div class="muted">Không có món khác giữ nguyên ${is5 ? "5★" : "điểm"}.</div>`) + `</div>`;
         }
-        return `<div class="r-row${isOpen ? " has-sub" : ""}"><span class="r-slot">${slotLabel}</span><span class="r-stem"><span class="dot" style="background:${dotColor}"></span>${name}</span>${fmtPts(pts, zeroLbl)}<span class="r-price">${kPrice(price)}</span><button class="swap-btn${isOpen ? " on" : ""}" onclick="toggleSubSlot('${slotKey}')">${isOpen ? "✕" : "⇄ Đổi"}</button></div>${drawer}`;
+        const rowCls = `r-row${slotKey === "_vase" ? " is-vase" : ""}${isOpen ? " has-sub" : ""}`;
+        const slotCls = `r-slot${slotKey === "_vase" ? " is-vase" : slotKey === "nhan" ? " is-focal" : ""}`;
+        return `<div class="${rowCls}"><span class="${slotCls}">${slotLabel}</span><span class="r-stem"><span class="dot" style="background:${dotColor}"></span>${name}</span>${fmtPts(pts, zeroLbl)}<span class="r-price">${kPrice(price)}</span><button class="swap-btn${isOpen ? " on" : ""}" onclick="toggleSubSlot('${slotKey}')">${isOpen ? "✕" : "⇄ Đổi"}</button></div>${drawer}`;
       };
 
       const rows = renderRowWithSwap("_vase", "🏺 Bình cắm", TONE_HEX[vase.tone] || "#bbb", vase.name, r.vasePts, vase.price, "Hợp bình") +
@@ -2373,7 +2080,7 @@
         : "";
 
       const altList = currentResults.length > 1 ? `<div class="alt-head">Các dáng khác (bấm để xem chi tiết):</div>` +
-        currentResults.map((x, i) => `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div><b>${poseMap[x.poseId].name}</b> · ${vaseMap[x.vaseId].name}</div><div><b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★ (${x.total}đ)</b> · ${vnd(x.totalCost)}</div></div>`).join("") : "";
+        currentResults.map((x, i) => `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right"><b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★ (${x.total}đ)</b><span class="alt-sep"> · </span><span class="alt-price">${vnd(x.totalCost)}</span></div></div>`).join("") : "";
       const resetBtn = customSwap ? ` <button class="sub-more" onclick="resetSilkSwap()" style="vertical-align:middle;margin-left:4px">↺ Về gốc</button>` : "";
 
       box.innerHTML = `<div class="winner ${is5 ? "" : "not5"}">
@@ -2382,8 +2089,6 @@
           <div class="w-cost"><span>Tổng vốn (bình + ${r.count} cành + lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Bán dự kiến ~${vnd(sellEst)}</span></div>
         </div>
         <div class="meta-pills">
-          <span class="pill">🌿 Lấp miệng: ${vase.isLoe ? "Bó thông" : "Bó rêu"} (${kPrice(GAME.lapPrice)})</span>
-          <span class="pill">📦 ${pose.spots} chỗ kệ</span>
           ${r.goods.map(x => `<span class="pill ok">✓ ${GOOD_VI[x]}</span>`).join("")}
           ${r.bads.map(x => `<span class="pill bad">⚠ ${x}</span>`).join("")}
         </div>
@@ -2431,7 +2136,7 @@
         <div class="occ-panel bad">
           <b>🚫 Hoa CẤM KỴ (cắm 1 cành = khách bỏ về, 1 sao!)</b>
           ${o.taboo.length ? `<div class="tag-list">${o.taboo.map(x => `<span class="pill bad">✕ ${x}</span>`).join("")}</div>` : '<div style="margin-top:6px;color:var(--green)">✓ Dịp này không có hoa cấm kỵ.</div>'}
-          ${o.note ? `<div style="margin-top:8px;font-size:0.79rem;color:#7a1820">${o.note}</div>` : ""}
+          ${o.note ? `<div class="occ-note">${o.note}</div>` : ""}
         </div>
       </div>`;
     }
@@ -2455,12 +2160,12 @@
       $("flCountPill").textContent = `${list.length} / ${APP.flowers.length} loại`;
       $("flBody").innerHTML = list.map(f => `<tr>
         <td><b>${f.n}</b><br/><small style="color:var(--muted)">${f.r}${f.br ? " · Là cành (buộc lạt)" : ""}</small></td>
-        <td><span class="pill">${f.t}</span></td>
-        <td>${f.cold ? `<span class="pill gold">❄ ${f.sh}</span>` : f.sh}</td>
-        <td>${f.sea}${f.fc ? `<br/><small style="color:var(--accent)">${f.fc}</small>` : ""}</td>
-        <td class="num"><b>${kPrice(f.c)}</b><br/><small style="color:var(--muted)">Bó ${f.b}: ${kPrice(f.c * f.b)}</small></td>
-        <td>${renderFlTags(f._okArr, "ok", f.n, q)}</td>
-        <td>${renderFlTags(f._noArr, "bad", f.n, q)}</td>
+        <td data-lbl="Tông màu"><span class="pill">${f.t}</span></td>
+        <td data-lbl="Độ bền / Tủ mát">${f.cold ? `<span class="pill gold">❄ ${f.sh}</span>` : `<span>${f.sh}</span>`}</td>
+        <td class="fl-sea" data-lbl="Mùa & Mở bán"><div>${f.sea}${f.fc ? `<br/><small class="c-accent">${f.fc}</small>` : ""}</div></td>
+        <td class="num" data-lbl="Giá / cành"><div><b>${kPrice(f.c)}</b><br/><small style="color:var(--muted)">Bó ${f.b}: ${kPrice(f.c * f.b)}</small></div></td>
+        <td class="m-block" data-lbl="Hợp dịp">${renderFlTags(f._okArr, "ok", f.n, q)}</td>
+        <td class="m-block" data-lbl="Kỵ dịp">${renderFlTags(f._noArr, "bad", f.n, q)}</td>
       </tr>`).join("");
     }
     const debFlowers = debounce(renderFlowers, 70);
@@ -2469,21 +2174,10 @@
     // TAB 3: TIỆM LAN & CÂY CẢNH
     // =========================================================================
     function renderOrchidTab() {
-      $("plantBody").innerHTML = APP.plants.map(p => {
-        const mk = p.markup || {};
-        return `<tr>
-          <td style="white-space:nowrap"><b>${p.name}</b><br/><small style="color:var(--muted)">${p.bloom ? "Có nở hoa" : "Cây xanh (không canh nở)"}</small></td>
-          <td class="num">${kPrice(p.base)}</td>
-          <td class="num">${kPrice(p.perHead)}/${p.unit}</td>
-          <td class="num">${kPrice(p.labor)}</td>
-          <td class="ctr" style="white-space:nowrap">×${mk.binh_dan} / ×${mk.vua} / ×${mk.sang}</td>
-          <td style="font-size:0.81rem;white-space:nowrap">${p.full ? `Đầy chậu: <b>${p.full} cây</b> · Chậu cao ×${p.tallMult}` : "Chậu 1/3/5 cành & vòm 20/30 cành"}</td>
-        </tr>`;
-      }).join("");
       $("gzPotBody").innerHTML = APP.gzPots.map(g => `<tr>
         <td><b>${g.name}</b></td>
-        <td><span class="pill ${g.grade.includes("sang") ? "gold" : "ok"}">${g.grade}</span></td>
-        <td>${g.tones.map(t => `<span class="pill" style="margin:1px">${t}</span>`).join(" ")}</td>
+        <td data-lbl="Phân hạng"><span class="pill ${g.grade.includes("sang") ? "gold" : "ok"}">${g.grade}</span></td>
+        <td class="m-block" data-lbl="Tông lan hợp nhất"><div class="tag-list" style="margin-top:0">${g.tones.map(t => `<span class="pill">${t}</span>`).join("")}</div></td>
       </tr>`).join("");
     }
 
@@ -2523,11 +2217,11 @@
         s._recProf = s._recP - s.c;
         s._recPctTxt = Math.round((s._recProf / s.c) * 100);
         if (s._canRaise) {
-          s._priceBadge = `<span class="pill ok" style="font-size:0.7rem;padding:1px 6px">Tăng +${vnd(s._recDiff)}</span>`;
+          s._priceBadge = `<span class="pill sm ok">Tăng +${vnd(s._recDiff)}</span>`;
         } else if (s._strict) {
-          s._priceBadge = '<span class="pill bad" style="font-size:0.7rem;padding:1px 6px">Giữ nguyên giá</span>';
+          s._priceBadge = '<span class="pill sm bad">Giữ nguyên giá</span>';
         } else {
-          s._priceBadge = '<span class="pill" style="font-size:0.7rem;padding:1px 6px">Bán đúng giá gốc</span>';
+          s._priceBadge = '<span class="pill sm">Bán đúng giá gốc</span>';
         }
       }
     }
@@ -2629,6 +2323,15 @@
       if (v >= 50 && v <= 500) debMartArea();
     }
 
+    let martPlanTab = 0;
+    function setMartPlanTab(idx) {
+      martPlanTab = idx;
+      const box = $("mpOutput");
+      if (!box || !box.querySelectorAll) return;
+      box.querySelectorAll(".plan-m-tabs .btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      box.querySelectorAll(".plan-cols > .plan-col").forEach((c, i) => c.classList.toggle("m-on", i === idx));
+    }
+
     function renderMartPlanner() {
       const areaEl = $("mpArea"), wlEl = $("mpWealth"), seaEl = $("mpSeason");
       if (areaEl) {
@@ -2674,53 +2377,63 @@
       const amAvg = hrLoads.slice(0, 7).reduce((a, b) => a + b, 0) / 7, pmAvg = hrLoads.slice(7).reduce((a, b) => a + b, 0) / 8;
       const peakIdx = hrLoads.indexOf(Math.max(...hrLoads)), peakHr = `${peakIdx + 7}h–${peakIdx + 8}h`;
       const shiftTip = pmAvg > amAvg * 1.18
-        ? `Đỉnh <b>${peakHr}</b> · Dồn nhân lực sang <b>ca chiều (14h–22h)</b> để tiết kiệm lương sáng.`
-        : `Đỉnh <b>${peakHr}</b> · Sáng & chiều đều đông, nên chia đều người cả 2 ca.`;
+        ? `Đỉnh <b>${peakHr}</b> · dồn người <b>ca chiều (14h–22h)</b>`
+        : `Đỉnh <b>${peakHr}</b> · chia đều 2 ca`;
       const nQuay = martCountersOf(m2);
       const guardPct = Math.round(Math.max(0, Math.min(1, (m2 - 100) / 200)) * 100);
-      const staffTip = m2 <= 100 ? `<b>${nQuay} quầy thu ngân</b> · Thu ngân tự châm hàng (chưa cần thuê Châm hàng / Bảo vệ).`
-        : m2 < 200 ? `<b>${nQuay} quầy thu ngân</b> · Cần <b>Châm hàng</b> + nên thuê <b>Bảo vệ</b> (cỡ ${m2}m² đã tính ${guardPct}% nhu cầu an ninh; thiếu bị trừ hài lòng & mất hàng).`
-          : `<b>${nQuay} quầy thu ngân</b> · Cần <b>Châm hàng + BẮT BUỘC Bảo vệ</b> mỗi ca (${guardPct}% nhu cầu an ninh).`;
-      const priceTip = avgSens <= 0.89 ? `Khách dễ tính → các món màu xanh cứ mạnh dạn <b>tăng theo giá gợi ý</b>.`
-        : avgSens >= 1.04 ? `Khách hay soi giá → giữ đúng giá gốc món thiết yếu, chỉ tăng nhẹ vài món ăn vặt màu xanh.`
-          : `Khách bình thường → giữ giá món thiết yếu, <b>tăng nhẹ</b> các món màu xanh.`;
+      const staffTip = m2 <= 100 ? `<b>${nQuay} quầy</b> · Thu ngân tự châm hàng`
+        : m2 < 200 ? `<b>${nQuay} quầy</b> · Cần <b>Châm hàng</b> + nên thuê <b>Bảo vệ</b> (${guardPct}%)`
+          : `<b>${nQuay} quầy</b> · Cần <b>Châm hàng + BẮT BUỘC Bảo vệ</b> (${guardPct}%)`;
+      const priceTip = avgSens <= 0.89 ? `Khách dễ tính → <b>mạnh dạn tăng giá</b> các món màu xanh`
+        : avgSens >= 1.04 ? `Khách soi giá → <b>giữ giá gốc</b> món thiết yếu, chỉ tăng nhẹ vài món xanh`
+          : `<b>Giữ giá gốc</b> món thiết yếu, <b>tăng nhẹ</b> các món màu xanh`;
 
-      const topDemo = pop.map((p, i) => ({ n: CUST_NAMES[i], p: Math.round(p * 100) })).sort((a, b) => b.p - a.p).slice(0, 3);
-      const grpTags = Object.entries(grpMult).filter(([, m]) => Math.abs(m - 1) > 0.01).sort((a, b) => b[1] - a[1])
-        .map(([g, m]) => `<span class="pill ${m > 1 ? "ok" : "bad"}">${g} ${m > 1 ? "bán mạnh" : "bán chậm"}</span>`).join(" ");
+      const strongGrps = Object.entries(grpMult).filter(([, m]) => m > 1.01).sort((a, b) => b[1] - a[1]);
+      const weakGrps = Object.entries(grpMult).filter(([, m]) => m < 0.99).sort((a, b) => a[1] - b[1]);
+      const grpTags = [
+        ...strongGrps.map(([g]) => `<span class="pill ok">${g}</span>`),
+        ...weakGrps.map(([g]) => `<span class="pill bad">↓ ${g}</span>`)
+      ].join("");
+      const seaAlert = martState.season === "storm" ? ' · <b style="color:var(--red)">🌧️ Bão: Rau +40%</b>'
+        : martState.season === "tet" ? ' · <b style="color:var(--accent)">🧧 Tết: Ôm sẵn Bánh kẹo, Nước, Đồ khô</b>'
+          : martState.season === "hot" ? ' · <b style="color:var(--green)">☀️ Nóng: Dồn Nước &amp; Kem</b>' : "";
 
       const topSell = [...scored].sort((a, b) => b.score - a.score).slice(0, 10);
       const topRed = scored.filter(x => x.s._strict && x.margin >= 0.10).sort((a, b) => b.score - a.score).slice(0, 4);
       const topProfit = scored.filter(x => x.s._canRaise && x.margin >= 0.20).sort((a, b) => (b.score * b.margin) - (a.score * a.margin)).slice(0, 6);
 
-      $("mpOutput").innerHTML = `<div class="plan-kpis">
-        <div class="plan-kpi"><strong><span>📍 Khách & Cách đặt giá</span><span class="pill ${trCls}">${tPct >= 0 ? "+" : ""}${tPct}% khách</span></strong>• ${priceTip}<br/>• <b>Khách chính:</b> ${topDemo.map(d => `${d.n} (${d.p}%)`).join(" · ")}</div>
-        <div class="plan-kpi"><strong><span>🏗️ Dựng tiệm & Bố cục kệ</span><span class="pill blue">~${buildCost} triệu</span></strong>• Thợ làm <b>${buildDays} ngày</b> (miễn thuê).<br/>• <b>Bố cục:</b> ${styleName}<br/>• <span style="color:var(--muted)">${styleTip}</span></div>
-        <div class="plan-kpi"><strong><span>👷 Nhân sự & Ca làm</span></strong>• ${staffTip}<br/>• ${shiftTip}</div>
-        <div class="plan-kpi"><strong><span>📦 Nhóm hàng theo khu</span></strong>${grpTags || '<span style="color:var(--muted)">Các nhóm bán đều nhau — nhập theo Top 10 bên dưới.</span>'}${martState.season === "storm" ? '<div style="margin-top:5px;color:var(--red)"><b>🌧️ Bão:</b> Rau bán rất chạy (+40%) nhưng dễ khan hàng.</div>' : ""}${martState.season === "tet" ? '<div style="margin-top:5px;color:var(--accent)"><b>🧧 Tết:</b> Ôm sẵn Bánh kẹo, Đồ uống, Đồ khô trước rằm tháng Chạp!</div>' : ""}${martState.season === "hot" ? '<div style="margin-top:5px;color:var(--green)"><b>☀️ Nắng nóng:</b> Dành 2–3 ô cho Nước giải khát & Kem!</div>' : ""}</div>
+      $("mpOutput").innerHTML = `<div class="mart-brief">
+        <div class="mb-row"><span class="mb-ico">🏷️</span><div><b>Đặt giá:</b> ${priceTip} · <small style="color:var(--muted)">Dựng ~${buildCost}tr (${buildDays} ngày)</small></div></div>
+        <div class="mb-row"><span class="mb-ico">👷</span><div><b>Nhân sự:</b> ${staffTip} · <small style="color:var(--muted)">${shiftTip}</small></div></div>
+        <div class="mb-row full"><span class="mb-ico">🔥</span><div><b>Bán chạy khu này:</b> <span class="mb-tags">${grpTags || '<span style="color:var(--muted)">Các nhóm bán đều</span>'}</span>${seaAlert}<br/><small style="color:var(--muted)">💡 ${styleTip}</small></div></div>
+      </div>
+      <div class="plan-m-tabs">
+        <button class="btn${martPlanTab === 0 ? " active" : ""}" onclick="setMartPlanTab(0)">🔥 Top 10</button>
+        <button class="btn${martPlanTab === 1 ? " active" : ""}" onclick="setMartPlanTab(1)">🔴 4 Thẻ đỏ</button>
+        <button class="btn${martPlanTab === 2 ? " active" : ""}" onclick="setMartPlanTab(2)">💰 6 Tăng giá</button>
       </div>
       <div class="plan-cols">
-        <div class="plan-col"><h4><span>🔥 Top 10 món nên nhập</span><span class="pill ok">Bán chạy nhất</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">Lãi +${x.s._recPctTxt}%</b></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Giữ nguyên giá gốc rồi <b>bật nút Thẻ đỏ (−10%)</b> trong game để kéo <b>+10% khách</b> (game tự trừ thành giá lẻ trăm đồng):</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Giữ giá ${vnd(x.s.p)}</small></span><span class="num"><b style="color:var(--red)">Thẻ đỏ → ${vnd(x.s._redP)}</b><br/><small style="color:var(--green)">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
-        <div class="plan-col"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Tăng thêm lời</span></h4><div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px">Món khách không nhớ giá — cứ tăng lên mức dưới để ăn thêm lời (không mất khách):</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small style="color:var(--muted)">Gốc ${vnd(x.s.p)} · Tăng +${vnd(x.s._recDiff)}</small></span><span class="num"><b style="color:var(--green)">Đặt ${vnd(x.s._recP)}</b><br/><small>Lãi +${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
+        <div class="plan-col${martPlanTab === 0 ? " m-on" : ""}"><h4><span>🔥 Top 10 món nên nhập</span><span class="pill ok">Bán chạy nhất</span></h4>${topSell.map((x, idx) => `<div class="plan-row"><span><b>${idx + 1}. ${x.s.n}</b> <small style="color:var(--muted)">· ${x.s.g}</small>${x.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${idx < 3 ? ' <span class="pill blue">2–3 ô</span>' : ""}</span><span class="num"><b style="color:var(--green)">Lãi +${x.s._recPctTxt}%</b></span></div>`).join("")}</div>
+        <div class="plan-col${martPlanTab === 1 ? " m-on" : ""}"><h4><span>🔴 4 món gắn thẻ đỏ</span><span class="pill bad">Giảm 10%</span></h4><div class="sub-note">Giữ nguyên giá gốc rồi <b>bật nút Thẻ đỏ (−10%)</b> để kéo <b>+10% khách</b>:</div>${topRed.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small class="muted">Giữ giá ${vnd(x.s.p)}</small></span><span class="num"><b class="c-red">Thẻ đỏ → ${vnd(x.s._redP)}</b><br/><small class="c-green">Vẫn lãi +${Math.max(0, Math.round((x.s._redP - x.s.c) / x.s.c * 100))}%</small></span></div>`).join("")}</div>
+        <div class="plan-col${martPlanTab === 2 ? " m-on" : ""}"><h4><span>💰 6 món nên tăng giá</span><span class="pill ok">Tăng thêm lời</span></h4><div class="sub-note">Món khách không nhớ giá — tăng theo mức dưới để ăn thêm lời:</div>${topProfit.map(x => `<div class="plan-row"><span><b>${x.s.n}</b><br/><small class="muted">Gốc ${vnd(x.s.p)} · +${vnd(x.s._recDiff)}</small></span><span class="num"><b class="c-green">Đặt ${vnd(x.s._recP)}</b><br/><small>Lãi +${vnd(x.s._recProf)}/món</small></span></div>`).join("")}</div>
       </div>`;
       renderMartFloorplan(scored, new Set(topRed.map(x => x.s.n)));
       renderSkus();
     }
 
     const MART_FIX = {
-      ke:   { name: "Kệ đôi",   short: "Kệ",   w: 5, h: 2, slots: 36, split: true,  area: 2.5, rent: 300000, kwh: 0,   faces: ["front", "back"], bg: "#d9f4e4", bd: "#2c8a56", tx: "#145230" },
-      mat:  { name: "Tủ mát",   short: "Mát",  w: 3, h: 2, slots: 12, split: false, area: 1.5, rent: 800000, kwh: 5,   faces: ["front"],         bg: "#dceeff", bd: "#2868a6", tx: "#16426e" },
-      dong: { name: "Tủ đông",  short: "Đông", w: 4, h: 2, slots: 8,  split: false, area: 2.0, rent: 500000, kwh: 4,   faces: ["front", "back"], bg: "#efe3ff", bd: "#7442b3", tx: "#48217a" },
-      sap:  { name: "Sạp rau",  short: "Rau",  w: 4, h: 2, slots: 6,  split: false, area: 2.0, rent: 150000, kwh: 0,   faces: ["front"],         bg: "#ffecd6", bd: "#c96d1a", tx: "#7a3b06" },
-      quay: { name: "Thu ngân", short: "Quầy", w: 4, h: 2, slots: 0,  split: false, area: 0.0, rent: 600000, kwh: 0.6, faces: ["front"],         bg: "#fff3c4", bd: "#b88412", tx: "#6e4b00" }
+      ke: { name: "Kệ đôi", short: "Kệ", w: 5, h: 2, slots: 36, split: true, area: 2.5, rent: 300000, kwh: 0, faces: ["front", "back"], bg: "#d9f4e4", bd: "#2c8a56", tx: "#145230" },
+      mat: { name: "Tủ mát", short: "Mát", w: 3, h: 2, slots: 12, split: false, area: 1.5, rent: 800000, kwh: 5, faces: ["front"], bg: "#dceeff", bd: "#2868a6", tx: "#16426e" },
+      dong: { name: "Tủ đông", short: "Đông", w: 4, h: 2, slots: 8, split: false, area: 2.0, rent: 500000, kwh: 4, faces: ["front", "back"], bg: "#efe3ff", bd: "#7442b3", tx: "#48217a" },
+      sap: { name: "Sạp rau", short: "Rau", w: 4, h: 2, slots: 6, split: false, area: 2.0, rent: 150000, kwh: 0, faces: ["front"], bg: "#ffecd6", bd: "#c96d1a", tx: "#7a3b06" },
+      quay: { name: "Thu ngân", short: "Quầy", w: 4, h: 2, slots: 0, split: false, area: 0.0, rent: 600000, kwh: 0.6, faces: ["front"], bg: "#fff3c4", bd: "#b88412", tx: "#6e4b00" }
     };
     const MART_STYLE_SHARE = {
       balanced: { ke: 0.554, mat: 0.154, dong: 0.086, sap: 0.206 },
-      office:   { ke: 0.585, mat: 0.160, dong: 0.130, sap: 0.125 },
-      fast:     { ke: 0.575, mat: 0.155, dong: 0.105, sap: 0.165 },
-      veg:      { ke: 0.510, mat: 0.145, dong: 0.080, sap: 0.265 },
-      budget:   { ke: 0.570, mat: 0.145, dong: 0.085, sap: 0.200 }
+      office: { ke: 0.585, mat: 0.160, dong: 0.130, sap: 0.125 },
+      fast: { ke: 0.575, mat: 0.155, dong: 0.105, sap: 0.165 },
+      veg: { ke: 0.510, mat: 0.145, dong: 0.080, sap: 0.265 },
+      budget: { ke: 0.570, mat: 0.145, dong: 0.085, sap: 0.200 }
     };
     function computeExactCategoryShares(scored, area) {
       const focus = area < 100 ? 1 + 0.45 * (100 - Math.max(50, area)) / 50 : 1;
@@ -2738,14 +2451,47 @@
       return sh;
     }
     const martCountersOf = a => Math.max(a < 100 ? 1 : 2, Math.min(8, Math.floor(a / 65)));
-    let martStyleKey = "balanced", martStockTab = "summary", selectedMartFixUid = null, lastMartStockPlan = null;
+    let martStyleKey = "balanced", martStockTab = "summary", selectedMartFixUid = null, lastMartStockPlan = null, martFpZoom = "fit", lastFpSvgSize = { w: 600, h: 300 };
+
+    function applyMartFpZoom() {
+      const box = $("fpSvgBox");
+      if (!box) return;
+      const svg = box.querySelector ? box.querySelector("svg") : null;
+      const zoomed = martFpZoom !== "fit";
+      if (box.classList) box.classList.toggle("zoomed", zoomed);
+      if (svg) {
+        const mult = martFpZoom === "140" ? 1.4 : 1.0;
+        const baseW = Math.max(lastFpSvgSize.w, zoomed ? 600 : lastFpSvgSize.w);
+        const w = Math.round(baseW * mult), h = Math.round(lastFpSvgSize.h * (w / lastFpSvgSize.w));
+        if (zoomed) {
+          svg.setAttribute("width", String(w));
+          svg.setAttribute("height", String(h));
+          svg.style.width = w + "px";
+          svg.style.height = h + "px";
+        } else {
+          svg.setAttribute("width", String(lastFpSvgSize.w));
+          svg.setAttribute("height", String(lastFpSvgSize.h));
+          svg.style.width = "";
+          svg.style.height = "";
+        }
+      }
+      [["fpZoomFit", "fit"], ["fpZoom100", "100"], ["fpZoom140", "140"]].forEach(([id, key]) => {
+        const el = $(id);
+        if (el && el.classList) el.classList.toggle("active", martFpZoom === key);
+      });
+    }
+
+    function setMartFpZoom(mode) {
+      martFpZoom = mode || "fit";
+      applyMartFpZoom();
+    }
     const MART_SLOT_AREA = { ke: 2.5 / 36, mat: 1.5 / 12, dong: 2.0 / 8, sap: 2.0 / 6 };
     const MART_GRP_ORDER = { "Đồ uống": 0, "Bánh kẹo": 1, "Đồ khô": 2, "Gia vị": 3, "Hoá phẩm": 4, "Đồ mát": 5, "Đồ đông": 6, "Rau củ quả": 7 };
     const MART_STOCK_META = {
-      ke:   { label: "Kệ đôi",  unit: "ô",  tip: "Đẩy đồ uống ra Kệ đôi (0đ tiền điện); mỗi kệ gom gọn theo từng nhóm hàng để dễ xếp trong game." },
-      mat:  { label: "Tủ mát",  unit: "ô",  tip: "Ưu tiên phủ đủ 17 món Đồ mát trước để khách khỏi tìm không thấy; còn dư ô mới nhét thêm nước lạnh." },
+      ke: { label: "Kệ đôi", unit: "ô", tip: "Đẩy đồ uống ra Kệ đôi (0đ tiền điện); mỗi kệ gom gọn theo từng nhóm hàng để dễ xếp trong game." },
+      mat: { label: "Tủ mát", unit: "ô", tip: "Ưu tiên phủ đủ 17 món Đồ mát trước để khách khỏi tìm không thấy; còn dư ô mới nhét thêm nước lạnh." },
       dong: { label: "Tủ đông", unit: "rổ", tip: "Mỗi Tủ đông có 8 rổ (nhóm Đồ đông có 16 món) — 1 tủ chọn Top 8 bán chạy & lời cao; từ 2 tủ (16 rổ) phủ trọn 16/16 món!" },
-      sap:  { label: "Sạp rau", unit: "ô",  tip: "Rau củ HSD ngắn (2–4 ngày) — chọn các món bán chạy & lời cao nhất khu này; từ 2 sạp nên ký HĐ HTX Đồng Xanh." }
+      sap: { label: "Sạp rau", unit: "ô", tip: "Rau củ HSD ngắn (2–4 ngày) — chọn các món bán chạy & lời cao nhất khu này; từ 2 sạp nên ký HĐ HTX Đồng Xanh." }
     };
 
     // 1:1 exact in-game reachOf(3) & reachOf(2) + martReach (#33542/#33543/#78507/#110759) + martLayoutStats (#33551)
@@ -2906,199 +2652,199 @@
               for (const topDongCap of (plan.hasBot ? [0, 1] : [0, wantDong])) {
                 const botDongOpts = (plan.hasBot && bands.some(y => y >= kho.h && y < kho.h + 3)) ? [wantDong, 0] : [wantDong];
                 for (const botDongCap of botDongOpts) {
-                for (const topMatSkip of (area <= 95 ? [0, 1] : [0])) {
-                  const items = [];
-                  const occ = (x, y, w, h) => {
-                    if (x < 0 || y < 0 || x + w > cols || y + h > rows) return true;
-                    if (x < kho.x + kho.w && x + w > kho.x && y < kho.y + kho.h && y + h > kho.y) return true;
-                    if (x < door.x + door.w && x + w > door.x && y < door.y + door.h && y + h > door.y) return true;
-                    for (const it of items) if (x < it.x + it.w && x + w > it.x && y < it.y + it.h && y + h > it.y) return true;
-                    return false;
-                  };
-                  const add = (k, x, y) => { const f = MART_FIX[k]; if (occ(x, y, f.w, f.h)) return false; items.push({ k, x, y, w: f.w, h: f.h }); return true; };
+                  for (const topMatSkip of (area <= 95 ? [0, 1] : [0])) {
+                    const items = [];
+                    const occ = (x, y, w, h) => {
+                      if (x < 0 || y < 0 || x + w > cols || y + h > rows) return true;
+                      if (x < kho.x + kho.w && x + w > kho.x && y < kho.y + kho.h && y + h > kho.y) return true;
+                      if (x < door.x + door.w && x + w > door.x && y < door.y + door.h && y + h > door.y) return true;
+                      for (const it of items) if (x < it.x + it.w && x + w > it.x && y < it.y + it.h && y + h > it.y) return true;
+                      return false;
+                    };
+                    const add = (k, x, y) => { const f = MART_FIX[k]; if (occ(x, y, f.w, f.h)) return false; items.push({ k, x, y, w: f.w, h: f.h }); return true; };
 
-                  let pSap = 0, pMat = 0, pDong = 0;
-                  const packDown = (W, rS, rM, rD) => {
-                    let bestRow = null;
-                    for (let s = 0; s <= Math.min(rS, Math.floor(W / 4)); s++) {
-                      for (let m = 0; m <= Math.min(rM, Math.floor((W - s * 4) / 3)); m++) {
-                        for (let d = 0; d <= Math.min(rD, Math.floor((W - s * 4 - m * 3) / 4)); d++) {
-                          const rem = W - s * 4 - m * 3 - d * 4, k = Math.floor(rem / 5), left = rem - k * 5;
-                          const used = s * 4 + m * 3 + d * 4 + k * 5;
-                          const sc = s * 660 + m * 680 + d * 450 + k * 340 + used * 6 - left * 2;
-                          if (!bestRow || sc > bestRow.sc) bestRow = { s, m, d, k, sc };
+                    let pSap = 0, pMat = 0, pDong = 0;
+                    const packDown = (W, rS, rM, rD) => {
+                      let bestRow = null;
+                      for (let s = 0; s <= Math.min(rS, Math.floor(W / 4)); s++) {
+                        for (let m = 0; m <= Math.min(rM, Math.floor((W - s * 4) / 3)); m++) {
+                          for (let d = 0; d <= Math.min(rD, Math.floor((W - s * 4 - m * 3) / 4)); d++) {
+                            const rem = W - s * 4 - m * 3 - d * 4, k = Math.floor(rem / 5), left = rem - k * 5;
+                            const used = s * 4 + m * 3 + d * 4 + k * 5;
+                            const sc = s * 660 + m * 680 + d * 450 + k * 340 + used * 6 - left * 2;
+                            if (!bestRow || sc > bestRow.sc) bestRow = { s, m, d, k, sc };
+                          }
                         }
                       }
-                    }
-                    const out = [];
-                    for (let i = 0; i < bestRow.s; i++) out.push("sap");
-                    for (let i = 0; i < bestRow.m; i++) out.push("mat");
-                    for (let i = 0; i < bestRow.d; i++) out.push("dong");
-                    for (let i = 0; i < bestRow.k; i++) out.push("ke");
-                    return out;
-                  };
-                  const packUp = (W, rD) => {
-                    let bestRow = null;
-                    for (let d = 0; d <= Math.min(rD, Math.floor(W / 4)); d++) {
-                      const k = Math.floor((W - d * 4) / 5), used = d * 4 + k * 5;
-                      const sc = d * 550 + k * 360 + used * 8;
-                      if (!bestRow || sc > bestRow.sc) bestRow = { d, k, sc };
-                    }
-                    const out = [];
-                    for (let i = 0; i < bestRow.d; i++) out.push("dong");
-                    for (let i = 0; i < bestRow.k; i++) out.push("ke");
-                    return out;
-                  };
+                      const out = [];
+                      for (let i = 0; i < bestRow.s; i++) out.push("sap");
+                      for (let i = 0; i < bestRow.m; i++) out.push("mat");
+                      for (let i = 0; i < bestRow.d; i++) out.push("dong");
+                      for (let i = 0; i < bestRow.k; i++) out.push("ke");
+                      return out;
+                    };
+                    const packUp = (W, rD) => {
+                      let bestRow = null;
+                      for (let d = 0; d <= Math.min(rD, Math.floor(W / 4)); d++) {
+                        const k = Math.floor((W - d * 4) / 5), used = d * 4 + k * 5;
+                        const sc = d * 550 + k * 360 + used * 8;
+                        if (!bestRow || sc > bestRow.sc) bestRow = { d, k, sc };
+                      }
+                      const out = [];
+                      for (let i = 0; i < bestRow.d; i++) out.push("dong");
+                      for (let i = 0; i < bestRow.k; i++) out.push("ke");
+                      return out;
+                    };
 
-                  // 1. Top wall flush against kho (reserve right end for checkouts if qMode === "top")
-                  const topQuayW = (plan.qMode === "top") ? Math.min(counters, Math.floor((kho.x - 4) / 4)) * 4 : 0;
-                  const topShelfW = kho.x - topQuayW;
-                  const topArr = packDown(topShelfW, wantSap - pSap, Math.max(0, wantMat - pMat - topMatSkip), Math.min(wantDong - pDong, topDongCap));
-                  let tx = 0;
-                  for (const k of topArr) if (add(k, tx, 0)) { tx += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                    // 1. Top wall flush against kho (reserve right end for checkouts if qMode === "top")
+                    const topQuayW = (plan.qMode === "top") ? Math.min(counters, Math.floor((kho.x - 4) / 4)) * 4 : 0;
+                    const topShelfW = kho.x - topQuayW;
+                    const topArr = packDown(topShelfW, wantSap - pSap, Math.max(0, wantMat - pMat - topMatSkip), Math.min(wantDong - pDong, topDongCap));
+                    let tx = 0;
+                    for (const k of topArr) if (add(k, tx, 0)) { tx += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
 
-                  // 2. Bottom wall (Tủ đông keeps 8/8 baskets on 1 face; fill rest with 0-elec Kệ 18!)
-                  if (plan.hasBot) {
-                    const botY = rows - 2, botArr = packUp(cols - (door.x + door.w), Math.min(wantDong - pDong, botDongCap));
-                    let bx = cols - botArr.reduce((s, k) => s + MART_FIX[k].w, 0);
-                    for (const k of botArr) if (add(k, bx, botY)) { bx += MART_FIX[k].w; if (k === "dong") pDong++; }
-                  }
+                    // 2. Bottom wall (Tủ đông keeps 8/8 baskets on 1 face; fill rest with 0-elec Kệ 18!)
+                    if (plan.hasBot) {
+                      const botY = rows - 2, botArr = packUp(cols - (door.x + door.w), Math.min(wantDong - pDong, botDongCap));
+                      let bx = cols - botArr.reduce((s, k) => s + MART_FIX[k].w, 0);
+                      for (const k of botArr) if (add(k, bx, botY)) { bx += MART_FIX[k].w; if (k === "dong") pDong++; }
+                    }
 
-                  // 3. Checkouts (top wall / under kho / front band)
-                  const midBands = bands.slice(1), frontBandY = midBands[midBands.length - 1];
-                  let frontQuayEndX = hwX, underKhoQuayLeftX = cols;
-                  if (plan.qMode === "top") {
-                    let qx = kho.x - 4, placedQ = 0;
-                    for (let i = 0; i < counters; i++) if (qx >= topShelfW && add("quay", qx, 0)) { qx -= 4; placedQ++; }
-                    if (placedQ < counters) {
-                      const qy = (plan.b2b === frontBandY) ? frontBandY + 2 : frontBandY;
-                      let fx = hwX;
-                      for (let i = placedQ; i < counters; i++) if (fx + 4 <= cols && add("quay", fx, qy)) { fx += 4; frontQuayEndX = fx; }
-                    }
-                  } else if (plan.qMode === "underKho") {
-                    let qx = cols - 4, placedQ = 0;
-                    for (let i = 0; i < counters; i++) if (qx >= kho.x && add("quay", qx, kho.h)) { underKhoQuayLeftX = qx; qx -= 4; placedQ++; }
-                    if (placedQ < counters) {
-                      let fx = hwX;
-                      for (let i = placedQ; i < counters; i++) if (fx + 4 <= cols && add("quay", fx, frontBandY)) { fx += 4; frontQuayEndX = fx; }
-                    }
-                  } else {
-                    const quayUnderKho = (midBands.length === 1 && !plan.b2b && kho.h + 2 <= rows - 3);
-                    if (quayUnderKho) {
-                      let qx = cols - 4;
-                      for (let i = 0; i < counters; i++) {
-                        const clearBelow = !plan.hasBot || (kho.h + 2 + 2 <= rows - 2);
-                        if (clearBelow && qx >= hwX + 5 && add("quay", qx, kho.h)) { underKhoQuayLeftX = qx; qx -= 4; }
-                        else if (add("quay", frontQuayEndX, frontBandY)) { frontQuayEndX += 4; }
+                    // 3. Checkouts (top wall / under kho / front band)
+                    const midBands = bands.slice(1), frontBandY = midBands[midBands.length - 1];
+                    let frontQuayEndX = hwX, underKhoQuayLeftX = cols;
+                    if (plan.qMode === "top") {
+                      let qx = kho.x - 4, placedQ = 0;
+                      for (let i = 0; i < counters; i++) if (qx >= topShelfW && add("quay", qx, 0)) { qx -= 4; placedQ++; }
+                      if (placedQ < counters) {
+                        const qy = (plan.b2b === frontBandY) ? frontBandY + 2 : frontBandY;
+                        let fx = hwX;
+                        for (let i = placedQ; i < counters; i++) if (fx + 4 <= cols && add("quay", fx, qy)) { fx += 4; frontQuayEndX = fx; }
+                      }
+                    } else if (plan.qMode === "underKho") {
+                      let qx = cols - 4, placedQ = 0;
+                      for (let i = 0; i < counters; i++) if (qx >= kho.x && add("quay", qx, kho.h)) { underKhoQuayLeftX = qx; qx -= 4; placedQ++; }
+                      if (placedQ < counters) {
+                        let fx = hwX;
+                        for (let i = placedQ; i < counters; i++) if (fx + 4 <= cols && add("quay", fx, frontBandY)) { fx += 4; frontQuayEndX = fx; }
                       }
                     } else {
-                      const qy = (plan.b2b === frontBandY) ? frontBandY + 2 : frontBandY;
-                      let qx = hwX;
-                      for (let i = 0; i < counters; i++) if (qx + 4 <= cols && add("quay", qx, qy)) { qx += 4; frontQuayEndX = qx; }
+                      const quayUnderKho = (midBands.length === 1 && !plan.b2b && kho.h + 2 <= rows - 3);
+                      if (quayUnderKho) {
+                        let qx = cols - 4;
+                        for (let i = 0; i < counters; i++) {
+                          const clearBelow = !plan.hasBot || (kho.h + 2 + 2 <= rows - 2);
+                          if (clearBelow && qx >= hwX + 5 && add("quay", qx, kho.h)) { underKhoQuayLeftX = qx; qx -= 4; }
+                          else if (add("quay", frontQuayEndX, frontBandY)) { frontQuayEndX += 4; }
+                        }
+                      } else {
+                        const qy = (plan.b2b === frontBandY) ? frontBandY + 2 : frontBandY;
+                        let qx = hwX;
+                        for (let i = 0; i < counters; i++) if (qx + 4 <= cols && add("quay", qx, qy)) { qx += 4; frontQuayEndX = qx; }
+                      }
                     }
-                  }
 
-                  // Extra under-kho shelf row on large rooms if non-colliding
-                  const b2bCollidesKho = plan.b2b !== null && kho.h >= plan.b2b && kho.h < plan.b2b + 4;
-                  if (underKhoQuayLeftX === cols && !b2bCollidesKho && kho.h + 5 <= rows) {
-                    const nextB = midBands.find(b => b >= kho.h);
-                    if (nextB === undefined || nextB >= kho.h + 5) {
-                      const uArr = packDown(kho.w, wantSap - pSap, wantMat - pMat, wantDong - pDong);
-                      let ux = cols - uArr.reduce((s, k) => s + MART_FIX[k].w, 0);
-                      for (const k of uArr) if (add(k, ux, kho.h)) { ux += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                    // Extra under-kho shelf row on large rooms if non-colliding
+                    const b2bCollidesKho = plan.b2b !== null && kho.h >= plan.b2b && kho.h < plan.b2b + 4;
+                    if (underKhoQuayLeftX === cols && !b2bCollidesKho && kho.h + 5 <= rows) {
+                      const nextB = midBands.find(b => b >= kho.h);
+                      if (nextB === undefined || nextB >= kho.h + 5) {
+                        const uArr = packDown(kho.w, wantSap - pSap, wantMat - pMat, wantDong - pDong);
+                        let ux = cols - uArr.reduce((s, k) => s + MART_FIX[k].w, 0);
+                        for (const k of uArr) if (add(k, ux, kho.h)) { ux += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                      }
                     }
-                  }
 
-                  // 4. Mid bands (when checkouts sit under kho, fill the band below checkouts first so 1-sided sap/dong/mat use the right pocket instead of clipping Kệ đôi to 18!)
-                  const orderedMid = (underKhoQuayLeftX < cols && midBands.length > 1)
-                    ? [...midBands].sort((a, b) => ((a >= kho.h + 2 && a < kho.h + 5) ? 0 : 1) - ((b >= kho.h + 2 && b < kho.h + 5) ? 0 : 1))
-                    : midBands;
-                  for (const y of orderedMid) {
-                    if (plan.b2b === y) {
-                      const maxUpX = (y < kho.h + 3) ? kho.x : cols;
-                      const upArr = packUp(maxUpX - hwX, wantDong - pDong);
-                      let x = hwX;
-                      for (const k of upArr) if (add(k, x, y)) { x += MART_FIX[k].w; if (k === "dong") pDong++; }
-                      const loArr = packDown(cols - frontQuayEndX, wantSap - pSap, wantMat - pMat, wantDong - pDong);
-                      x = frontQuayEndX;
-                      for (const k of loArr) if (add(k, x, y + 2)) { x += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
-                    } else {
-                      const startX = (y === frontBandY && frontQuayEndX > hwX) ? frontQuayEndX : hwX;
-                      let maxX = cols;
-                      if (y < kho.h) maxX = Math.min(maxX, kho.x);
-                      if (underKhoQuayLeftX < cols && y < kho.h + 2 && y + 2 > kho.h) maxX = Math.min(maxX, underKhoQuayLeftX);
-                      const availW = maxX - startX;
-                      if (availW >= 3) {
-                        const needD = Math.max(0, wantDong - pDong), needS = Math.max(0, wantSap - pSap), needM = Math.max(0, wantMat - pMat);
-                        let bestMid = null;
-                        for (let k = 0; k <= Math.floor(availW / 5); k++) {
-                          for (let d = 0; d <= Math.min(needD, Math.floor((availW - k * 5) / 4)); d++) {
-                            const r1 = availW - k * 5 - d * 4;
-                            for (let s = 0; s <= Math.min(needS, Math.floor(r1 / 4)); s++) {
-                              const r2 = r1 - s * 4;
-                              const maxM = Math.min(needM + (r2 >= 3 && area <= 100 ? 1 : 0), Math.floor(r2 / 3));
-                              for (let m = 0; m <= maxM; m++) {
-                                const used = k * 5 + d * 4 + s * 4 + m * 3;
-                                const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
-                                const sl = k * 36 + d * 8 + s * 6 + m * 12;
-                                const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
-                                const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? (area <= 50 ? 220 : -150) : 0) + m2 * 40 + used * 4;
-                                if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
+                    // 4. Mid bands (when checkouts sit under kho, fill the band below checkouts first so 1-sided sap/dong/mat use the right pocket instead of clipping Kệ đôi to 18!)
+                    const orderedMid = (underKhoQuayLeftX < cols && midBands.length > 1)
+                      ? [...midBands].sort((a, b) => ((a >= kho.h + 2 && a < kho.h + 5) ? 0 : 1) - ((b >= kho.h + 2 && b < kho.h + 5) ? 0 : 1))
+                      : midBands;
+                    for (const y of orderedMid) {
+                      if (plan.b2b === y) {
+                        const maxUpX = (y < kho.h + 3) ? kho.x : cols;
+                        const upArr = packUp(maxUpX - hwX, wantDong - pDong);
+                        let x = hwX;
+                        for (const k of upArr) if (add(k, x, y)) { x += MART_FIX[k].w; if (k === "dong") pDong++; }
+                        const loArr = packDown(cols - frontQuayEndX, wantSap - pSap, wantMat - pMat, wantDong - pDong);
+                        x = frontQuayEndX;
+                        for (const k of loArr) if (add(k, x, y + 2)) { x += MART_FIX[k].w; if (k === "sap") pSap++; if (k === "mat") pMat++; if (k === "dong") pDong++; }
+                      } else {
+                        const startX = (y === frontBandY && frontQuayEndX > hwX) ? frontQuayEndX : hwX;
+                        let maxX = cols;
+                        if (y < kho.h) maxX = Math.min(maxX, kho.x);
+                        if (underKhoQuayLeftX < cols && y < kho.h + 2 && y + 2 > kho.h) maxX = Math.min(maxX, underKhoQuayLeftX);
+                        const availW = maxX - startX;
+                        if (availW >= 3) {
+                          const needD = Math.max(0, wantDong - pDong), needS = Math.max(0, wantSap - pSap), needM = Math.max(0, wantMat - pMat);
+                          let bestMid = null;
+                          for (let k = 0; k <= Math.floor(availW / 5); k++) {
+                            for (let d = 0; d <= Math.min(needD, Math.floor((availW - k * 5) / 4)); d++) {
+                              const r1 = availW - k * 5 - d * 4;
+                              for (let s = 0; s <= Math.min(needS, Math.floor(r1 / 4)); s++) {
+                                const r2 = r1 - s * 4;
+                                const maxM = Math.min(needM + (r2 >= 3 && area <= 100 ? 1 : 0), Math.floor(r2 / 3));
+                                for (let m = 0; m <= maxM; m++) {
+                                  const used = k * 5 + d * 4 + s * 4 + m * 3;
+                                  const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
+                                  const sl = k * 36 + d * 8 + s * 6 + m * 12;
+                                  const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
+                                  const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? (area <= 50 ? 220 : -150) : 0) + m2 * 40 + used * 4;
+                                  if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
+                                }
                               }
                             }
                           }
+                          let x = startX;
+                          for (let i = 0; i < bestMid.k; i++) if (add("ke", x, y)) x += 5;
+                          for (let i = 0; i < bestMid.d; i++) if (add("dong", x, y)) { x += 4; pDong++; }
+                          for (let i = 0; i < bestMid.s; i++) if (add("sap", x, y)) { x += 4; pSap++; }
+                          for (let i = 0; i < bestMid.m; i++) if (add("mat", x, y)) { x += 3; pMat++; }
                         }
-                        let x = startX;
-                        for (let i = 0; i < bestMid.k; i++) if (add("ke", x, y)) x += 5;
-                        for (let i = 0; i < bestMid.d; i++) if (add("dong", x, y)) { x += 4; pDong++; }
-                        for (let i = 0; i < bestMid.s; i++) if (add("sap", x, y)) { x += 4; pSap++; }
-                        for (let i = 0; i < bestMid.m; i++) if (add("mat", x, y)) { x += 3; pMat++; }
                       }
                     }
-                  }
 
-                  let ev = evalMartReach(cols, rows, kho, door, items, counters);
-                  if (ev.overlap === 0 && ev.khoOk && ev.blocked === 0) {
-                    // Trim strictly redundant Kệ đôi past 110% of ke's capM2 (saves rent with zero appeal loss!)
-                    const keCapM2 = capM2 * sh.ke;
-                    if (area >= 65) {
-                      let trimmed = true;
-                      while (trimmed) {
-                        trimmed = false;
-                        let dropIdx = -1;
-                        for (let i = items.length - 1; i >= 0; i--) {
-                          const it = items[i];
-                          if (it.k !== "ke") continue;
-                          if (ev.st.keM2 - it.openM2 >= keCapM2 * 1.10) {
-                            if (dropIdx === -1 || it.openSlots < items[dropIdx].openSlots) dropIdx = i;
+                    let ev = evalMartReach(cols, rows, kho, door, items, counters);
+                    if (ev.overlap === 0 && ev.khoOk && ev.blocked === 0) {
+                      // Trim strictly redundant Kệ đôi past 110% of ke's capM2 (saves rent with zero appeal loss!)
+                      const keCapM2 = capM2 * sh.ke;
+                      if (area >= 65) {
+                        let trimmed = true;
+                        while (trimmed) {
+                          trimmed = false;
+                          let dropIdx = -1;
+                          for (let i = items.length - 1; i >= 0; i--) {
+                            const it = items[i];
+                            if (it.k !== "ke") continue;
+                            if (ev.st.keM2 - it.openM2 >= keCapM2 * 1.10) {
+                              if (dropIdx === -1 || it.openSlots < items[dropIdx].openSlots) dropIdx = i;
+                            }
+                          }
+                          if (dropIdx !== -1) {
+                            const saved = items.splice(dropIdx, 1)[0];
+                            const ev2 = evalMartReach(cols, rows, kho, door, items, counters);
+                            if (ev2.overlap === 0 && ev2.khoOk && ev2.blocked === 0) { ev = ev2; trimmed = true; }
+                            else items.splice(dropIdx, 0, saved);
                           }
                         }
-                        if (dropIdx !== -1) {
-                          const saved = items.splice(dropIdx, 1)[0];
-                          const ev2 = evalMartReach(cols, rows, kho, door, items, counters);
-                          if (ev2.overlap === 0 && ev2.khoOk && ev2.blocked === 0) { ev = ev2; trimmed = true; }
-                          else items.splice(dropIdx, 0, saved);
-                        }
+                      }
+
+                      // Coverage-aware appeal score using real SKU counts & dynamic demand shares
+                      let app = 0, wSum = 0;
+                      for (const k of ["ke", "mat", "dong", "sap"]) {
+                        const w = sh[k]; if (w <= 0) continue; wSum += w;
+                        const skuCnt = k === "sap" ? 27 : k === "dong" ? 16 : k === "mat" ? 17 : 72;
+                        const covFrac = Math.min(1, ev.st[k + "Slots"] / skuCnt);
+                        const catApp = covFrac > 0 ? covFrac * Math.min(1.08, Math.pow(ev.st[k + "M2"] / (needM2 * w * covFrac), 0.8)) : 0;
+                        app += w * catApp;
+                      }
+                      const appeal = wSum > 0 ? app / wSum : 1;
+                      const trafficMult = Math.pow(appeal, 1.75);
+                      const obj = grossScale * trafficMult - ev.st.totalMo;
+                      if (!best || obj > best.obj) {
+                        best = { area, cols, rows, kho, door, bands, b2b: plan.b2b, hasBotWall: plan.hasBot, items: items.map(x => ({ ...x })), st: ev.st, blocked: 0, needM2, capM2, trafficMult, obj };
                       }
                     }
-
-                    // Coverage-aware appeal score using real SKU counts & dynamic demand shares
-                    let app = 0, wSum = 0;
-                    for (const k of ["ke", "mat", "dong", "sap"]) {
-                      const w = sh[k]; if (w <= 0) continue; wSum += w;
-                      const skuCnt = k === "sap" ? 27 : k === "dong" ? 16 : k === "mat" ? 17 : 72;
-                      const covFrac = Math.min(1, ev.st[k + "Slots"] / skuCnt);
-                      const catApp = covFrac > 0 ? covFrac * Math.min(1.08, Math.pow(ev.st[k + "M2"] / (needM2 * w * covFrac), 0.8)) : 0;
-                      app += w * catApp;
-                    }
-                    const appeal = wSum > 0 ? app / wSum : 1;
-                    const trafficMult = Math.pow(appeal, 1.75);
-                    const obj = grossScale * trafficMult - ev.st.totalMo;
-                    if (!best || obj > best.obj) {
-                      best = { area, cols, rows, kho, door, bands, b2b: plan.b2b, hasBotWall: plan.hasBot, items: items.map(x => ({ ...x })), st: ev.st, blocked: 0, needM2, capM2, trafficMult, obj };
-                    }
                   }
-                }
                 }
               }
             }
@@ -3258,27 +3004,71 @@
       });
     }
 
+    function toggleMartStockBox() {
+      const box = $("fpStockBox"), btn = $("fpStockToggleBtn");
+      if (!box) return;
+      const col = box.classList.toggle("collapsed");
+      if (btn) btn.textContent = col ? "Mở danh sách ▾" : "Thu gọn ▴";
+    }
+
+    function fmtMartPriceCol(it) {
+      if (it.isRed) return `<b>${vnd(it.s.p)}</b><br/><small style="color:var(--red)">🔴 Bật thẻ đỏ −10% → ${vnd(it.effP)}</small>`;
+      if (it.s._canRaise && it.s._recDiff > 0) return `<b style="color:var(--green)">${vnd(it.effP)}</b><br/><small style="color:var(--green)">Tăng +${vnd(it.s._recDiff)}</small>`;
+      return `<b>${vnd(it.effP)}</b><br/><small style="color:var(--muted)">Giữ giá gốc</small>`;
+    }
+
+    function renderMartStockRows(list, f, m, showSplit) {
+      return list.map((it, idx) => `<tr>
+        <td><b>${idx + 1}. ${it.s.n}</b>${it.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${it.dualInMat ? ' <span class="pill blue">Ô trống tủ mát</span>' : ""}${showSplit && it.split ? ` <span class="pill">tổng ${it.totalSlots} ${m.unit}</span>` : ""}<br/><small style="color:var(--muted)">${it.s.g} · Thùng ${it.s.pk} · ${it.s.life <= 3 ? `<span style="color:var(--red)">HSD ${it.s.life} ngày</span>` : `HSD ${it.s.life} ngày`}</small></td>
+        <td class="ctr" data-lbl="Số ${m.unit}"><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></td>
+        <td class="num" data-lbl="Giá nên bán"><div>${fmtMartPriceCol(it)}</div></td>
+        <td class="num" data-lbl="Tiền lãi / món"><div><b style="color:var(--green)">+${it.profPctTxt}%</b><br/><small style="color:var(--muted)">+${vnd(it.prof)}</small></div></td>
+      </tr>`).join("");
+    }
+
     function setMartStockTab(tab) {
       martStockTab = tab;
+      renderMartStockPlan();
+    }
+
+    function closeMartFixtureModal() {
       selectedMartFixUid = null;
       syncSvgFixHighlight();
-      renderMartStockPlan();
+      const bg = $("fxModalBg");
+      if (bg && bg.classList) bg.classList.remove("open");
     }
 
     function selectMartFixture(uid) {
       if (!lastMartStockPlan || !lastMartStockPlan.byFixture.has(uid)) return;
-      const bf = lastMartStockPlan.byFixture.get(uid);
-      martStockTab = bf.fix.k;
       selectedMartFixUid = uid;
       syncSvgFixHighlight();
-      renderMartStockPlan();
+      const { byFixture, fixLists } = lastMartStockPlan;
+      const bf = byFixture.get(uid), fix = bf.fix, k = fix.k, f = MART_FIX[k], m = MART_STOCK_META[k], list = fixLists[k];
+      const pos = list.findIndex(x => x.uid === fix.uid);
+      const prevUid = pos > 0 ? list[pos - 1].uid : null;
+      const nextUid = pos < list.length - 1 ? list[pos + 1].uid : null;
+      const sideLbl = k === "ke" ? (fix.openFaces === 1 ? "sát tường · 1 mặt" : "giữa nhà · 2 mặt") : (k === "dong" ? "đủ 8 rổ" : "1 mặt mở");
+
+      const hdEl = $("fxModalHd"), navEl = $("fxModalNav"), bodyEl = $("fxModalBody"), bg = $("fxModalBg");
+      if (!hdEl || !navEl || !bodyEl || !bg) return;
+      hdEl.style.borderLeft = `5px solid ${f.bd}`;
+      hdEl.innerHTML = `<div><strong style="color:${f.tx}">📍 ${m.label} #${fix.num} · ${bf.used}/${fix.openSlots} ${m.unit}</strong><small>${sideLbl} · Nhóm: <b>${bf.groups.join(", ")}</b></small></div><button class="fx-close" onclick="closeMartFixtureModal()" aria-label="Đóng">✕</button>`;
+      navEl.innerHTML = `<div class="fp-fstrip" style="margin:0;flex:1">${list.map(x => `<button class="fp-fchip${x.uid === fix.uid ? " active" : ""}" onclick="selectMartFixture(${x.uid})">${f.short} #${x.num}</button>`).join("")}</div>
+        <span style="display:flex;gap:4px;flex-shrink:0">${prevUid !== null ? `<button class="btn" onclick="selectMartFixture(${prevUid})">‹ #${fix.num - 1}</button>` : ""}${nextUid !== null ? `<button class="btn" onclick="selectMartFixture(${nextUid})">#${fix.num + 1} ›</button>` : ""}</span>`;
+      bodyEl.innerHTML = `<div class="sub-note">💡 ${m.tip}</div>
+        <div class="tbl-wrap"><table class="data"><thead><tr><th>Món cần bày trên ${m.label} #${fix.num} (${bf.entries.length} món)</th><th class="ctr">Số ${m.unit}</th><th class="num">Giá nên bán</th><th class="num">Tiền lãi / món</th></tr></thead><tbody>${renderMartStockRows(bf.entries, f, m, true)}</tbody></table></div>`;
+      if (bg.classList) bg.classList.add("open");
+    }
+
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeMartFixtureModal(); });
     }
 
     function renderMartStockPlan() {
       const tabsEl = $("fpStockTabs"), bodyEl = $("fpStockBody"), subEl = $("fpStockSub");
       if (!tabsEl || !bodyEl || !lastMartStockPlan) return;
-      const { fp, byKind, byFixture, fixLists, covCnt, covPct } = lastMartStockPlan;
-      if (subEl) subEl.textContent = `(phủ ${covCnt}/132 món ≈ ${covPct}% nhu cầu · bấm thẳng vào từng Kệ / Tủ trên sơ đồ)`;
+      const { byKind, fixLists, covCnt, covPct } = lastMartStockPlan;
+      if (subEl) subEl.textContent = `(phủ ${covCnt}/132 món ≈ ${covPct}% nhu cầu)`;
 
       const tabDefs = [
         { k: "summary", label: "✨ Tóm tắt 4 tủ", dot: "" },
@@ -3291,59 +3081,17 @@
         `<button class="fp-stab${martStockTab === t.k ? " active" : ""}" onclick="setMartStockTab('${t.k}')">${t.dot ? `<i class="fp-dot" style="background:${t.dot}"></i>` : ""}${t.label}</button>`
       ).join("");
 
-      const fmtPriceCol = (it) => {
-        if (it.isRed) return `<b>${vnd(it.s.p)}</b><br/><small style="color:var(--red)">🔴 Bật thẻ đỏ −10% → ${vnd(it.effP)}</small>`;
-        if (it.s._canRaise && it.s._recDiff > 0) return `<b style="color:var(--green)">${vnd(it.effP)}</b><br/><small style="color:var(--green)">Tăng +${vnd(it.s._recDiff)}</small>`;
-        return `<b>${vnd(it.effP)}</b><br/><small style="color:var(--muted)">Giữ giá gốc</small>`;
-      };
-
-      const renderTableRows = (list, f, m, showSplit) => list.map((it, idx) => `<tr>
-        <td><b>${idx + 1}. ${it.s.n}</b>${it.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : ""}${it.dualInMat ? ' <span class="pill blue">Ô trống tủ mát</span>' : ""}${showSplit && it.split ? ` <span class="pill">tổng ${it.totalSlots} ${m.unit}</span>` : ""}<br/><small style="color:var(--muted)">${it.s.g} · Thùng ${it.s.pk} · ${it.s.life <= 3 ? `<span style="color:var(--red)">HSD ${it.s.life} ngày</span>` : `HSD ${it.s.life} ngày`}</small></td>
-        <td class="ctr"><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></td>
-        <td class="num">${fmtPriceCol(it)}</td>
-        <td class="num"><b style="color:var(--green)">+${it.profPctTxt}%</b><br/><small style="color:var(--muted)">+${vnd(it.prof)}</small></td>
-      </tr>`).join("");
-
-      const complaintTip = `<div class="fp-cover-note">💡 <b>Tránh khách phàn nàn "Tìm hoài không thấy…":</b> Trong game khách <b>không</b> phân biệt hàng để kệ trước hay kệ sau — chỉ phàn nàn khi món bị bỏ trống (chưa bày ở kệ nào) hoặc bán hết sạch trên kệ. Danh sách bên dưới đã <b>ưu tiên phủ kín ${covCnt}/132 món (~${covPct}% nhu cầu)</b> trước rồi mới nhân đôi ô cho món bán chạy nhất. <b>Bấm vào từng ô Kệ / Tủ trên sơ đồ</b> để xem đúng danh sách cho vị trí đó!</div>`;
-
-      // Individual clicked fixture view!
-      if (selectedMartFixUid !== null && byFixture.has(selectedMartFixUid)) {
-        const bf = byFixture.get(selectedMartFixUid);
-        const fix = bf.fix, k = fix.k, f = MART_FIX[k], m = MART_STOCK_META[k], list = fixLists[k];
-        const pos = list.findIndex(x => x.uid === fix.uid);
-        const prevUid = pos > 0 ? list[pos - 1].uid : null;
-        const nextUid = pos < list.length - 1 ? list[pos + 1].uid : null;
-        const sideLbl = k === "ke" ? (fix.openFaces === 1 ? "sát tường · 1 mặt" : "giữa nhà · 2 mặt") : (k === "dong" ? "đủ 8 rổ" : "1 mặt mở");
-        const stripHtml = `<div class="fp-fstrip">
-          <button class="fp-fchip" onclick="setMartStockTab('${k}')">Tất cả ${list.length} ${m.label}</button>
-          ${list.map(x => `<button class="fp-fchip${x.uid === fix.uid ? " active" : ""}" onclick="selectMartFixture(${x.uid})">${f.short} #${x.num} (${x.openSlots})</button>`).join("")}
-        </div>`;
-        bodyEl.innerHTML = `${stripHtml}<div class="fp-sbar" style="border-left:4px solid ${f.bd}">
-          <span><b style="color:${f.tx}">📍 ${m.label} #${fix.num} · ${bf.used}/${fix.openSlots} ${m.unit}</b> <small style="color:var(--muted)">(${sideLbl}) · Nhóm: <b>${bf.groups.join(", ")}</b></small><br/><small style="color:var(--muted)">💡 ${m.tip}</small></span>
-          <span style="display:flex;gap:5px;flex-wrap:wrap">
-            ${prevUid !== null ? `<button class="btn" onclick="selectMartFixture(${prevUid})">‹ ${f.short} #${fix.num - 1}</button>` : ""}
-            ${nextUid !== null ? `<button class="btn" onclick="selectMartFixture(${nextUid})">${f.short} #${fix.num + 1} ›</button>` : ""}
-            <button class="btn" onclick="setMartStockTab('summary')">← Tóm tắt</button>
-          </span>
-        </div>
-        <div class="tbl-wrap" style="max-height:360px;overflow-y:auto">
-          <table class="data">
-            <thead><tr><th>Món cần bày trên ${m.label} #${fix.num} (${bf.entries.length} món)</th><th class="ctr">Số ${m.unit}</th><th class="num">Giá nên bán</th><th class="num">Tiền lãi / món</th></tr></thead>
-            <tbody>${renderTableRows(bf.entries, f, m, true)}</tbody>
-          </table>
-        </div>`;
-        return;
-      }
+      const complaintTip = `<div class="fp-cover-note">💡 <b>Tránh khách phàn nàn "Tìm hoài không thấy…":</b> Khách chỉ phàn nàn khi món chưa bày ở kệ nào hoặc bán hết sạch. Danh sách đã <b>ưu tiên phủ kín ${covCnt}/132 món (~${covPct}% nhu cầu)</b> trước rồi mới nhân đôi ô cho món bán chạy nhất. <b>Chạm thẳng vào từng Kệ / Tủ trên sơ đồ</b> để bật popup xem riêng tủ đó!</div>`;
 
       if (martStockTab === "summary") {
         bodyEl.innerHTML = `${complaintTip}<div class="fp-stock-grid">${["ke", "mat", "dong", "sap"].map(k => {
           const f = MART_FIX[k], m = MART_STOCK_META[k], d = byKind[k], list = fixLists[k];
           if (d.availSlots === 0) {
-            return `<div class="fp-scard" style="border-color:${f.bd}55"><div class="fp-scard-hd"><strong style="color:${f.tx}"><i class="fp-dot" style="background:${f.bd}"></i>${m.label}</strong><span class="pill">0 ${m.unit}</span></div><div class="fp-scard-tip">Khu Văn phòng / Trường nên <b>bỏ Sạp rau</b> để tránh hỏng hàng & dồn ô cho Đồ uống / Đồ đông bán chạy hơn.</div></div>`;
+            return `<div class="fp-scard" style="border-color:${f.bd}55"><div class="fp-scard-hd"><strong style="color:${f.tx}"><i class="fp-dot" style="background:${f.bd}"></i>${m.label}</strong><span class="pill">0 ${m.unit}</span></div><div class="fp-scard-tip">Sơ đồ hiện tại không đặt ${m.label}.</div></div>`;
           }
           const topList = d.picked.slice(0, 6);
           const rows = topList.map(it =>
-            `<div class="fp-srow"><span><b>${it.s.n}</b>${it.im > 1 ? ' <span style="color:var(--accent)">★</span>' : ""}${it.isRed ? ' <span title="Giữ giá gốc rồi bật nút Thẻ đỏ -10%">🔴</span>' : ""}<br/><small style="color:var(--muted)">${it.isRed ? `Gốc ${vnd(it.s.p)} · Thẻ đỏ → ${vnd(it.effP)}` : `Bán ${vnd(it.effP)}`} · Lãi +${vnd(it.prof)}</small></span><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></div>`
+            `<div class="fp-srow"><span><b>${it.s.n}</b>${it.im > 1 ? ' <span class="c-accent">★</span>' : ""}${it.isRed ? ' <span title="Giữ giá gốc rồi bật nút Thẻ đỏ -10%">🔴</span>' : ""}<br/><small style="color:var(--muted)">${it.isRed ? `Gốc ${vnd(it.s.p)} · Thẻ đỏ → ${vnd(it.effP)}` : `Bán ${vnd(it.effP)}`} · Lãi +${vnd(it.prof)}</small></span><span class="fp-slot-tag" style="background:${f.bg};color:${f.tx}">×${it.slots} ${m.unit}</span></div>`
           ).join("");
           const firstUid = list.length ? list[0].uid : null;
           return `<div class="fp-scard" style="border-color:${f.bd}66">
@@ -3359,24 +3107,23 @@
       const k = byKind[martStockTab] ? martStockTab : "ke";
       const f = MART_FIX[k], m = MART_STOCK_META[k], d = byKind[k], list = fixLists[k];
       if (d.availSlots === 0) {
-        bodyEl.innerHTML = `<div class="fp-sbar"><span><b>${m.label}:</b> Sơ đồ hiện tại không đặt ${m.label} (khu Văn phòng / Trường nên bỏ Sạp rau khỏi lo hỏng).</span><button class="btn" onclick="setMartStockTab('summary')">← Về tóm tắt 4 tủ</button></div>`;
+        bodyEl.innerHTML = `<div class="fp-sbar"><span><b>${m.label}:</b> Sơ đồ hiện tại không đặt ${m.label}.</span><button class="btn" onclick="setMartStockTab('summary')">← Về tóm tắt 4 tủ</button></div>`;
         return;
       }
       const skipNote = d.skipped > 0
         ? ` · <span style="color:var(--muted)">Bỏ qua <b>${d.skipped} món</b> bán chậm nhất để dồn đủ ô cho nhóm lời cao.</span>`
         : ` · <span style="color:var(--green)">Phủ trọn 100% nhóm hàng (không lo thiếu món)!</span>`;
       const stripHtml = `<div class="fp-fstrip">
-        <button class="fp-fchip active" onclick="setMartStockTab('${k}')">Tất cả ${list.length} ${m.label} (${d.availSlots} ${m.unit})</button>
-        ${list.map(x => `<button class="fp-fchip" onclick="selectMartFixture(${x.uid})">${f.short} #${x.num} (${x.openSlots})</button>`).join("")}
+        ${list.map(x => `<button class="fp-fchip" onclick="selectMartFixture(${x.uid})">📍 ${f.short} #${x.num} (${x.openSlots})</button>`).join("")}
       </div>`;
       bodyEl.innerHTML = `${stripHtml}<div class="fp-sbar" style="border-left:4px solid ${f.bd}">
-        <span><b style="color:${f.tx}">Tổng ${d.count} ${m.label} · ${d.picked.length} món = ${d.usedSlots}/${d.availSlots} ${m.unit}</b>${skipNote}<br/><small style="color:var(--muted)">💡 Bấm vào <b>${f.short} #1, #2…</b> ở trên hoặc bấm thẳng vào hình sơ đồ để xem riêng từng tủ/kệ.</small></span>
+        <span><b style="color:${f.tx}">Tổng ${d.count} ${m.label} · ${d.picked.length} món = ${d.usedSlots}/${d.availSlots} ${m.unit}</b>${skipNote}<br/><small style="color:var(--muted)">💡 Bấm vào <b>${f.short} #1, #2…</b> hoặc chạm trên sơ đồ để mở popup xem riêng từng tủ.</small></span>
         <button class="btn" onclick="setMartStockTab('summary')">← Tóm tắt 4 tủ</button>
       </div>
       <div class="tbl-wrap" style="max-height:360px;overflow-y:auto">
         <table class="data">
           <thead><tr><th>Món nên bày (xếp theo số ô & lãi)</th><th class="ctr">Số ${m.unit} bày</th><th class="num">Giá nên bán</th><th class="num">Tiền lãi / món</th></tr></thead>
-          <tbody>${renderTableRows(d.picked, f, m, false)}</tbody>
+          <tbody>${renderMartStockRows(d.picked, f, m, false)}</tbody>
         </table>
       </div>`;
     }
@@ -3386,7 +3133,7 @@
       if (!box) return;
       const fp = buildMartFloorplan(martState.area, scored || martStyleKey);
       numberMartFixtures(fp);
-      selectedMartFixUid = null;
+      closeMartFixtureModal();
       const { cols, rows, kho, door, bands, b2b, hasBotWall, items, st, blocked, capM2 } = fp;
       let trafficMult = fp.trafficMult;
       if (scored) {
@@ -3464,9 +3211,11 @@
         return it.k === "quay" ? inner : `<g class="fp-fix-hit" data-uid="${it.uid}" onclick="selectMartFixture(${it.uid})"><title>Bấm để xem món nên bày trên ${f.name} #${it.num} (${sl} ${MART_STOCK_META[it.k].unit})</title>${inner}</g>`;
       }).join("");
 
+      lastFpSvgSize = { w: svgW, h: svgH };
       box.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg">` +
         `<rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#fffdf9" stroke="#5c422c" stroke-width="2"/>` +
         `${gridSvg}${aisleSvg}${khoSvg}${doorSvg}${fixSvg}</svg>`;
+      applyMartFpZoom();
 
       const dimStr = `${String(rows / 2).replace(".", ",")}×${String(cols / 2).replace(".", ",")}m`;
       if ($("mpDimHint")) $("mpDimHint").textContent = dimStr;
@@ -3523,12 +3272,12 @@
         const fitInfo = currentSkuScores.get(s.n);
         const starTag = fitInfo && fitInfo.im > 1 ? ' <span class="pill gold">★ Hợp khu</span>' : "";
         return `<tr>
-          <td><b>${s.n}</b>${starTag}<br/><small style="color:var(--muted)">Thùng ${s.pk}</small></td>
-          <td>${s.g}<br/><small style="color:var(--muted)">${s.pl}</small></td>
-          <td class="num">${vnd(s.c)}</td>
-          <td class="num"><b style="color:${s._canRaise ? "var(--green)" : "var(--ink)"}">${vnd(s._recP)}</b><br/>${s._priceBadge}</td>
-          <td class="num"><b style="color:var(--green)">+${s._recPctTxt}%</b><br/><small>+${vnd(s._recProf)}</small></td>
-          <td style="font-size:0.79rem"><b>${s.life} ngày</b><br/><small style="color:var(--muted)">${s._topCust}</small></td>
+          <td><b>${s.n}</b>${starTag}<br/><small class="muted">Thùng ${s.pk}</small></td>
+          <td data-lbl="Nơi bày"><div>${s.g}<br/><small class="muted">${s.pl}</small></div></td>
+          <td class="num" data-lbl="Giá nhập">${vnd(s.c)}</td>
+          <td class="num" data-lbl="Giá nên bán"><div><b class="${s._canRaise ? "c-green" : ""}">${vnd(s._recP)}</b><br/>${s._priceBadge}</div></td>
+          <td class="num" data-lbl="Tiền lãi"><div><b class="c-green">+${s._recPctTxt}%</b><br/><small>+${vnd(s._recProf)}</small></div></td>
+          <td data-lbl="HSD · Khách hay mua"><div><b>${s.life} ngày</b><br/><small class="muted">${s._topCust}</small></div></td>
         </tr>`;
       }).join("");
     }
@@ -3537,14 +3286,14 @@
     function renderMartMeta() {
       $("supBody").innerHTML = APP.suppliers.map(s => `<tr>
         <td><b>${s.n}</b><br/><span class="pill ${s.big ? "blue" : ""}">${s.big ? "Bên lớn (HĐ)" : "Đại lý lẻ"}</span></td>
-        <td style="font-size:0.78rem">${s.line}</td>
-        <td class="num">${kPrice(s.min)}<br/><small style="color:var(--muted)">Giá ×${s.pm}</small></td>
-        <td style="font-size:0.78rem">${s.drop} · Ổn định ${s.khan}%${s.nd ? `<br/><span class="pill bad">⚠ ${s.nd}% cận date</span>` : ""}</td>
+        <td data-lbl="Nhóm hàng"><div>${s.line}</div></td>
+        <td class="num" data-lbl="Đơn tối thiểu"><div>${kPrice(s.min)}<br/><small class="muted">Giá ×${s.pm}</small></div></td>
+        <td data-lbl="Lịch giao & Lưu ý"><div>${s.drop} · Ổn định ${s.khan}%${s.nd ? `<br/><span class="pill bad">⚠ ${s.nd}% cận date</span>` : ""}</div></td>
       </tr>`).join("");
       $("traitBody").innerHTML = [...APP.traits].sort((a, b) => (a.bad ? 1 : 0) - (b.bad ? 1 : 0)).map(t => `<tr>
         <td><span class="pill ${t.bad ? "bad" : "ok"}">${t.bad ? "✕" : "✓"} ${t.n}</span></td>
-        <td>${t.role}</td>
-        <td style="font-size:0.79rem">${t.eff}${t.w !== 1 ? ` <small style="color:var(--muted)">(Lương ×${t.w})</small>` : ""}</td>
+        <td data-lbl="Vị trí">${t.role}</td>
+        <td data-lbl="Tác động thực tế"><div>${t.eff}${t.w !== 1 ? ` <small class="muted">(Lương ×${t.w})</small>` : ""}</div></td>
       </tr>`).join("");
     }
 
