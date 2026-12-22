@@ -914,6 +914,12 @@
       width: 100%;
     }
 
+    #flBody tr,
+    #skuBody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: 44px;
+    }
+
     .mart-brief {
       background: var(--soft);
       border: 1px solid var(--border);
@@ -4215,23 +4221,27 @@
       const boxSum = (x, y, k) => ps[(y + k) * stride + (x + k)] - ps[y * stride + (x + k)] - ps[(y + k) * stride + x] + ps[y * stride + x];
 
       const reachOf = (k) => {
-        const vis = new Uint8Array(cols * rows), reach = new Uint8Array(cols * rows), q = [];
+        const N = cols * rows;
+        const vis = new Uint8Array(N), reach = new Uint8Array(N), q = new Int32Array(N);
+        let qh = 0, qt = 0;
         const y0 = rows - k;
         for (let x = door.x; x + k <= door.x + door.w; x++) {
           if (x >= 0 && y0 >= 0 && x + k <= cols && y0 + k <= rows && boxSum(x, y0, k) === 0) {
             const idx = y0 * cols + x;
-            if (!vis[idx]) { vis[idx] = 1; q.push(idx); }
+            if (!vis[idx]) { vis[idx] = 1; q[qt++] = idx; }
           }
         }
-        const push = (x, y) => {
-          if (x < 0 || y < 0 || x + k > cols || y + k > rows || boxSum(x, y, k) !== 0) return;
-          const idx = y * cols + x;
-          if (!vis[idx]) { vis[idx] = 1; q.push(idx); }
-        };
-        for (let qi = 0; qi < q.length; qi++) {
-          const idx = q[qi], x = idx % cols, y = (idx - x) / cols;
-          for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) reach[(y + dy) * cols + (x + dx)] = 1;
-          push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+        const maxX = cols - k, maxY = rows - k;
+        while (qh < qt) {
+          const idx = q[qh++], x = idx % cols, y = (idx - x) / cols;
+          for (let dy = 0; dy < k; dy++) {
+            const rowOff = (y + dy) * cols + x;
+            for (let dx = 0; dx < k; dx++) reach[rowOff + dx] = 1;
+          }
+          if (x + 1 <= maxX && boxSum(x + 1, y, k) === 0) { const ni = idx + 1; if (!vis[ni]) { vis[ni] = 1; q[qt++] = ni; } }
+          if (x - 1 >= 0 && boxSum(x - 1, y, k) === 0) { const ni = idx - 1; if (!vis[ni]) { vis[ni] = 1; q[qt++] = ni; } }
+          if (y + 1 <= maxY && boxSum(x, y + 1, k) === 0) { const ni = idx + cols; if (!vis[ni]) { vis[ni] = 1; q[qt++] = ni; } }
+          if (y - 1 >= 0 && boxSum(x, y - 1, k) === 0) { const ni = idx - cols; if (!vis[ni]) { vis[ni] = 1; q[qt++] = ni; } }
         }
         return reach;
       };
@@ -4280,7 +4290,14 @@
       return { overlap, khoOk, blocked, st };
     }
 
+    const martFpCache = new Map();
+    let lastFpRenderKey = "";
     function buildMartFloorplan(area, scored, redSet) {
+      const sh = computeExactCategoryShares(scored, area);
+      const cacheKey = `${area}|${sh.ke.toFixed(5)}|${sh.mat.toFixed(5)}|${sh.dong.toFixed(5)}|${sh.sap.toFixed(5)}|${redSet ? [...redSet].sort().join(",") : ""}`;
+      const cachedFp = martFpCache.get(cacheKey);
+      if (cachedFp) return cachedFp;
+
       const halfH = Math.max(5, Math.min(16, Math.round(Math.sqrt(area / 2))));
       const rows = halfH * 2, cols = Math.max(rows, Math.round((area / halfH) * 2));
       const khoCells = Math.round(Math.max(8, area * 0.1) * 4);
@@ -4291,7 +4308,6 @@
       const counters = martCountersOf(area);
 
       const needM2 = 0.3 * Math.max(0, area - 15), capM2 = needM2 * 1.1011;
-      const sh = computeExactCategoryShares(scored, area);
       const capSap = sh.sap > 0 ? Math.max(1, Math.ceil((capM2 * sh.sap) / 2.0)) : 0;
       const capMat = Math.max(1, Math.ceil((capM2 * sh.mat) / 1.5));
       const capDong = Math.max(1, Math.ceil((capM2 * sh.dong) / 2.0));
@@ -4350,7 +4366,7 @@
       const sapOpts = sh.sap > 0 ? uniq([targetSap, capSap, Math.min(capSap + 1, 20)]) : [0];
       const matOpts = uniq(area >= 150 ? [Math.max(1, targetMat - 1), targetMat, capMat] : [targetMat, capMat]);
       const dongOpts = uniq(area >= 150 ? [targetDong, capDong, Math.min(capDong + 1, 10)] : [targetDong, capDong]);
-      const pdCache = new Map(), puCache = new Map();
+      const pdCache = new Map(), puCache = new Map(), midCache = new Map(), seenItems = new Set();
       const packDown = (W, rS, rM, rD) => {
         if (W < 3) return [];
         rS = Math.max(0, rS); rM = Math.max(0, rM); rD = Math.max(0, rD);
@@ -4510,23 +4526,27 @@
                         const availW = maxX - startX;
                         if (availW >= 3) {
                           const needD = Math.max(0, wantDong - pDong), needS = Math.max(0, wantSap - pSap), needM = Math.max(0, wantMat - pMat);
-                          let bestMid = null;
-                          for (let k = 0; k <= Math.floor(availW / 5); k++) {
-                            const r0 = availW - k * 5;
-                            for (let d = 0; d <= Math.min(needD, Math.floor(r0 / 4)); d++) {
-                              const r1 = r0 - d * 4;
-                              for (let s = 0; s <= Math.min(needS, Math.floor(r1 / 4)); s++) {
-                                const r2 = r1 - s * 4;
-                                const m = area <= 50
-                                  ? Math.min(needM + (r2 >= 3 ? 1 : 0), Math.floor(r2 / 3))
-                                  : Math.min(needM, Math.floor(r2 / 3));
-                                const used = k * 5 + d * 4 + s * 4 + m * 3;
-                                const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
-                                const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
-                                const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? 220 : 0) + m2 * 40 + used * 4;
-                                if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
+                          const mKey = `${availW}|${needD}|${needS}|${needM}`;
+                          let bestMid = midCache.get(mKey);
+                          if (!bestMid) {
+                            for (let k = 0; k <= Math.floor(availW / 5); k++) {
+                              const r0 = availW - k * 5;
+                              for (let d = 0; d <= Math.min(needD, Math.floor(r0 / 4)); d++) {
+                                const r1 = r0 - d * 4;
+                                for (let s = 0; s <= Math.min(needS, Math.floor(r1 / 4)); s++) {
+                                  const r2 = r1 - s * 4;
+                                  const m = area <= 50
+                                    ? Math.min(needM + (r2 >= 3 ? 1 : 0), Math.floor(r2 / 3))
+                                    : Math.min(needM, Math.floor(r2 / 3));
+                                  const used = k * 5 + d * 4 + s * 4 + m * 3;
+                                  const m2 = k * 2.5 + d * 2.0 + s * 2.0 + m * 1.5;
+                                  const hitM = Math.min(m, needM), overM = Math.max(0, m - needM);
+                                  const sc = s * 780 + d * 760 + hitM * 680 + k * 500 + (overM ? 220 : 0) + m2 * 40 + used * 4;
+                                  if (!bestMid || sc > bestMid.sc) bestMid = { k, d, s, m, sc };
+                                }
                               }
                             }
+                            midCache.set(mKey, bestMid);
                           }
                           let x = startX;
                           for (let i = 0; i < bestMid.k; i++) if (add("ke", x, y)) x += 5;
@@ -4536,6 +4556,11 @@
                         }
                       }
                     }
+
+                    let iSig = "";
+                    for (let i = 0; i < items.length; i++) { const it = items[i]; iSig += `${it.k[0]}${it.x},${it.y};`; }
+                    if (seenItems.has(iSig)) continue;
+                    seenItems.add(iSig);
 
                     let ev = evalMartReach(cols, rows, kho, door, items, counters);
                     if (ev.overlap === 0 && ev.khoOk && ev.blocked === 0) {
@@ -4599,6 +4624,10 @@
           if (realNet > bestNet) { bestNet = realNet; bestReal = c; }
         }
         best = bestReal;
+      }
+      if (best) {
+        if (martFpCache.size >= 40) martFpCache.delete(martFpCache.keys().next().value);
+        martFpCache.set(cacheKey, best);
       }
       return best;
     }
@@ -4706,25 +4735,33 @@
 
       // Phase 2 (Net-Profit Traffic - Spoilage): allocate remaining slots by marginal (dTrafficVNĐ - dSpoilageVNĐ)
       const allocate = (pool, kind, left, stopWhenCapped) => {
-        const aSlot = MART_SLOT_AREA[kind];
-        while (left > 0 && pool.length > 0) {
-          let bestR = null, bestScore = -1;
-          for (const r of pool) {
-            if (totSl(r) >= r.maxSafe[kind]) continue;
-            const nxtApp = Math.min(1.08, Math.pow((r.shown + aSlot) / r.need, 0.8));
-            const dApp = nxtApp - r.curApp;
-            const dSpoil = calcSpoilDay(r.s, r.estDay, r.frontSum + r.fit[kind][0]) - calcSpoilDay(r.s, r.estDay, r.frontSum);
-            let sc = -1;
-            if (dApp > 1e-6) {
-              const dTraffic = 1.75 * r.want * dApp * storeGrossDay;
-              sc = dTraffic * (0.75 + 0.25 * r.profitFactor) - dSpoil * 1.15;
-            } else if (!stopWhenCapped && dSpoil <= 0) {
-              sc = (r.want * r.prof * 0.05) / ((totSl(r) + 1) * 1.4);
-            }
-            if (sc > bestScore) { bestScore = sc; bestR = r; }
+        const aSlot = MART_SLOT_AREA[kind], n = pool.length;
+        if (left <= 0 || n === 0) return left;
+        const calcMarg = (r) => {
+          if (totSl(r) >= r.maxSafe[kind]) return -1;
+          const nxtApp = Math.min(1.08, Math.pow((r.shown + aSlot) / r.need, 0.8));
+          const dApp = nxtApp - r.curApp;
+          const dSpoil = calcSpoilDay(r.s, r.estDay, r.frontSum + r.fit[kind][0]) - calcSpoilDay(r.s, r.estDay, r.frontSum);
+          if (dApp > 1e-6) {
+            const dTraffic = 1.75 * r.want * dApp * storeGrossDay;
+            return dTraffic * (0.75 + 0.25 * r.profitFactor) - dSpoil * 1.15;
           }
-          if (!bestR || bestScore <= 0) break;
-          addSlot(bestR, kind);
+          if (!stopWhenCapped && dSpoil <= 0) {
+            return (r.want * r.prof * 0.05) / ((totSl(r) + 1) * 1.4);
+          }
+          return -1;
+        };
+        const scores = new Float64Array(n);
+        for (let i = 0; i < n; i++) scores[i] = calcMarg(pool[i]);
+        while (left > 0) {
+          let bestIdx = -1, bestScore = -1;
+          for (let i = 0; i < n; i++) {
+            const sc = scores[i];
+            if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+          }
+          if (bestIdx === -1 || bestScore <= 0) break;
+          addSlot(pool[bestIdx], kind);
+          scores[bestIdx] = calcMarg(pool[bestIdx]);
           left--;
         }
         return left;
@@ -4944,6 +4981,9 @@
       const box = $("fpSvgBox");
       if (!box) return;
       if (!Array.isArray(scored)) scored = computeMartScores().scored;
+      const fpKey = `${martState.area}|${martState.wealth}|${martState.season}|${martState.feats.slice().sort().join(",")}`;
+      if (fpKey === lastFpRenderKey && lastMartFloorplan && lastMartStockPlan) return;
+      lastFpRenderKey = fpKey;
       const fp = buildMartFloorplan(martState.area, scored, redSet);
       lastMartFloorplan = fp;
       numberMartFixtures(fp);
@@ -4959,22 +4999,25 @@
       const W = cols * cs, H = rows * cs;
       const svgW = W + padL + padR, svgH = H + padT + padB;
 
-      // Grid lines (0.5m thin, 1m slightly darker) + meter rulers
-      let gridSvg = "";
+      // Grid lines merged into 2 SVG paths (0.5m thin, 1m bold) + meter rulers
+      let thinD = "", boldD = "", lblSvg = "";
       for (let x = 0; x <= cols; x++) {
         const px = padL + x * cs, bold = x % 2 === 0;
-        gridSvg += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + H}" stroke="${bold ? "#e6d8c5" : "#f3eadc"}" stroke-width="${bold ? 1 : 0.7}"/>`;
+        const seg = `M${px} ${padT}V${padT + H}`;
+        if (bold) boldD += seg; else thinD += seg;
         if (bold && x > 0 && x < cols && (cols <= 34 || x % 4 === 0)) {
-          gridSvg += `<text x="${px}" y="${padT - 6}" text-anchor="middle" font-size="9" fill="#9a8370">${x / 2}m</text>`;
+          lblSvg += `<text x="${px}" y="${padT - 6}" text-anchor="middle" font-size="9" fill="#9a8370">${x / 2}m</text>`;
         }
       }
       for (let y = 0; y <= rows; y++) {
         const py = padT + y * cs, bold = y % 2 === 0;
-        gridSvg += `<line x1="${padL}" y1="${py}" x2="${padL + W}" y2="${py}" stroke="${bold ? "#e6d8c5" : "#f3eadc"}" stroke-width="${bold ? 1 : 0.7}"/>`;
+        const seg = `M${padL} ${py}H${padL + W}`;
+        if (bold) boldD += seg; else thinD += seg;
         if (bold && y > 0 && y < rows && (rows <= 20 || y % 4 === 0)) {
-          gridSvg += `<text x="${padL - 5}" y="${py + 3}" text-anchor="end" font-size="9" fill="#9a8370">${y / 2}m</text>`;
+          lblSvg += `<text x="${padL - 5}" y="${py + 3}" text-anchor="end" font-size="9" fill="#9a8370">${y / 2}m</text>`;
         }
       }
+      const gridSvg = `<path d="${thinD}" stroke="#f3eadc" stroke-width="0.7" fill="none"/><path d="${boldD}" stroke="#e6d8c5" stroke-width="1" fill="none"/>${lblSvg}`;
 
       // Subtle corridor labels (horizontal + left 3-tile vertical highway)
       let aisleSvg = `<rect x="${padL}" y="${padT + 2 * cs}" width="${3 * cs}" height="${(rows - 5) * cs}" fill="#f5efe6" fill-opacity="0.55"/>`;
