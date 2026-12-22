@@ -905,6 +905,10 @@
       margin-bottom: 10px;
     }
 
+    .mp-setup-grid.g4 {
+      grid-template-columns: auto 1fr 1fr 1fr;
+    }
+
     .mart-brief {
       background: var(--soft);
       border: 1px solid var(--border);
@@ -2277,6 +2281,42 @@
 
       <div class="card">
         <h2>
+          <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Hoa Tươi</span>
+          <span class="pill ok" id="flCostPill">25 m² · Chuẩn đẹp</span>
+        </h2>
+        <div class="mp-setup-grid g4">
+          <label class="area-box" title="Diện tích mặt bằng tiệm hoa trong game: 10–100 m²">
+            <span>📐 Diện tích:</span>
+            <input type="number" id="flArea" min="10" max="100" step="1" value="25" oninput="renderFlowerCost()"
+              onchange="renderFlowerCost(true)" />
+            <span>m²</span>
+            <small>10–100 m²</small>
+          </label>
+          <select id="flCity" onchange="renderFlowerCost()">
+            <option value="1">TP lớn (HN / TP.HCM)</option>
+            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
+            <option value="3">Tỉnh khác</option>
+          </select>
+          <select id="flRoad" onchange="renderFlowerCost()">
+            <option value="1" selected>Đường thường (×1,0)</option>
+            <option value="1.5">Mặt tiền (×1,5)</option>
+            <option value="2.025">Mặt tiền + Ngã tư (×2,03)</option>
+            <option value="1.4">Phố đi bộ (×1,4)</option>
+            <option value="0.7">Trong hẻm (×0,7)</option>
+          </select>
+          <select id="flSpot" onchange="renderFlowerCost()">
+            <option value="1.1" selected>Gần bệnh viện (×1,1)</option>
+            <option value="1.15">Gần chợ (×1,15)</option>
+            <option value="1">Gần chùa / Dân cư (×1,0)</option>
+            <option value="1.2">Khu văn phòng (×1,2)</option>
+            <option value="1.15">Có chỗ đậu xe (×1,15)</option>
+          </select>
+        </div>
+        <div class="fp-stats" id="flCostOut"></div>
+      </div>
+
+      <div class="card">
+        <h2>
           <span>💐 Danh sách 48 loài hoa & quy tắc bảo quản</span>
           <span class="pill" id="flCountPill">48 loại</span>
         </h2>
@@ -2425,6 +2465,42 @@
 
       <div class="card">
         <h2>
+          <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Lan</span>
+          <span class="pill ok" id="orCostPill">90 m² · Điểm vàng</span>
+        </h2>
+        <div class="mp-setup-grid g4">
+          <label class="area-box" title="Diện tích mặt bằng tiệm lan trong game: 10–100 m²">
+            <span>📐 Diện tích:</span>
+            <input type="number" id="orArea" min="10" max="100" step="1" value="90" oninput="renderOrchidCost()"
+              onchange="renderOrchidCost(true)" />
+            <span>m²</span>
+            <small>10–100 m²</small>
+          </label>
+          <select id="orCity" onchange="renderOrchidCost()">
+            <option value="1">TP lớn (HN / TP.HCM)</option>
+            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
+            <option value="3">Tỉnh khác</option>
+          </select>
+          <select id="orRoad" onchange="renderOrchidCost()">
+            <option value="1.725" selected>Mặt tiền + Chỗ đậu xe (×1,73)</option>
+            <option value="1.5">Mặt tiền (×1,5)</option>
+            <option value="2.025">Mặt tiền + Ngã tư (×2,03)</option>
+            <option value="1">Đường thường (×1,0)</option>
+            <option value="0.7">Trong hẻm (×0,7)</option>
+          </select>
+          <select id="orSpot" onchange="renderOrchidCost()">
+            <option value="1.2" selected>Khu văn phòng (×1,2)</option>
+            <option value="1">Khu dân cư (×1,0)</option>
+            <option value="1.15">Gần chợ (×1,15)</option>
+            <option value="1.4">Phố đi bộ (×1,4)</option>
+            <option value="1.05">Gần trường (×1,05)</option>
+          </select>
+        </div>
+        <div class="fp-stats" id="orCostOut"></div>
+      </div>
+
+      <div class="card">
+        <h2>
           <span>🏺 6 Mẫu Chậu Đẹp Quảng Châu</span>
           <span class="pill gold">Bày kệ kéo thêm khách + chịu chi hơn</span>
         </h2>
@@ -2471,7 +2547,8 @@
               <ul class="tip-list">
                 <li><b>Càng rộng càng lãi cao:</b> <b>95–98 m²</b> (vốn nhỏ ~300–320tr, 1 quầy, chưa cần Châm hàng/Bảo
                   vệ) · <b>175–200 m²</b> (phủ đủ 132 món, từ 200 m² bắt buộc Bảo vệ) · <b>300–500 m²</b> (lãi cao nhất,
-                  chọn mặt bằng +30% khách trở lên).</li>
+                  càng rộng càng lãi nhiều — nên chọn mặt bằng có từ <b>2 đặc điểm đẹp trở lên</b> như <i>Khu dân cư,
+                    Văn phòng, Mặt tiền, Gần chợ, Chỗ đậu xe</i>).</li>
                 <li><b>Mẹo xếp kệ:</b> Mọi ô bán như nhau. Đẩy đồ uống ra <b>Kệ đôi</b> (0đ điện), ép <b>Tủ đông sát
                     tường</b> vẫn đủ 8/8 rổ.</li>
                 <li><b>Vị trí nên tránh:</b> Tuyệt đối né <b>Trong hẻm (−35% khách)</b>.</li>
@@ -2610,7 +2687,7 @@
           <button class="mp-clear-btn" onclick="clearMartFeats()">✕ Bỏ chọn</button>
         </div>
         <div class="mart-chips" id="mpFeatChips"></div>
-        <div class="mp-setup-grid">
+        <div class="mp-setup-grid g4">
           <label class="area-box" title="Nhập đúng diện tích m² siêu thị của bạn (50–500 m²)">
             <span>📐 Diện tích:</span>
             <input type="number" id="mpArea" min="50" max="500" step="1" value="80" oninput="onMartAreaInput()"
@@ -2618,6 +2695,11 @@
             <span>m²</span>
             <small id="mpDimHint">6×13,5m</small>
           </label>
+          <select id="mpCity" onchange="renderMartPlanner()" title="Chọn hạng thành phố để tính tiền thuê &amp; mua đất">
+            <option value="1">TP lớn (HN / TP.HCM)</option>
+            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
+            <option value="3">Tỉnh khác</option>
+          </select>
           <select id="mpWealth" onchange="renderMartPlanner()" title="Xem ở nút Dân số › Mức sống trên bản đồ khu phố">
             <option value="low">Phường: Bình dân</option>
             <option value="mid" selected>Phường: Trung bình</option>
@@ -2729,17 +2811,24 @@
           <span>🧮 Kiểm tra nhanh Lô đất, Số phòng &amp; Nhân sự Khách sạn</span>
           <span class="pill ok" id="htRoomPill">20 phòng · Điểm vàng</span>
         </h2>
-        <div class="mp-setup-grid">
-          <label class="area-box" title="Nhập diện tích (m²) mảnh đất dự định xây khách sạn">
+        <div class="mp-setup-grid g4">
+          <label class="area-box" title="Diện tích lô đất xây khách sạn trong game: 15–100 m² (Mini/Cao cấp từ 36 m²)">
             <span>📐 Diện tích đất:</span>
-            <input type="number" id="htArea" min="20" max="300" step="1" value="74" oninput="renderHotelCalc()" />
+            <input type="number" id="htArea" min="15" max="100" step="1" value="74" oninput="renderHotelCalc()"
+              onchange="renderHotelCalc(true)" />
             <span>m²</span>
             <small id="htFloorHint">4 phòng/tầng</small>
           </label>
+          <select id="htCity" onchange="renderHotelCalc()">
+            <option value="1">TP lớn (HN / TP.HCM)</option>
+            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
+            <option value="3">Tỉnh khác</option>
+          </select>
           <select id="htGrade" onchange="renderHotelCalc()">
-            <option value="nghi">Hạng: Nhà nghỉ (giá mềm, ăn giờ)</option>
-            <option value="mini" selected>Hạng: Khách sạn Mini</option>
-            <option value="cao">Hạng: Khách sạn Cao cấp (lời nhất)</option>
+            <option value="nghi">Mẫu: Nhà nghỉ (không thang máy)</option>
+            <option value="mini_thuong">Mẫu: Mini Thường</option>
+            <option value="mini" selected>Mẫu: Mini Hiện đại (lời nhất)</option>
+            <option value="cao">Mẫu: Cao cấp (Tân cổ điển)</option>
           </select>
           <select id="htZone" onchange="renderHotelCalc()">
             <option value="du_lich" selected>Khu: Phố đi bộ / Du lịch (đông nhất)</option>
@@ -2749,6 +2838,15 @@
             <option value="gan_cho">Khu: Gần chợ / Ngã tư (Tài xế ×2,5)</option>
             <option value="dan_cu">Khu: Dân cư / Trường học</option>
             <option value="hem">Vị trí: Trong hẻm</option>
+          </select>
+        </div>
+        <div class="toolbar" style="margin-bottom:8px">
+          <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:700">🚗 Chỗ đỗ ô tô (làm ngay lúc xây):</span>
+          <select id="htPark" onchange="renderHotelCalc()" style="min-width:170px">
+            <option value="0">0 chỗ (chỉ xe máy)</option>
+            <option value="2" selected>2 chỗ ô tô</option>
+            <option value="4">4 chỗ ô tô</option>
+            <option value="6">6 chỗ ô tô</option>
           </select>
         </div>
         <div id="htOutput"></div>
@@ -2969,6 +3067,38 @@
 
     const vnd = n => n.toLocaleString("vi-VN") + "đ";
     const kPrice = n => (n % 1000 === 0 ? (n / 1000) + "k" : (n / 1000).toFixed(1).replace(".", ",") + "k");
+    const roundTo = (v, step) => Math.round(v / step) * step;
+    const fmtMoney = n => {
+      if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + " tỷ";
+      if (n >= 1e6) return (n / 1e6).toFixed(n >= 100e6 ? 0 : 1).replace(/\.0$/, "").replace(".", ",") + "tr";
+      return Math.round(n / 1000).toLocaleString("vi-VN") + "k";
+    };
+    const CITY_COST = {
+      1: { rent: 1.5, land: 30e6, build: { perM2: 9.0e6, lift: 650e6, room: 110e6, park: 150e6 } },
+      2: { rent: 1.0, land: 15e6, build: { perM2: 7.5e6, lift: 580e6, room: 85e6, park: 120e6 } },
+      3: { rent: 0.7, land: 7e6, build: { perM2: 6.2e6, lift: 520e6, room: 65e6, park: 90e6 } }
+    };
+    const FEAT_RENT_MULT = {
+      mat_tien: 1.5, nga_tu: 1.35, hem: 0.7, gan_cho: 1.15, gan_truong: 1.05,
+      khu_tro: 0.95, khu_van_phong: 1.2, gan_benh_vien: 1.1, khu_dan_cu: 1.0,
+      gan_chua: 1.0, pho_di_bo: 1.4, cho_dau_xe: 1.15
+    };
+    const calcWeeklyRent = (area, featMult, city) => Math.max(200000, roundTo(area * 40000 * featMult * (CITY_COST[city] || CITY_COST[2]).rent, 50000));
+    const calcLandPrice = (area, featMult, city) => Math.max(10e6, roundTo(area * (CITY_COST[city] || CITY_COST[2]).land * featMult, 10e6));
+    function calcMartRentMonth(area, featMult, city) {
+      const c = CITY_COST[city] || CITY_COST[2];
+      if (area < 150) {
+        const w = calcWeeklyRent(area, featMult, city);
+        return { week: w, month: roundTo(w * 4.33, 100000), isLarge: false };
+      }
+      const pts = [[150, 45], [220, 70], [250, 80], [350, 110], [400, 120], [500, 160]];
+      let baseMo = 160;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a0, r0] = pts[i], [a1, r1] = pts[i + 1];
+        if (area <= a1) { baseMo = r0 + (r1 - r0) * Math.max(0, (area - a0) / (a1 - a0)); break; }
+      }
+      return { week: null, month: roundTo(baseMo * 1e6 * c.rent, 500000), isLarge: true };
+    }
     const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
     // Shared collapsible tabbed tip card controller (used by Tabs 2, 3, 4)
@@ -3013,8 +3143,8 @@
       if (btn) btn.classList.add("active");
       if (!tabReady[id]) {
         tabReady[id] = true;
-        if (id === "flower") { renderFlowerOcc(); renderFlowers(); }
-        else if (id === "orchid") { renderOrchidTab(); }
+        if (id === "flower") { renderFlowerOcc(); renderFlowers(); renderFlowerCost(); }
+        else if (id === "orchid") { renderOrchidTab(); renderOrchidCost(); }
         else if (id === "mart") { renderMartPlanner(); renderMartMeta(); }
         else if (id === "hotel") { renderHotelCalc(); renderHotelTraits(); }
       }
@@ -3608,9 +3738,55 @@
     }
     const debFlowers = debounce(renderFlowers, 70);
 
+    function renderFlowerCost(clampEl) {
+      const area = Math.max(10, Math.min(100, Math.round(+($("flArea").value) || 25)));
+      if (clampEl && $("flArea")) $("flArea").value = String(area);
+      const city = +($("flCity").value) || 2;
+      const fm = (+($("flRoad").value) || 1) * (+($("flSpot").value) || 1);
+      const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
+      const land = calcLandPrice(area, fm, city);
+      const buyoutLo = roundTo(land * 0.8, 10e6), buyoutHi = roundTo(land * 0.9, 10e6);
+      const setup = roundTo(6e6 + 150000 * area, 100000), days = 3 + Math.ceil(area / 25);
+      const cold = roundTo(8e6 + 300000 * area, 100000);
+      const pill = $("flCostPill");
+      if (pill) {
+        if (area < 15) { pill.className = "pill bad"; pill.textContent = `${area} m² · Hơi chật (−10% khách)`; }
+        else if (area <= 35) { pill.className = "pill ok"; pill.textContent = `${area} m² · Chuẩn đẹp`; }
+        else { pill.className = "pill gold"; pill.textContent = `${area} m² · Hơi rộng`; }
+      }
+      $("flCostOut").innerHTML = `
+        <div class="fp-stat"><b>🏠 Tiền thuê mặt bằng</b><br/><b>~${fmtMoney(wk)}/tuần</b> <small style="color:var(--muted)">(~${fmtMoney(mo)}/tháng)</small></div>
+        <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>~${fmtMoney(land)}</b><br/><small style="color:var(--muted)">Mua đứt tiệm đang thuê: ~${fmtMoney(buyoutLo)}–${fmtMoney(buyoutHi)}</small></div>
+        <div class="fp-stat"><b>🛠️ Setup dựng tiệm (anh Tư)</b><br/><b>${fmtMoney(setup)}</b> <small style="color:var(--muted)">(${days} ngày · làm gấp ×1,5 tiền)</small></div>
+        <div class="fp-stat"><b>❄️ Lắp thêm Phòng lạnh</b><br/><b>+${fmtMoney(cold)}</b> <small style="color:var(--muted)">(xong trong ngày · hoa tươi ×2)</small></div>`;
+    }
+
     // =========================================================================
     // TAB 3: TIỆM LAN & CÂY CẢNH
     // =========================================================================
+    function renderOrchidCost(clampEl) {
+      const area = Math.max(10, Math.min(100, Math.round(+($("orArea").value) || 90)));
+      if (clampEl && $("orArea")) $("orArea").value = String(area);
+      const city = +($("orCity").value) || 2;
+      const fm = (+($("orRoad").value) || 1) * (+($("orSpot").value) || 1);
+      const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
+      const land = calcLandPrice(area, fm, city);
+      const buyoutLo = roundTo(land * 0.8, 10e6), buyoutHi = roundTo(land * 0.9, 10e6);
+      const setup = roundTo(5e6 + 180000 * area, 100000), days = 3 + Math.ceil(area / 25);
+      const cold = roundTo(8e6 + 300000 * area, 100000);
+      const pill = $("orCostPill");
+      if (pill) {
+        if (area >= 90 && area <= 95) { pill.className = "pill ok"; pill.textContent = `${area} m² · Điểm vàng (36 kệ · 18 đơn)`; }
+        else if (area > 95) { pill.className = "pill gold"; pill.textContent = `${area} m² · Đã chạm trần 90 m²`; }
+        else { pill.className = "pill gold"; pill.textContent = `${area} m² · Chưa chạm trần 90 m²`; }
+      }
+      $("orCostOut").innerHTML = `
+        <div class="fp-stat"><b>🏠 Tiền thuê mặt bằng</b><br/><b>~${fmtMoney(wk)}/tuần</b> <small style="color:var(--muted)">(~${fmtMoney(mo)}/tháng)</small></div>
+        <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>~${fmtMoney(land)}</b><br/><small style="color:var(--muted)">Mua đứt tiệm đang thuê: ~${fmtMoney(buyoutLo)}–${fmtMoney(buyoutHi)}</small></div>
+        <div class="fp-stat"><b>🛠️ Setup dựng tiệm (anh Tư)</b><br/><b>${fmtMoney(setup)}</b> <small style="color:var(--muted)">(${days} ngày · làm gấp ×1,5 tiền)</small></div>
+        <div class="fp-stat"><b>❄️ Lắp thêm Kho mát</b><br/><b>+${fmtMoney(cold)}</b> <small style="color:var(--muted)">(xong trong ngày · giữ hoa lâu)</small></div>`;
+    }
+
     function renderOrchidTab() {
       $("gzPotBody").innerHTML = APP.gzPots.map(g => `<tr>
         <td><b>${g.name}</b></td>
@@ -3709,7 +3885,7 @@
     ];
 
     const MART_STORE_KEY = "auntie_ut_mart_plan_v1";
-    let martState = { feats: ["mat_tien", "khu_dan_cu"], area: 80, wealth: "mid", season: "normal" };
+    let martState = { feats: ["mat_tien", "khu_dan_cu"], area: 80, city: 2, wealth: "mid", season: "normal" };
     try {
       const sv = JSON.parse(localStorage.getItem(MART_STORE_KEY) || "null");
       if (sv && Array.isArray(sv.feats)) martState = { ...martState, ...sv };
@@ -3779,12 +3955,13 @@
     }
 
     function renderMartPlanner() {
-      const areaEl = $("mpArea"), wlEl = $("mpWealth"), seaEl = $("mpSeason");
+      const areaEl = $("mpArea"), cityEl = $("mpCity"), wlEl = $("mpWealth"), seaEl = $("mpSeason");
       if (areaEl) {
         const raw = +areaEl.value;
         martState.area = Number.isFinite(raw) ? Math.max(50, Math.min(500, Math.round(raw))) : 80;
         areaEl.value = String(martState.area);
       }
+      if (cityEl) martState.city = +cityEl.value || 2;
       if (wlEl) martState.wealth = wlEl.value || "mid";
       if (seaEl) martState.season = seaEl.value || "normal";
       saveMartState();
@@ -3858,8 +4035,15 @@
         }
       }
 
+      const martFm = martState.feats.reduce((a, fid) => a * (FEAT_RENT_MULT[fid] || 1), 1);
+      const martRent = calcMartRentMonth(m2, martFm, martState.city);
+      const martLand = calcLandPrice(m2, martFm, martState.city);
+      const martEquipMo = lastMartFloorplan ? lastMartFloorplan.st.totalMo : 0;
+      const rentTxt = martRent.isLarge ? `<b>~${fmtMoney(martRent.month)}/tháng</b>` : `<b>~${fmtMoney(martRent.week)}/tuần</b> (~${fmtMoney(martRent.month)}/tháng)`;
+
       $("mpOutput").innerHTML = `<div class="mart-brief">
-        <div class="mb-row"><span class="mb-ico">🏷️</span><div><b>Đặt giá:</b> ${priceTip} · <small style="color:var(--muted)">Dựng ~${buildCost}tr (${buildDays} ngày)</small></div></div>
+        <div class="mb-row"><span class="mb-ico">💰</span><div><b>Chi phí mở (${m2} m²):</b> Thuê ${rentTxt} · Mua đất <b>~${fmtMoney(martLand)}</b> · Dựng tiệm <b>~${fmtMoney(buildCost * 1e6)}</b> <small style="color:var(--muted)">(${buildDays} ngày)</small>${martEquipMo ? ` · Kệ+điện <b>~${fmtMoney(martEquipMo)}/tháng</b>` : ""}</div></div>
+        <div class="mb-row"><span class="mb-ico">🏷️</span><div><b>Đặt giá:</b> ${priceTip}</div></div>
         <div class="mb-row"><span class="mb-ico">👷</span><div><b>Nhân sự:</b> ${staffTip} · <small style="color:var(--muted)">${shiftTip}</small></div></div>
         <div class="mb-row"><span class="mb-ico">🔥</span><div><b>Bán chạy khu này:</b> <span class="mb-tags">${grpTags || '<span class="muted">Các nhóm bán đều</span>'}</span>${seaAlert}<br/><small class="muted">💡 ${styleTip}</small></div></div>
       </div>
@@ -3899,7 +4083,7 @@
       return sh;
     }
     const martCountersOf = a => Math.max(a < 100 ? 1 : 2, Math.min(8, Math.floor(a / 65)));
-    let martStockTab = "summary", selectedMartFixUid = null, lastMartStockPlan = null, martFpZoom = "fit", lastFpSvgSize = { w: 600, h: 300 };
+    let martStockTab = "summary", selectedMartFixUid = null, lastMartStockPlan = null, lastMartFloorplan = null, martFpZoom = "fit", lastFpSvgSize = { w: 600, h: 300 };
 
     function applyMartFpZoom() {
       const box = $("fpSvgBox");
@@ -4699,6 +4883,7 @@
       if (!box) return;
       if (!Array.isArray(scored)) scored = computeMartScores().scored;
       const fp = buildMartFloorplan(martState.area, scored, redSet);
+      lastMartFloorplan = fp;
       numberMartFixtures(fp);
       closeMartFixtureModal();
       const { cols, rows, kho, door, bands, b2b, hasBotWall, items, st, blocked, capM2 } = fp;
@@ -4901,12 +5086,36 @@
       hem: "Trong hẻm <b>không có chỗ đỗ ô tô</b> &amp; mặc định hợp <b>Nhà nghỉ</b> — không nên xây mẫu sang hay treo biển Cao cấp!"
     };
 
-    function renderHotelCalc() {
-      const area = Math.max(20, Math.min(300, +($("htArea").value) || 74));
-      const grade = ($("htGrade") || {}).value || "mini";
+    function renderHotelCalc(clampEl) {
+      const area = Math.max(15, Math.min(100, Math.round(+($("htArea").value) || 74)));
+      if (clampEl && $("htArea")) $("htArea").value = String(area);
+      const city = +($("htCity") && $("htCity").value) || 2;
+      const model = ($("htGrade") || {}).value || "mini";
+      const grade = model === "mini_thuong" ? "mini" : model;
       const zone = ($("htZone") || {}).value || "du_lich";
+      const parkBays = zone === "hem" ? 0 : Math.max(0, +($("htPark") && $("htPark").value) || 0);
       const perFloor = Math.max(1, Math.min(4, Math.floor((area - 10) / 16)));
       const rooms = perFloor * 5;
+
+      // Exact #38443 hotelQuoteOf + #37595 landPriceOf
+      const cb = (CITY_COST[city] || CITY_COST[2]).build;
+      const des = {
+        nghi: { build: 0.8, room: 0.5, inn: true },
+        mini_thuong: { build: 0.95, room: 1.0, inn: false },
+        mini: { build: 1.0, room: 1.0, inn: false },
+        cao: { build: 1.12, room: 1.0, inn: false }
+      }[model] || { build: 1.0, room: 1.0, inn: false };
+      const isInn = des.inn || zone === "hem";
+      const floorM2 = Math.round(area * 7);
+      const rawBuild = floorM2 * roundTo(cb.perM2 * des.build, 100000);
+      const mep = roundTo(rawBuild * 0.08, 1e6);
+      const liftCost = isInn ? 0 : cb.lift;
+      const roomCost = rooms * roundTo(cb.room * des.room, 1e6);
+      const parkCost = parkBays * cb.park;
+      const buildTotal = roundTo(rawBuild + mep + liftCost + roomCost + parkCost, 10e6);
+      const zoneMult = { du_lich: 1.4, van_phong: 1.2, benh_vien: 1.1, gan_chua: 1.0, gan_cho: 1.15, dan_cu: 1.0, hem: 0.7 }[zone] || 1.0;
+      const landPrice = calcLandPrice(area, zone === "hem" ? 0.7 : 1.5 * zoneMult, city);
+      const totalCap = landPrice + buildTotal;
 
       if ($("htFloorHint")) $("htFloorHint").textContent = `${perFloor} phòng/tầng`;
       const pill = $("htRoomPill");
@@ -4942,6 +5151,7 @@
           : (grade !== "nghi" ? `<br/><small class="muted">🚗 Mẹo: Làm chỗ đỗ ô tô ngay lúc xây (+${grade === "cao" ? "6%" : "3%"} giá phòng, ×1,5 khách ô tô, +30% khách đoàn).</small>` : "");
 
       $("htOutput").innerHTML = `<div class="mart-brief">
+        <div class="mb-row"><span class="mb-ico">💰</span><div><b>Dự tính vốn (Đất + Xây):</b> Mua đất <b>~${fmtMoney(landPrice)}</b> · Xây trọn gói <b>~${fmtMoney(buildTotal)}</b>${parkCost ? ` <small class="muted">(gồm ${parkBays} chỗ ô tô ${fmtMoney(parkCost)})</small>` : ""} → <b>Tổng ~${fmtMoney(totalCap)}</b><br/><small class="muted">Mua đất qua môi giới thật thà giảm 8–15% · Xây thêm chỗ đỗ ô tô sau khi xong bị đội giá ×1,5.</small></div></div>
         <div class="mb-row"><span class="mb-ico">🏢</span><div><b>Quy mô (${rooms} phòng · 6 tầng):</b> ${landAdvice}</div></div>
         <div class="mb-row"><span class="mb-ico">👷</span><div><b>Đội hình chuẩn:</b> <b>${lt}</b> Lễ tân · <b>${bp}</b> Buồng phòng · <b>${bv}</b> Bảo vệ<br/><small class="muted">${staffNote}</small></div></div>
         <div class="mb-row"><span class="mb-ico">📍</span><div><b>Gợi ý khu vực:</b> ${HOTEL_ZONES[zone]}${warn}</div></div>
@@ -4963,6 +5173,7 @@
     $("flOccSel").innerHTML = APP.occasions.map(o => `<option value="${o.id}">${o.n}</option>`).join("");
     $("skillRange").value = savedSkill;
     $("mpArea").value = String(martState.area);
+    $("mpCity").value = String(martState.city || 2);
     $("mpWealth").value = martState.wealth;
     $("mpSeason").value = martState.season;
     solveAndRender();
