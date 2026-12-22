@@ -909,6 +909,11 @@
       grid-template-columns: auto 1fr 1fr 1fr;
     }
 
+    .mp-setup-grid select {
+      min-width: 0;
+      width: 100%;
+    }
+
     .mart-brief {
       background: var(--soft);
       border: 1px solid var(--border);
@@ -2293,9 +2298,23 @@
             <small>10–100 m²</small>
           </label>
           <select id="flCity" onchange="renderFlowerCost()">
-            <option value="1">TP lớn (HN / TP.HCM)</option>
-            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
-            <option value="3">Tỉnh khác</option>
+            <optgroup label="Thành phố lớn">
+              <option value="1:hn">Hà Nội</option>
+              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+            </optgroup>
+            <optgroup label="Đô thị">
+              <option value="2:dn">Đà Nẵng</option>
+              <option value="2:hp">Hải Phòng</option>
+              <option value="2:ct">Cần Thơ</option>
+              <option value="2:qn">Quảng Ninh</option>
+              <option value="2:bn">Bắc Ninh</option>
+              <option value="2:hue">Huế</option>
+              <option value="2:kh">Khánh Hoà</option>
+              <option value="2:dnai">Đồng Nai</option>
+            </optgroup>
+            <optgroup label="24 tỉnh còn lại">
+              <option value="3:tinh">Tỉnh khác</option>
+            </optgroup>
           </select>
           <select id="flRoad" onchange="renderFlowerCost()">
             <option value="1" selected>Đường thường (×1,0)</option>
@@ -2477,9 +2496,23 @@
             <small>10–100 m²</small>
           </label>
           <select id="orCity" onchange="renderOrchidCost()">
-            <option value="1">TP lớn (HN / TP.HCM)</option>
-            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
-            <option value="3">Tỉnh khác</option>
+            <optgroup label="Thành phố lớn">
+              <option value="1:hn">Hà Nội</option>
+              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+            </optgroup>
+            <optgroup label="Đô thị">
+              <option value="2:dn">Đà Nẵng</option>
+              <option value="2:hp">Hải Phòng</option>
+              <option value="2:ct">Cần Thơ</option>
+              <option value="2:qn">Quảng Ninh</option>
+              <option value="2:bn">Bắc Ninh</option>
+              <option value="2:hue">Huế</option>
+              <option value="2:kh">Khánh Hoà</option>
+              <option value="2:dnai">Đồng Nai</option>
+            </optgroup>
+            <optgroup label="24 tỉnh còn lại">
+              <option value="3:tinh">Tỉnh khác</option>
+            </optgroup>
           </select>
           <select id="orRoad" onchange="renderOrchidCost()">
             <option value="1.725" selected>Mặt tiền + Chỗ đậu xe (×1,73)</option>
@@ -2696,9 +2729,23 @@
             <small id="mpDimHint">6×13,5m</small>
           </label>
           <select id="mpCity" onchange="renderMartPlanner()" title="Chọn hạng thành phố để tính tiền thuê &amp; mua đất">
-            <option value="1">TP lớn (HN / TP.HCM)</option>
-            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
-            <option value="3">Tỉnh khác</option>
+            <optgroup label="Thành phố lớn">
+              <option value="1:hn">Hà Nội</option>
+              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+            </optgroup>
+            <optgroup label="Đô thị">
+              <option value="2:dn">Đà Nẵng</option>
+              <option value="2:hp">Hải Phòng</option>
+              <option value="2:ct">Cần Thơ</option>
+              <option value="2:qn">Quảng Ninh</option>
+              <option value="2:bn">Bắc Ninh</option>
+              <option value="2:hue">Huế</option>
+              <option value="2:kh">Khánh Hoà</option>
+              <option value="2:dnai">Đồng Nai</option>
+            </optgroup>
+            <optgroup label="24 tỉnh còn lại">
+              <option value="3:tinh">Tỉnh khác</option>
+            </optgroup>
           </select>
           <select id="mpWealth" onchange="renderMartPlanner()" title="Xem ở nút Dân số › Mức sống trên bản đồ khu phố">
             <option value="low">Phường: Bình dân</option>
@@ -2820,9 +2867,23 @@
             <small id="htFloorHint">4 phòng/tầng</small>
           </label>
           <select id="htCity" onchange="renderHotelCalc()">
-            <option value="1">TP lớn (HN / TP.HCM)</option>
-            <option value="2" selected>Đô thị (ĐN / HP / CT...)</option>
-            <option value="3">Tỉnh khác</option>
+            <optgroup label="Thành phố lớn">
+              <option value="1:hn">Hà Nội</option>
+              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+            </optgroup>
+            <optgroup label="Đô thị">
+              <option value="2:dn">Đà Nẵng</option>
+              <option value="2:hp">Hải Phòng</option>
+              <option value="2:ct">Cần Thơ</option>
+              <option value="2:qn">Quảng Ninh</option>
+              <option value="2:bn">Bắc Ninh</option>
+              <option value="2:hue">Huế</option>
+              <option value="2:kh">Khánh Hoà</option>
+              <option value="2:dnai">Đồng Nai</option>
+            </optgroup>
+            <optgroup label="24 tỉnh còn lại">
+              <option value="3:tinh">Tỉnh khác</option>
+            </optgroup>
           </select>
           <select id="htGrade" onchange="renderHotelCalc()">
             <option value="nghi">Mẫu: Nhà nghỉ (không thang máy)</option>
@@ -3741,7 +3802,7 @@
     function renderFlowerCost(clampEl) {
       const area = Math.max(10, Math.min(100, Math.round(+($("flArea").value) || 25)));
       if (clampEl && $("flArea")) $("flArea").value = String(area);
-      const city = +($("flCity").value) || 2;
+      const city = parseInt($("flCity").value, 10) || 2;
       const fm = (+($("flRoad").value) || 1) * (+($("flSpot").value) || 1);
       const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
       const land = calcLandPrice(area, fm, city);
@@ -3767,7 +3828,7 @@
     function renderOrchidCost(clampEl) {
       const area = Math.max(10, Math.min(100, Math.round(+($("orArea").value) || 90)));
       if (clampEl && $("orArea")) $("orArea").value = String(area);
-      const city = +($("orCity").value) || 2;
+      const city = parseInt($("orCity").value, 10) || 2;
       const fm = (+($("orRoad").value) || 1) * (+($("orSpot").value) || 1);
       const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
       const land = calcLandPrice(area, fm, city);
@@ -3885,7 +3946,7 @@
     ];
 
     const MART_STORE_KEY = "auntie_ut_mart_plan_v1";
-    let martState = { feats: ["mat_tien", "khu_dan_cu"], area: 80, city: 2, wealth: "mid", season: "normal" };
+    let martState = { feats: ["mat_tien", "khu_dan_cu"], area: 80, city: "1:hcm", wealth: "mid", season: "normal" };
     try {
       const sv = JSON.parse(localStorage.getItem(MART_STORE_KEY) || "null");
       if (sv && Array.isArray(sv.feats)) martState = { ...martState, ...sv };
@@ -3961,7 +4022,7 @@
         martState.area = Number.isFinite(raw) ? Math.max(50, Math.min(500, Math.round(raw))) : 80;
         areaEl.value = String(martState.area);
       }
-      if (cityEl) martState.city = +cityEl.value || 2;
+      if (cityEl) martState.city = cityEl.value || "1:hcm";
       if (wlEl) martState.wealth = wlEl.value || "mid";
       if (seaEl) martState.season = seaEl.value || "normal";
       saveMartState();
@@ -4036,8 +4097,9 @@
       }
 
       const martFm = martState.feats.reduce((a, fid) => a * (FEAT_RENT_MULT[fid] || 1), 1);
-      const martRent = calcMartRentMonth(m2, martFm, martState.city);
-      const martLand = calcLandPrice(m2, martFm, martState.city);
+      const martCityTier = parseInt(martState.city, 10) || 2;
+      const martRent = calcMartRentMonth(m2, martFm, martCityTier);
+      const martLand = calcLandPrice(m2, martFm, martCityTier);
       const martEquipMo = lastMartFloorplan ? lastMartFloorplan.st.totalMo : 0;
       const rentTxt = martRent.isLarge ? `<b>~${fmtMoney(martRent.month)}/tháng</b>` : `<b>~${fmtMoney(martRent.week)}/tuần</b> (~${fmtMoney(martRent.month)}/tháng)`;
 
@@ -5089,7 +5151,7 @@
     function renderHotelCalc(clampEl) {
       const area = Math.max(15, Math.min(100, Math.round(+($("htArea").value) || 74)));
       if (clampEl && $("htArea")) $("htArea").value = String(area);
-      const city = +($("htCity") && $("htCity").value) || 2;
+      const city = parseInt($("htCity") && $("htCity").value, 10) || 2;
       const model = ($("htGrade") || {}).value || "mini";
       const grade = model === "mini_thuong" ? "mini" : model;
       const zone = ($("htZone") || {}).value || "du_lich";
@@ -5173,7 +5235,8 @@
     $("flOccSel").innerHTML = APP.occasions.map(o => `<option value="${o.id}">${o.n}</option>`).join("");
     $("skillRange").value = savedSkill;
     $("mpArea").value = String(martState.area);
-    $("mpCity").value = String(martState.city || 2);
+    const savedCity = String(martState.city || "1:hcm");
+    $("mpCity").value = savedCity.includes(":") ? savedCity : (savedCity === "1" ? "1:hcm" : savedCity === "3" ? "3:tinh" : "2:dn");
     $("mpWealth").value = martState.wealth;
     $("mpSeason").value = martState.season;
     solveAndRender();
