@@ -2485,11 +2485,10 @@
                   <b>10%</b> cho <b>3–4 món thiết yếu bán chạy</b> là ăn trọn trần <b>+10% khách vãng lai</b> mà vẫn
                   lời.
                 </li>
-                <li><b>Xả hàng sắp hết hạn lúc 17:00:</b> Vào <b>Nhập hàng › tab Chung › Hàng cận date</b> chọn sẵn 1
-                  lần
-                  (áp dụng từ sáng mai, tự chạy mỗi ngày kể cả chưa có Quản lý): chọn <b>giảm giá 30%</b> bán bớt ~72%,
-                  chọn <b>giảm giá 50%</b> vét sạch tới <b>95%</b> <i>(chỉ xả hàng bày trên kệ, không xả trong
-                    kho)</i>.</li>
+                <li><b>Xả hàng sắp hết hạn lúc 17:00 (khuyên chọn giảm 50%):</b> Vào <b>Nhập hàng › tab Chung › Hàng cận
+                    date</b> chọn sẵn 1 lần (áp dụng từ sáng mai, tự chạy mỗi ngày kể cả chưa có Quản lý): chọn <b>giảm
+                    giá 50%</b> để vét kịch trần <b>95%</b> <i>(mức 30% chỉ bán bớt ~72%; chỉ xả hàng bày trên kệ, không
+                    xả trong kho)</i>.</li>
               </ul>
             </div>
           </div>
@@ -2532,8 +2531,9 @@
                     vốn</b> hàng hết hạn. Nhớ trả nợ đúng hạn &amp; nhập đủ ≥ 90% trước ngày 20.</li>
                 <li><b>Hàng lạnh &amp; Rau:</b> Né <i>Bảo Ngân</i> (30% lô cận date) → ký <b>hợp đồng Tuyết Sơn</b>; sạp
                   rau lớn ký <b>hợp đồng HTX Đồng Xanh</b> (+1 ngày tươi).</li>
-                <li><b>Tránh hư thịt/gà:</b> Không bày quá nhiều ô đồ hạn dùng 3 ngày để nút <i>Nhập gợi ý</i> không đặt
-                  lố; tháng đầu chỉnh <b>Số ngày dự trữ = 1–2 ngày</b> <i>(trong màn hình Nhập hàng)</i>.</li>
+                <li><b>Tránh hư thịt/gà &amp; rau:</b> Không bày quá nhiều ô đồ hạn 2–3 ngày; trong màn hình <b>Nhập
+                    hàng</b> luôn giữ cố định <b>Số ngày bán = 1–2 ngày</b> <i>(đẹp nhất 2 ngày để vừa đủ hàng khô/nước
+                    giao cách ngày, vừa không để đồ tươi tồn chết trong kho)</i>.</li>
                 <li><b>Báo cáo tuần:</b> Có mục kê riêng <b>hàng sắp hết hạn</b> — nhớ mở xem để bớt ô bày món hay hư
                   hoặc chọn <b>giảm giá 50%</b> cho hàng sắp hết hạn.</li>
               </ul>
@@ -4802,16 +4802,11 @@
       ].filter(Boolean).join(" · ");
       const trPct = Math.round(trafficMult * 100);
       const trColor = trPct >= 100 ? "var(--green)" : "var(--accent)";
-      const layoutNote = b2b !== null
-        ? "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b>, rồi xếp dãy áp lưng + tường dưới đúng lưới 0,5m!"
-        : hasBotWall
-          ? "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b> để mở trục trái 1,5m; ép <b>Tủ đông sát tường dưới</b> (giữ đủ 8/8 rổ)!"
-          : "<b>Kéo Quầy thu ngân mặc định ra khỏi góc cửa trước</b> để mở trục trái 1,5m; sát tường dưới là lối đi 1,5m của dãy cuối.";
       $("fpStats").innerHTML = `
+        <div class="fp-stat"><b>⚙️ Cài đặt Nhập hàng (bắt buộc để không lỗ hư)</b><br/><small style="color:var(--muted)">Vào <i>Nhập hàng › Chung</i>: <b>Hàng cận date = Giảm 50%</b> · <b>Số ngày bán = 1–2 ngày</b> · Ký <b>Tuyết Sơn</b> &amp; <b>Đồng Xanh</b>.</small></div>
         <div class="fp-stat"><b>📦 Thiết bị cần thuê</b><br/>${parts}</div>
         <div class="fp-stat"><b>🛍️ ${st.slots} ô hàng · <span style="color:${trColor}">Đạt ${trPct}% lượng khách</span></b><br/><small style="color:var(--muted)">${slotBreak} · Diện tích bày ${st.m2.toFixed(1).replace(".", ",")} / ${capM2.toFixed(1).replace(".", ",")} m²</small></div>
-        <div class="fp-stat"><b>💰 Tiền kệ + điện tủ: ~${(st.totalMo / 1e6).toFixed(2).replace(".", ",")}tr/tháng</b><br/><small style="color:var(--muted)">Thuê kệ ${(st.rent / 1e6).toFixed(2).replace(".", ",")}tr + Điện tủ ${(st.elecMo / 1e6).toFixed(2).replace(".", ",")}tr (~${Math.round(st.perSlot / 1000)}k/ô)</small></div>
-        <div class="fp-stat"><b>💡 Mẹo xếp đúng sơ đồ</b><br/><small style="color:var(--muted)">${layoutNote}</small></div>`;
+        <div class="fp-stat"><b>💰 Tiền kệ + điện tủ: ~${(st.totalMo / 1e6).toFixed(2).replace(".", ",")}tr/tháng</b><br/><small style="color:var(--muted)">Thuê kệ ${(st.rent / 1e6).toFixed(2).replace(".", ",")}tr + Điện tủ ${(st.elecMo / 1e6).toFixed(2).replace(".", ",")}tr (~${Math.round(st.perSlot / 1000)}k/ô)</small></div>`;
       if (scored && lastMartStockPlan) {
         renderMartStockPlan();
       }
