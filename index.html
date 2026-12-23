@@ -72,6 +72,7 @@
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .sub-note {
@@ -1048,8 +1049,29 @@
       margin-bottom: 11px;
     }
 
+    .card.tips-card {
+      background: linear-gradient(135deg, #fff5df 0%, #fcebd0 100%);
+      border-color: #e2c28e;
+      border-left: 4px solid var(--accent);
+    }
+
+    .card.tips-card .tip-card {
+      background: #fffdf9;
+    }
+
+    .card.tips-card .hd-acts .btn {
+      background: #fffdf9;
+      border-color: #dec293;
+    }
+
+    .tips-collapsed h2,
+    .box-collapsed h2 {
+      margin-bottom: 0;
+    }
+
     .tips-collapsed .tip-tabs,
-    .tips-collapsed .tip-body {
+    .tips-collapsed .tip-body,
+    .box-collapsed .box-body {
       display: none;
     }
 
@@ -2159,24 +2181,12 @@
 
     <!-- ================= TAB 2: TIỆM HOA TƯƠI ================= -->
     <section id="tab-flower" class="tab-pane">
-      <div class="card">
-        <h2>
-          <span>🎯 Tra nhanh theo DỊP KHÁCH ĐẶT (tránh dính hoa kỵ 1 sao)</span>
-          <span class="pill gold">Đạt 5★ khách bo +10% · Dính 1 cành kỵ = 1★ bỏ về</span>
-        </h2>
-        <div class="toolbar">
-          <select id="flOccSel" class="occ-select" onchange="renderFlowerOcc()"></select>
-          <span id="flOccTones" class="sub-note" style="margin-bottom:0"></span>
-        </div>
-        <div id="flOccDetail"></div>
-      </div>
-
-      <div class="card" id="flowerTipsCard">
+      <div class="card tips-card tips-collapsed" id="flowerTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm hoa tươi</span>
           <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('flowerTipsCard')">📖 Xem hết</button>
-            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Thu gọn ▴</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Mở mẹo ▾</button>
           </span>
         </h2>
         <div class="tip-tabs">
@@ -2331,43 +2341,60 @@
 
       <div class="card">
         <h2>
-          <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Hoa Tươi</span>
-          <span class="pill ok" id="flCostPill">25 m² · Chuẩn đẹp</span>
+          <span>🎯 Tra nhanh theo DỊP KHÁCH ĐẶT (tránh dính hoa kỵ 1 sao)</span>
+          <span class="pill gold">Đạt 5★ khách bo +10% · Dính 1 cành kỵ = 1★ bỏ về</span>
         </h2>
-        <div class="mp-subhd">
-          <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="flMultLbl">×1,10</b></span>
-          <button class="mp-clear-btn" onclick="clearSpotFeats('flower')">✕ Bỏ chọn</button>
+        <div class="toolbar">
+          <select id="flOccSel" class="occ-select" onchange="renderFlowerOcc()"></select>
+          <span id="flOccTones" class="sub-note" style="margin-bottom:0"></span>
         </div>
-        <div class="mart-chips" id="flFeatChips"></div>
-        <div class="mp-setup-grid g2">
-          <label class="area-box" title="Diện tích mặt bằng tiệm hoa trong game: 10–100 m²">
-            <span>📐 Diện tích:</span>
-            <input type="number" id="flArea" min="10" max="100" step="1" value="25" oninput="renderFlowerCost()"
-              onchange="renderFlowerCost(true)" />
-            <span>m²</span>
-            <small>10–100 m²</small>
-          </label>
-          <select id="flCity" onchange="renderFlowerCost()">
-            <optgroup label="Thành phố lớn">
-              <option value="1:hn">Hà Nội</option>
-              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
-            </optgroup>
-            <optgroup label="Đô thị">
-              <option value="2:dn">Đà Nẵng</option>
-              <option value="2:hp">Hải Phòng</option>
-              <option value="2:ct">Cần Thơ</option>
-              <option value="2:qn">Quảng Ninh</option>
-              <option value="2:bn">Bắc Ninh</option>
-              <option value="2:hue">Huế</option>
-              <option value="2:kh">Khánh Hoà</option>
-              <option value="2:dnai">Đồng Nai</option>
-            </optgroup>
-            <optgroup label="24 tỉnh còn lại">
-              <option value="3:tinh">Tỉnh khác</option>
-            </optgroup>
-          </select>
+        <div id="flOccDetail"></div>
+      </div>
+
+      <div class="card box-collapsed" id="flCostCard">
+        <h2>
+          <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Hoa Tươi</span>
+          <span class="hd-acts">
+            <span class="pill ok" id="flCostPill">25 m² · Chuẩn đẹp</span>
+            <button class="btn js-box-col" onclick="toggleBoxCollapse('flCostCard')">Mở tính ▾</button>
+          </span>
+        </h2>
+        <div class="box-body">
+          <div class="mp-subhd">
+            <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="flMultLbl">×1,10</b></span>
+            <button class="mp-clear-btn" onclick="clearSpotFeats('flower')">✕ Bỏ chọn</button>
+          </div>
+          <div class="mart-chips" id="flFeatChips"></div>
+          <div class="mp-setup-grid g2">
+            <label class="area-box" title="Diện tích mặt bằng tiệm hoa trong game: 10–100 m²">
+              <span>📐 Diện tích:</span>
+              <input type="number" id="flArea" min="10" max="100" step="1" value="25" oninput="renderFlowerCost()"
+                onchange="renderFlowerCost(true)" />
+              <span>m²</span>
+              <small>10–100 m²</small>
+            </label>
+            <select id="flCity" onchange="renderFlowerCost()">
+              <optgroup label="Thành phố lớn">
+                <option value="1:hn">Hà Nội</option>
+                <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+              </optgroup>
+              <optgroup label="Đô thị">
+                <option value="2:dn">Đà Nẵng</option>
+                <option value="2:hp">Hải Phòng</option>
+                <option value="2:ct">Cần Thơ</option>
+                <option value="2:qn">Quảng Ninh</option>
+                <option value="2:bn">Bắc Ninh</option>
+                <option value="2:hue">Huế</option>
+                <option value="2:kh">Khánh Hoà</option>
+                <option value="2:dnai">Đồng Nai</option>
+              </optgroup>
+              <optgroup label="24 tỉnh còn lại">
+                <option value="3:tinh">Tỉnh khác</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fp-stats" id="flCostOut"></div>
         </div>
-        <div class="fp-stats" id="flCostOut"></div>
       </div>
 
       <div class="card">
@@ -2405,7 +2432,7 @@
 
     <!-- ================= TAB 3: TIỆM LAN & CÂY CẢNH ================= -->
     <section id="tab-orchid" class="tab-pane">
-      <div class="card" id="orchidTipsCard">
+      <div class="card tips-card" id="orchidTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm lan, cây cảnh & Hoa lụa</span>
           <span class="hd-acts">
@@ -2522,45 +2549,50 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card box-collapsed" id="orCostCard">
         <h2>
           <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Lan</span>
-          <span class="pill ok" id="orCostPill">90 m² · Điểm vàng</span>
+          <span class="hd-acts">
+            <span class="pill ok" id="orCostPill">90 m² · Điểm vàng</span>
+            <button class="btn js-box-col" onclick="toggleBoxCollapse('orCostCard')">Mở tính ▾</button>
+          </span>
         </h2>
-        <div class="mp-subhd">
-          <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="orMultLbl">×2,07</b></span>
-          <button class="mp-clear-btn" onclick="clearSpotFeats('orchid')">✕ Bỏ chọn</button>
+        <div class="box-body">
+          <div class="mp-subhd">
+            <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="orMultLbl">×2,07</b></span>
+            <button class="mp-clear-btn" onclick="clearSpotFeats('orchid')">✕ Bỏ chọn</button>
+          </div>
+          <div class="mart-chips" id="orFeatChips"></div>
+          <div class="mp-setup-grid g2">
+            <label class="area-box" title="Diện tích mặt bằng tiệm lan trong game: 10–100 m²">
+              <span>📐 Diện tích:</span>
+              <input type="number" id="orArea" min="10" max="100" step="1" value="90" oninput="renderOrchidCost()"
+                onchange="renderOrchidCost(true)" />
+              <span>m²</span>
+              <small>10–100 m²</small>
+            </label>
+            <select id="orCity" onchange="renderOrchidCost()">
+              <optgroup label="Thành phố lớn">
+                <option value="1:hn">Hà Nội</option>
+                <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+              </optgroup>
+              <optgroup label="Đô thị">
+                <option value="2:dn">Đà Nẵng</option>
+                <option value="2:hp">Hải Phòng</option>
+                <option value="2:ct">Cần Thơ</option>
+                <option value="2:qn">Quảng Ninh</option>
+                <option value="2:bn">Bắc Ninh</option>
+                <option value="2:hue">Huế</option>
+                <option value="2:kh">Khánh Hoà</option>
+                <option value="2:dnai">Đồng Nai</option>
+              </optgroup>
+              <optgroup label="24 tỉnh còn lại">
+                <option value="3:tinh">Tỉnh khác</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fp-stats" id="orCostOut"></div>
         </div>
-        <div class="mart-chips" id="orFeatChips"></div>
-        <div class="mp-setup-grid g2">
-          <label class="area-box" title="Diện tích mặt bằng tiệm lan trong game: 10–100 m²">
-            <span>📐 Diện tích:</span>
-            <input type="number" id="orArea" min="10" max="100" step="1" value="90" oninput="renderOrchidCost()"
-              onchange="renderOrchidCost(true)" />
-            <span>m²</span>
-            <small>10–100 m²</small>
-          </label>
-          <select id="orCity" onchange="renderOrchidCost()">
-            <optgroup label="Thành phố lớn">
-              <option value="1:hn">Hà Nội</option>
-              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
-            </optgroup>
-            <optgroup label="Đô thị">
-              <option value="2:dn">Đà Nẵng</option>
-              <option value="2:hp">Hải Phòng</option>
-              <option value="2:ct">Cần Thơ</option>
-              <option value="2:qn">Quảng Ninh</option>
-              <option value="2:bn">Bắc Ninh</option>
-              <option value="2:hue">Huế</option>
-              <option value="2:kh">Khánh Hoà</option>
-              <option value="2:dnai">Đồng Nai</option>
-            </optgroup>
-            <optgroup label="24 tỉnh còn lại">
-              <option value="3:tinh">Tỉnh khác</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="fp-stats" id="orCostOut"></div>
       </div>
 
       <div class="card">
@@ -2589,7 +2621,7 @@
 
     <!-- ================= TAB 4: SIÊU THỊ ================= -->
     <section id="tab-mart" class="tab-pane">
-      <div class="card tips-collapsed" id="martTipsCard">
+      <div class="card tips-card tips-collapsed" id="martTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
           <span class="hd-acts">
@@ -2884,65 +2916,12 @@
 
     <!-- ================= TAB 5: KHÁCH SẠN ================= -->
     <section id="tab-hotel" class="tab-pane">
-      <div class="card">
-        <h2>
-          <span>🧮 Kiểm tra nhanh Lô đất, Số phòng &amp; Nhân sự Khách sạn</span>
-          <span class="pill ok" id="htRoomPill">20 phòng · Điểm vàng</span>
-        </h2>
-        <div class="mp-subhd">
-          <span>📍 Đặc điểm lô đất <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="htMultLbl">×2,10</b></span>
-          <button class="mp-clear-btn" onclick="clearSpotFeats('hotel')">✕ Bỏ chọn</button>
-        </div>
-        <div class="mart-chips" id="htFeatChips"></div>
-        <div class="mp-setup-grid g4">
-          <label class="area-box" title="Diện tích lô đất xây khách sạn trong game: 15–100 m² (Mini/Cao cấp từ 36 m²)">
-            <span>📐 Diện tích đất:</span>
-            <input type="number" id="htArea" min="15" max="100" step="1" value="74" oninput="renderHotelCalc()"
-              onchange="renderHotelCalc(true)" />
-            <span>m²</span>
-            <small id="htFloorHint">4 phòng/tầng</small>
-          </label>
-          <select id="htCity" onchange="renderHotelCalc()">
-            <optgroup label="Thành phố lớn">
-              <option value="1:hn">Hà Nội</option>
-              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
-            </optgroup>
-            <optgroup label="Đô thị">
-              <option value="2:dn">Đà Nẵng</option>
-              <option value="2:hp">Hải Phòng</option>
-              <option value="2:ct">Cần Thơ</option>
-              <option value="2:qn">Quảng Ninh</option>
-              <option value="2:bn">Bắc Ninh</option>
-              <option value="2:hue">Huế</option>
-              <option value="2:kh">Khánh Hoà</option>
-              <option value="2:dnai">Đồng Nai</option>
-            </optgroup>
-            <optgroup label="24 tỉnh còn lại">
-              <option value="3:tinh">Tỉnh khác</option>
-            </optgroup>
-          </select>
-          <select id="htGrade" onchange="renderHotelCalc()">
-            <option value="nghi">Mẫu: Nhà nghỉ (không thang máy)</option>
-            <option value="mini_thuong">Mẫu: Mini Thường</option>
-            <option value="mini" selected>Mẫu: Mini Hiện đại (lời nhất)</option>
-            <option value="cao">Mẫu: Cao cấp (Tân cổ điển)</option>
-          </select>
-          <select id="htPark" onchange="renderHotelCalc()" title="Chỗ đỗ ô tô làm ngay lúc xây">
-            <option value="0">🚗 0 chỗ ô tô (chỉ xe máy)</option>
-            <option value="2" selected>🚗 2 chỗ ô tô</option>
-            <option value="4">🚗 4 chỗ ô tô</option>
-            <option value="6">🚗 6 chỗ ô tô</option>
-          </select>
-        </div>
-        <div id="htOutput"></div>
-      </div>
-
-      <div class="card" id="hotelTipsCard">
+      <div class="card tips-card tips-collapsed" id="hotelTipsCard">
         <h2>
           <span>📚 Cẩm nang Mẹo, Bẫy cần tránh &amp; Cơ chế Khách sạn</span>
           <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('hotelTipsCard')">📖 Xem hết</button>
-            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('hotelTipsCard')">Thu gọn ▴</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('hotelTipsCard')">Mở mẹo ▾</button>
           </span>
         </h2>
         <div class="tip-tabs">
@@ -3108,6 +3087,59 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🧮 Kiểm tra nhanh Lô đất, Số phòng &amp; Nhân sự Khách sạn</span>
+          <span class="pill ok" id="htRoomPill">20 phòng · Điểm vàng</span>
+        </h2>
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm lô đất <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="htMultLbl">×2,10</b></span>
+          <button class="mp-clear-btn" onclick="clearSpotFeats('hotel')">✕ Bỏ chọn</button>
+        </div>
+        <div class="mart-chips" id="htFeatChips"></div>
+        <div class="mp-setup-grid g4">
+          <label class="area-box" title="Diện tích lô đất xây khách sạn trong game: 15–100 m² (Mini/Cao cấp từ 36 m²)">
+            <span>📐 Diện tích đất:</span>
+            <input type="number" id="htArea" min="15" max="100" step="1" value="74" oninput="renderHotelCalc()"
+              onchange="renderHotelCalc(true)" />
+            <span>m²</span>
+            <small id="htFloorHint">4 phòng/tầng</small>
+          </label>
+          <select id="htCity" onchange="renderHotelCalc()">
+            <optgroup label="Thành phố lớn">
+              <option value="1:hn">Hà Nội</option>
+              <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+            </optgroup>
+            <optgroup label="Đô thị">
+              <option value="2:dn">Đà Nẵng</option>
+              <option value="2:hp">Hải Phòng</option>
+              <option value="2:ct">Cần Thơ</option>
+              <option value="2:qn">Quảng Ninh</option>
+              <option value="2:bn">Bắc Ninh</option>
+              <option value="2:hue">Huế</option>
+              <option value="2:kh">Khánh Hoà</option>
+              <option value="2:dnai">Đồng Nai</option>
+            </optgroup>
+            <optgroup label="24 tỉnh còn lại">
+              <option value="3:tinh">Tỉnh khác</option>
+            </optgroup>
+          </select>
+          <select id="htGrade" onchange="renderHotelCalc()">
+            <option value="nghi">Mẫu: Nhà nghỉ (không thang máy)</option>
+            <option value="mini_thuong">Mẫu: Mini Thường</option>
+            <option value="mini" selected>Mẫu: Mini Hiện đại (lời nhất)</option>
+            <option value="cao">Mẫu: Cao cấp (Tân cổ điển)</option>
+          </select>
+          <select id="htPark" onchange="renderHotelCalc()" title="Chỗ đỗ ô tô làm ngay lúc xây">
+            <option value="0">🚗 0 chỗ ô tô (chỉ xe máy)</option>
+            <option value="2" selected>🚗 2 chỗ ô tô</option>
+            <option value="4">🚗 4 chỗ ô tô</option>
+            <option value="6">🚗 6 chỗ ô tô</option>
+          </select>
+        </div>
+        <div id="htOutput"></div>
       </div>
     </section>
   </div>
@@ -3280,6 +3312,13 @@
       const colBtn = card.querySelector && card.querySelector(".js-tips-col");
       const col = card.classList.toggle("tips-collapsed");
       if (colBtn) colBtn.textContent = col ? "Mở mẹo ▾" : "Thu gọn ▴";
+    }
+    function toggleBoxCollapse(cid) {
+      const card = $(cid);
+      if (!card) return;
+      const colBtn = card.querySelector && card.querySelector(".js-box-col");
+      const col = card.classList.toggle("box-collapsed");
+      if (colBtn) colBtn.textContent = col ? "Mở tính ▾" : "Thu gọn ▴";
     }
 
     // Lazy tab initialization (renders non-active tabs only when first opened)
