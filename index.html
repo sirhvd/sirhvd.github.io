@@ -909,6 +909,10 @@
       grid-template-columns: auto 1fr 1fr 1fr;
     }
 
+    .mp-setup-grid.g2 {
+      grid-template-columns: auto 1fr;
+    }
+
     .mp-setup-grid select {
       min-width: 0;
       width: 100%;
@@ -1840,6 +1844,10 @@
         min-height: 36px;
       }
 
+      .mp-setup-grid.g2 select {
+        grid-column: 1 / -1;
+      }
+
       #skuGroup,
       #skuSort {
         flex: 1 1 calc(50% - 4px);
@@ -2208,13 +2216,18 @@
                 </li>
                 <li><b>Tích xanh (20.000 follow):</b> Tăng +10% khách, gọi KOL nhanh hơn.</li>
                 <li><b>Đơn cưới (80 tiếng vang):</b> Mở đơn cưới lớn; có xe sang cho thuê kiếm thêm <b>1,5
-                    triệu/chuyến</b>.</li>
-                <li><b>Lên Công ty (mở ở Hành chính công):</b> Mở <b>Đơn hoa Doanh nghiệp</b> (xuất VAT, giá <b>×1,3</b>
-                  so với khách lẻ).</li>
+                    triệu/chuyến</b> <i>(nếu bạn chơi nghề khác hoặc đã đổi tiệm chính, chỉ cần đang mở 1 tiệm hoa thuê
+                    vẫn nhận được đơn cưới)</i>. <b>Mẹo dời tiệm không bị phạt:</b> Khi đang có đơn cưới chưa giao,
+                  muốn đóng tiệm hoa cũ thì <b>mở trước 1 tiệm hoa mới rồi hãy đóng</b> — sáng mai đơn cưới tự chuyển
+                  sang tiệm mới <i>(nếu đóng hết không còn tiệm hoa nào sẽ bị huỷ đơn, phải trả lại cọc và đền thêm bằng
+                    tiền cọc)</i>.</li>
+                <li><b>Lên Công ty:</b> Mở <b>Đơn hoa Doanh nghiệp</b> (xuất VAT, giá <b>×1,3</b> so với khách lẻ) và
+                  <b>Hợp đồng trọn gói</b> — xem mẹo chi tiết ở khung Công ty bên dưới.
+                </li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>👷 Nhân viên, Quản lý chi nhánh &amp; Thời vụ</strong>
+              <strong>👷 Nhân viên, Quản lý, Trợ lý &amp; Thời vụ</strong>
               <ul class="tip-list">
                 <li><b>Nhân viên gói hoa (tiệm chính):</b> Ưu tiên <b>Nhanh nhẹn</b> (gói nhanh hơn 25%, lương +10%),
                   <b>Cẩn thận</b> (gói đều tay, dễ 5★) hoặc <b>Vui vẻ</b> (khách chịu chờ lâu hơn). Tránh tật <b>Hay
@@ -2223,7 +2236,33 @@
                 <li><b>Quản lý chi nhánh (từ tiệm thứ 2):</b> Nên tuyển <b>Chu đáo</b> (+7% khách &amp; +25% khách chịu
                   chờ, lương +10%), <b>Tính toán</b> (+3% tiền lời) hoặc <b>Thật thà</b> (không tự nghỉ). <b>Tránh tuyệt
                     đối: Tay hòm</b> (lấy trộm <b>8% doanh thu</b>).</li>
+                <li><b>Trợ lý &amp; Phân phối kho:</b> Khi có kho thuê, bật <b>Phân phối kho</b> cho trợ lý để cô tự chở
+                  hoa từ kho về đỡ mua mới; mỗi tối mở <b>file tồn kho</b> trợ lý gửi qua Mét để xem nhanh món đã hết /
+                  sắp hết / mai hết hạn tô màu sẵn.</li>
                 <li><b>Thuê thời vụ:</b> Tối đa <b>2 người/tiệm</b>, tối đa <b>7 ngày</b>, lương ×1,5 (4% bùng ca).</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>🏢 Mẹo Lên Công ty, Hợp đồng trọn gói, Kế toán &amp; Cổ đông</strong>
+              <ul class="tip-list">
+                <li><b>Chỉ đưa tiệm cần đơn DN vào Công ty:</b> Tiệm chỉ bán khách lẻ (như Siêu thị, Khách sạn…) cứ để ở
+                  <b>Hộ kinh doanh</b> cho nhẹ thuế; chỉ đưa tiệm <b>Hoa / Lan / Bánh kem / May</b> vào Công ty
+                  <i>(quầy 1 Hành chính công › Đổi bên một tiệm — đổi xong rất lâu mới đổi lại được)</i>.
+                </li>
+                <li><b>Săn Hợp đồng trọn gói &amp; +12% khách DN:</b> Đưa <b>từ 2 loại tiệm trở lên</b> trong 4 loại
+                  <i>(Hoa, Lan, Bánh kem, May)</i> vào Công ty và <b>khai đủ, nộp đủ thuế</b> → hồ sơ đẹp kéo thêm tới
+                  <b>+12% khách doanh nghiệp</b> và mở lời mời <i>Hợp đồng trọn gói</i> <i>(nhớ chừa sẵn tiền nhập hàng
+                    vì làm trước, cuối tháng mới chốt tiền về tài khoản công ty)</i>.
+                </li>
+                <li><b>Mẹo cứu lỗi thuế &amp; Kế toán riêng:</b> Lỡ khai bớt doanh thu khách lẻ thì bấm <b>Khai bổ
+                    sung</b> <i>trước khi thuế báo kiểm tra</i> để <b>khỏi bị phạt</b> (chỉ đóng phần thiếu). Nên rủ
+                  người quen làm <b>Kế toán riêng</b> <i>(hay gặp ở Hành chính công; tuyển ngoài nhớ bấm Hỏi chỗ làm
+                    cũ)</i> để bớt thuế đúng luật, tự gửi báo cáo quý cho cổ đông và <b>Soi sổ</b> quán nhượng quyền
+                  giấu doanh thu.</li>
+                <li><b>Né bẫy Cổ đông &amp; Nhượng quyền:</b> Có cổ đông nhớ gửi báo cáo quý đúng hẹn, chia cổ tức đều
+                  và bấm <b>Hoàn tạm ứng</b> ở app <i>FBB Mobile</i> <i>(tránh tiêu tiền công ty như tiền túi hay khai
+                    khống kẻo bị đòi kiểm toán / rút vốn)</i>. Quán nhượng quyền nhớ bấm <b>Kèm nghề</b> để khách khỏi
+                  chê ngược về tiệm mình.</li>
               </ul>
             </div>
           </div>
@@ -2295,7 +2334,12 @@
           <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Hoa Tươi</span>
           <span class="pill ok" id="flCostPill">25 m² · Chuẩn đẹp</span>
         </h2>
-        <div class="mp-setup-grid g4">
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="flMultLbl">×1,10</b></span>
+          <button class="mp-clear-btn" onclick="clearSpotFeats('flower')">✕ Bỏ chọn</button>
+        </div>
+        <div class="mart-chips" id="flFeatChips"></div>
+        <div class="mp-setup-grid g2">
           <label class="area-box" title="Diện tích mặt bằng tiệm hoa trong game: 10–100 m²">
             <span>📐 Diện tích:</span>
             <input type="number" id="flArea" min="10" max="100" step="1" value="25" oninput="renderFlowerCost()"
@@ -2321,20 +2365,6 @@
             <optgroup label="24 tỉnh còn lại">
               <option value="3:tinh">Tỉnh khác</option>
             </optgroup>
-          </select>
-          <select id="flRoad" onchange="renderFlowerCost()">
-            <option value="1" selected>Đường thường (×1,0)</option>
-            <option value="1.5">Mặt tiền (×1,5)</option>
-            <option value="2.025">Mặt tiền + Ngã tư (×2,03)</option>
-            <option value="1.4">Phố đi bộ (×1,4)</option>
-            <option value="0.7">Trong hẻm (×0,7)</option>
-          </select>
-          <select id="flSpot" onchange="renderFlowerCost()">
-            <option value="1.1" selected>Gần bệnh viện (×1,1)</option>
-            <option value="1.15">Gần chợ (×1,15)</option>
-            <option value="1">Gần chùa / Dân cư (×1,0)</option>
-            <option value="1.2">Khu văn phòng (×1,2)</option>
-            <option value="1.15">Có chỗ đậu xe (×1,15)</option>
           </select>
         </div>
         <div class="fp-stats" id="flCostOut"></div>
@@ -2399,8 +2429,11 @@
                 <li><b>Vị trí ngon nhất:</b> Văn phòng, mặt tiền, có chỗ đậu xe (đông và chịu chi nhất).</li>
                 <li><b>Diện tích lãi nhất — 90 m²:</b> Chạm trần cả lượng khách, <b>36 chỗ kệ</b> lẫn <b>18 đơn chờ</b>
                   (tháng Chạp lên <b>24 đơn</b>). Thuê 95–100 m² chỉ thêm kho. Vốn nhỏ chọn 45–60 m².</li>
-                <li><b>Lên Công ty (mở ở Hành chính công):</b> Mở <b>hợp đồng Lan / Thuê cây văn phòng</b> (tối đa 6 hợp
-                  đồng) và <b>Lan Tết Doanh nghiệp</b> (xuất VAT).</li>
+                <li><b>Lên Công ty (Hành chính công):</b> Mở <b>hợp đồng Lan / Thuê cây văn phòng</b> (tối đa 6 hợp
+                  đồng) và <b>Lan Tết Doanh nghiệp</b> (xuất VAT). Ghép tiệm Lan chung Công ty với ít nhất 1 tiệm
+                  <b>Hoa / Bánh kem / May</b> và giữ hồ sơ thuế sạch để kéo thêm tới <b>+12% khách doanh nghiệp</b> và
+                  mở thêm <b>Hợp đồng trọn gói</b>.
+                </li>
               </ul>
             </div>
             <div class="tip-card">
@@ -2452,8 +2485,9 @@
             <div class="tip-card">
               <strong>🚛 Vựa lan Đà Lạt &amp; Canh nở trên xe</strong>
               <ul class="tip-list">
-                <li><b>Lấy số chú Tám chủ vựa:</b> Đi Đà Lạt gặp 1 lần lấy số → từ đó gọi đặt giá vựa từ xa, rẻ hơn hẳn
-                  Gian lan chợ hoa.</li>
+                <li><b>Lấy số chú Tám chủ vựa:</b> Đi Đà Lạt gặp 1 lần lấy số → từ đó buổi tối bấm thẳng <b>Nhập
+                    hàng</b> ngay trên thẻ tiệm lan <i>(hoặc gọi trong Danh bạ)</i> để đặt giá vựa từ xa, rẻ hơn hẳn
+                  Gian lan chợ hoa; có trợ lý có thể duyệt nhanh bảng kế hoạch nhập lan buổi tối.</li>
                 <li><b>Canh độ nở:</b> Lan vẫn tiếp tục nở trên xe chở về → chọn cây còn nụ vừa đủ để về tới tiệm nở đẹp
                   <b>70–95%</b>.
                 </li>
@@ -2493,7 +2527,12 @@
           <span>🧮 Dự tính Tiền Thuê / Mua &amp; Setup Tiệm Lan</span>
           <span class="pill ok" id="orCostPill">90 m² · Điểm vàng</span>
         </h2>
-        <div class="mp-setup-grid g4">
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="orMultLbl">×2,07</b></span>
+          <button class="mp-clear-btn" onclick="clearSpotFeats('orchid')">✕ Bỏ chọn</button>
+        </div>
+        <div class="mart-chips" id="orFeatChips"></div>
+        <div class="mp-setup-grid g2">
           <label class="area-box" title="Diện tích mặt bằng tiệm lan trong game: 10–100 m²">
             <span>📐 Diện tích:</span>
             <input type="number" id="orArea" min="10" max="100" step="1" value="90" oninput="renderOrchidCost()"
@@ -2519,20 +2558,6 @@
             <optgroup label="24 tỉnh còn lại">
               <option value="3:tinh">Tỉnh khác</option>
             </optgroup>
-          </select>
-          <select id="orRoad" onchange="renderOrchidCost()">
-            <option value="1.725" selected>Mặt tiền + Chỗ đậu xe (×1,73)</option>
-            <option value="1.5">Mặt tiền (×1,5)</option>
-            <option value="2.025">Mặt tiền + Ngã tư (×2,03)</option>
-            <option value="1">Đường thường (×1,0)</option>
-            <option value="0.7">Trong hẻm (×0,7)</option>
-          </select>
-          <select id="orSpot" onchange="renderOrchidCost()">
-            <option value="1.2" selected>Khu văn phòng (×1,2)</option>
-            <option value="1">Khu dân cư (×1,0)</option>
-            <option value="1.15">Gần chợ (×1,15)</option>
-            <option value="1.4">Phố đi bộ (×1,4)</option>
-            <option value="1.05">Gần trường (×1,05)</option>
           </select>
         </div>
         <div class="fp-stats" id="orCostOut"></div>
@@ -2864,6 +2889,11 @@
           <span>🧮 Kiểm tra nhanh Lô đất, Số phòng &amp; Nhân sự Khách sạn</span>
           <span class="pill ok" id="htRoomPill">20 phòng · Điểm vàng</span>
         </h2>
+        <div class="mp-subhd">
+          <span>📍 Đặc điểm lô đất <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="htMultLbl">×2,10</b></span>
+          <button class="mp-clear-btn" onclick="clearSpotFeats('hotel')">✕ Bỏ chọn</button>
+        </div>
+        <div class="mart-chips" id="htFeatChips"></div>
         <div class="mp-setup-grid g4">
           <label class="area-box" title="Diện tích lô đất xây khách sạn trong game: 15–100 m² (Mini/Cao cấp từ 36 m²)">
             <span>📐 Diện tích đất:</span>
@@ -2897,23 +2927,11 @@
             <option value="mini" selected>Mẫu: Mini Hiện đại (lời nhất)</option>
             <option value="cao">Mẫu: Cao cấp (Tân cổ điển)</option>
           </select>
-          <select id="htZone" onchange="renderHotelCalc()">
-            <option value="du_lich" selected>Khu: Phố đi bộ / Du lịch (đông nhất)</option>
-            <option value="van_phong">Khu: Văn phòng (Doanh nhân ×2,5)</option>
-            <option value="benh_vien">Khu: Gần bệnh viện (Nuôi bệnh ×4)</option>
-            <option value="gan_chua">Khu: Gần chùa (Hành hương ×4)</option>
-            <option value="gan_cho">Khu: Gần chợ / Ngã tư (Tài xế ×2,5)</option>
-            <option value="dan_cu">Khu: Dân cư / Trường học</option>
-            <option value="hem">Vị trí: Trong hẻm</option>
-          </select>
-        </div>
-        <div class="toolbar" style="margin-bottom:8px">
-          <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:700">🚗 Chỗ đỗ ô tô (làm ngay lúc xây):</span>
-          <select id="htPark" onchange="renderHotelCalc()" style="min-width:170px">
-            <option value="0">0 chỗ (chỉ xe máy)</option>
-            <option value="2" selected>2 chỗ ô tô</option>
-            <option value="4">4 chỗ ô tô</option>
-            <option value="6">6 chỗ ô tô</option>
+          <select id="htPark" onchange="renderHotelCalc()" title="Chỗ đỗ ô tô làm ngay lúc xây">
+            <option value="0">🚗 0 chỗ ô tô (chỉ xe máy)</option>
+            <option value="2" selected>🚗 2 chỗ ô tô</option>
+            <option value="4">🚗 4 chỗ ô tô</option>
+            <option value="6">🚗 6 chỗ ô tô</option>
           </select>
         </div>
         <div id="htOutput"></div>
@@ -3066,7 +3084,9 @@
               <strong>🥤 Minibar &amp; Chủ đứng quầy</strong>
               <ul class="tip-list">
                 <li><b>Minibar:</b> Nước suối miễn phí (0đ), chỉ <b>nước ngọt lon</b> mới lãi (vốn 9k, bán <b>15k</b>).
-                  Nhớ gọi thùng trước khi cạn kho đỡ mua lẻ.</li>
+                  <b>Mẹo:</b> kiểm kho và <b>nhập sẵn thùng nước ngay buổi tối</b> <i>(trong bảng quản lý buổi tối)</i>
+                  để không bao giờ cạn nước ngọt giữa ca ban ngày.
+                </li>
                 <li><b>Chủ đứng quầy:</b> Có thể bớt giá nhẹ chốt khách hỏi giá (lễ tân luôn giữ cứng giá niêm yết).
                 </li>
               </ul>
@@ -3150,6 +3170,67 @@
       khu_tro: 0.95, khu_van_phong: 1.2, gan_benh_vien: 1.1, khu_dan_cu: 1.0,
       gan_chua: 1.0, pho_di_bo: 1.4, cho_dau_xe: 1.15
     };
+    const SPOT_FEATS = [
+      { id: "mat_tien", name: "Mặt tiền", mult: 1.5 },
+      { id: "nga_tu", name: "Ngã tư", mult: 1.35 },
+      { id: "pho_di_bo", name: "Phố đi bộ", mult: 1.4 },
+      { id: "cho_dau_xe", name: "Chỗ đậu xe", mult: 1.15 },
+      { id: "gan_benh_vien", name: "Gần bệnh viện", mult: 1.1 },
+      { id: "gan_cho", name: "Gần chợ", mult: 1.15 },
+      { id: "gan_chua", name: "Gần chùa", mult: 1.0 },
+      { id: "khu_van_phong", name: "Khu văn phòng", mult: 1.2 },
+      { id: "khu_dan_cu", name: "Khu dân cư", mult: 1.0 },
+      { id: "gan_truong", name: "Gần trường", mult: 1.05 },
+      { id: "khu_tro", name: "Khu trọ", mult: 0.95 },
+      { id: "hem", name: "Trong hẻm", mult: 0.7, neg: true }
+    ];
+    const spotFeatsState = {
+      flower: ["gan_benh_vien"],
+      orchid: ["mat_tien", "cho_dau_xe", "khu_van_phong"],
+      hotel: ["mat_tien", "pho_di_bo"]
+    };
+    const HEM_CONFLICT = new Set(["mat_tien", "nga_tu", "pho_di_bo", "cho_dau_xe"]);
+    function toggleSpotFeat(tab, fid) {
+      const list = spotFeatsState[tab];
+      if (!list) return;
+      const idx = list.indexOf(fid);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        if (fid === "hem") {
+          for (let i = list.length - 1; i >= 0; i--) if (HEM_CONFLICT.has(list[i])) list.splice(i, 1);
+        } else if (HEM_CONFLICT.has(fid)) {
+          const hi = list.indexOf("hem");
+          if (hi >= 0) list.splice(hi, 1);
+        }
+        list.push(fid);
+      }
+      if (tab === "flower") renderFlowerCost();
+      else if (tab === "orchid") renderOrchidCost();
+      else if (tab === "hotel") renderHotelCalc();
+    }
+    function clearSpotFeats(tab) {
+      if (!spotFeatsState[tab]) return;
+      spotFeatsState[tab] = [];
+      if (tab === "flower") renderFlowerCost();
+      else if (tab === "orchid") renderOrchidCost();
+      else if (tab === "hotel") renderHotelCalc();
+    }
+    function renderSpotChips(tab, elId, multId) {
+      const list = spotFeatsState[tab] || [];
+      const fm = list.reduce((a, fid) => a * (FEAT_RENT_MULT[fid] || 1), 1);
+      const box = $(elId);
+      if (box) {
+        box.innerHTML = SPOT_FEATS.map(f => {
+          const on = list.includes(f.id);
+          const mTxt = f.mult === 1 ? "" : ` (×${String(f.mult).replace(".", ",")})`;
+          return `<button class="m-chip${f.neg ? " neg" : ""}${on ? " active" : ""}" onclick="toggleSpotFeat('${tab}','${f.id}')">${f.name}${mTxt}</button>`;
+        }).join("");
+      }
+      const mEl = $(multId);
+      if (mEl) mEl.textContent = `×${fm.toFixed(2).replace(/\.?0+$/, "").replace(".", ",") || "1"}`;
+      return fm;
+    }
     const calcWeeklyRent = (area, featMult, city) => Math.max(200000, roundTo(area * 40000 * featMult * (CITY_COST[city] || CITY_COST[2]).rent, 50000));
     const calcLandPrice = (area, featMult, city) => Math.max(10e6, roundTo(area * (CITY_COST[city] || CITY_COST[2]).land * featMult, 10e6));
     function calcMartRentMonth(area, featMult, city) {
@@ -3809,7 +3890,7 @@
       const area = Math.max(10, Math.min(100, Math.round(+($("flArea").value) || 25)));
       if (clampEl && $("flArea")) $("flArea").value = String(area);
       const city = parseInt($("flCity").value, 10) || 2;
-      const fm = (+($("flRoad").value) || 1) * (+($("flSpot").value) || 1);
+      const fm = renderSpotChips("flower", "flFeatChips", "flMultLbl");
       const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
       const land = calcLandPrice(area, fm, city);
       const buyoutLo = roundTo(land * 0.8, 10e6), buyoutHi = roundTo(land * 0.9, 10e6);
@@ -3835,7 +3916,7 @@
       const area = Math.max(10, Math.min(100, Math.round(+($("orArea").value) || 90)));
       if (clampEl && $("orArea")) $("orArea").value = String(area);
       const city = parseInt($("orCity").value, 10) || 2;
-      const fm = (+($("orRoad").value) || 1) * (+($("orSpot").value) || 1);
+      const fm = renderSpotChips("orchid", "orFeatChips", "orMultLbl");
       const wk = calcWeeklyRent(area, fm, city), mo = roundTo(wk * 4.33, 100000);
       const land = calcLandPrice(area, fm, city);
       const buyoutLo = roundTo(land * 0.8, 10e6), buyoutHi = roundTo(land * 0.9, 10e6);
@@ -5181,14 +5262,16 @@
       { n: "Hay nhậu", role: "Bảo vệ", eff: "Trừ −0,05★ đánh giá App", w: 0.95, bad: true }
     ];
 
-    const HOTEL_ZONES = {
-      du_lich: "Đông khách nhất game! Mạnh khách Tây, Gia đình, Phượt → rất hợp <b>Mini / Cao cấp</b> (nhớ làm chỗ đỗ ô tô ngay lúc xây).",
-      van_phong: "Khách <b>Doanh nhân &amp; Công tác ×2,5</b> — cực hợp <b>Cao cấp (Tân cổ điển) / Mini Hiện đại</b>, giá cao &amp; dễ lấp phòng ngày thường.",
-      benh_vien: "Khách <b>Nuôi bệnh ×4</b> quanh năm (ở dài 3–10 đêm) → cực hợp <b>Nhà nghỉ / Mini</b> giá mềm, kín phòng rất đều.",
-      gan_chua: "Khách <b>Hành hương ×4</b> (rất đông dịp lễ, rằm, đầu năm) → hợp <b>Nhà nghỉ / Mini</b>.",
-      gan_cho: "Khách <b>Tài xế ×2,5</b> (hay thuê giờ &amp; nghỉ 1 đêm) → hợp <b>Nhà nghỉ</b> (tỉ lệ đặt giờ tới 80%).",
-      dan_cu: "Lưu lượng khách lưu trú thưa nhất (chỉ đông nhẹ dịp Tết/về quê &amp; cặp đôi) → cân nhắc <b>Nhà nghỉ</b> vốn nhẹ thay vì Cao cấp.",
-      hem: "Trong hẻm <b>không có chỗ đỗ ô tô</b> &amp; mặc định hợp <b>Nhà nghỉ</b> — không nên xây mẫu sang hay treo biển Cao cấp!"
+    const HOTEL_FEAT_TIPS = {
+      pho_di_bo: "<b>Phố đi bộ:</b> Đông khách du lịch nhất (Tây, Gia đình, Phượt) → rất hợp <b>Mini / Cao cấp</b>.",
+      khu_van_phong: "<b>Văn phòng:</b> Khách <b>Doanh nhân &amp; Công tác ×2,5</b> → cực hợp <b>Cao cấp / Mini Hiện đại</b>.",
+      gan_benh_vien: "<b>Gần bệnh viện:</b> Khách <b>Nuôi bệnh ×4</b> quanh năm (ở dài 3–10 đêm) → hợp <b>Nhà nghỉ / Mini</b>.",
+      gan_chua: "<b>Gần chùa:</b> Khách <b>Hành hương ×4</b> (đông dịp lễ, rằm, đầu năm) → hợp <b>Nhà nghỉ / Mini</b>.",
+      gan_cho: "<b>Gần chợ:</b> Khách <b>Tài xế ×2,5</b> (thuê giờ &amp; nghỉ 1 đêm) → hợp <b>Nhà nghỉ</b>.",
+      nga_tu: "<b>Ngã tư:</b> Dễ đón khách vãng lai &amp; <b>Tài xế</b> nghỉ nhanh.",
+      khu_dan_cu: "<b>Khu dân cư:</b> Lưu trú ngày thường thưa hơn (chủ yếu cặp đôi &amp; dịp lễ) → cân nhắc <b>Nhà nghỉ</b> vốn nhẹ.",
+      gan_truong: "<b>Gần trường / Khu trọ:</b> Khách chi tiêu vừa phải → hợp <b>Nhà nghỉ / Mini</b> giá mềm.",
+      hem: "<b>Trong hẻm:</b> <b>Không có chỗ đỗ ô tô</b> &amp; mặc định hợp <b>Nhà nghỉ</b> — không nên xây mẫu sang!"
     };
 
     function renderHotelCalc(clampEl) {
@@ -5197,8 +5280,10 @@
       const city = parseInt($("htCity") && $("htCity").value, 10) || 2;
       const model = ($("htGrade") || {}).value || "mini";
       const grade = model === "mini_thuong" ? "mini" : model;
-      const zone = ($("htZone") || {}).value || "du_lich";
-      const parkBays = zone === "hem" ? 0 : Math.max(0, +($("htPark") && $("htPark").value) || 0);
+      const fm = renderSpotChips("hotel", "htFeatChips", "htMultLbl");
+      const hSet = new Set(spotFeatsState.hotel || []);
+      const isHem = hSet.has("hem");
+      const parkBays = isHem ? 0 : Math.max(0, +($("htPark") && $("htPark").value) || 0);
       const perFloor = Math.max(1, Math.min(4, Math.floor((area - 10) / 16)));
       const rooms = perFloor * 5;
 
@@ -5210,7 +5295,7 @@
         mini: { build: 1.0, room: 1.0, inn: false },
         cao: { build: 1.12, room: 1.0, inn: false }
       }[model] || { build: 1.0, room: 1.0, inn: false };
-      const isInn = des.inn || zone === "hem";
+      const isInn = des.inn || isHem;
       const floorM2 = Math.round(area * 7);
       const rawBuild = floorM2 * roundTo(cb.perM2 * des.build, 100000);
       const mep = roundTo(rawBuild * 0.08, 1e6);
@@ -5218,8 +5303,7 @@
       const roomCost = rooms * roundTo(cb.room * des.room, 1e6);
       const parkCost = parkBays * cb.park;
       const buildTotal = roundTo(rawBuild + mep + liftCost + roomCost + parkCost, 10e6);
-      const zoneMult = { du_lich: 1.4, van_phong: 1.2, benh_vien: 1.1, gan_chua: 1.0, gan_cho: 1.15, dan_cu: 1.0, hem: 0.7 }[zone] || 1.0;
-      const landPrice = calcLandPrice(area, zone === "hem" ? 0.7 : 1.5 * zoneMult, city);
+      const landPrice = calcLandPrice(area, fm, city);
       const totalCap = landPrice + buildTotal;
 
       if ($("htFloorHint")) $("htFloorHint").textContent = `${perFloor} phòng/tầng`;
@@ -5249,7 +5333,13 @@
         ? (bp === 0 ? "≤ 6 phòng lễ tân tự dọn + không xếp ca đêm lễ tân tự trực đêm (tiết kiệm tối đa!)." : "Không xếp ca đêm thì lễ tân ca ngày tự trực đêm, không cần thuê Bảo vệ.")
         : (grade === "cao" ? "Cao cấp cần 1 buồng phòng / 5 phòng (lương ×1,15) — nhớ ưu tiên Buồng phòng Nhanh tay!" : "1 buồng phòng / 8 phòng · lễ tân &amp; bảo vệ chia ca ngày/đêm.");
 
-      const warn = (zone === "hem" && grade !== "nghi")
+      const zoneTips = [];
+      for (const fid of ["pho_di_bo", "khu_van_phong", "gan_benh_vien", "gan_chua", "gan_cho", "nga_tu", "khu_dan_cu", "gan_truong", "hem"]) {
+        if (hSet.has(fid) || (fid === "gan_truong" && hSet.has("khu_tro"))) zoneTips.push(HOTEL_FEAT_TIPS[fid]);
+      }
+      const zoneHtml = zoneTips.length ? zoneTips.join("<br/>") : "Đường thường (chưa chọn đặc điểm nổi bật) — ưu tiên lô có <b>Phố đi bộ / Văn phòng / Bệnh viện / Chợ</b> để đông khách hơn.";
+
+      const warn = (isHem && grade !== "nghi")
         ? `<br/><span class="c-red">⚠ <b>Cảnh báo:</b> Lô trong hẻm không nên làm ${grade === "cao" ? "Cao cấp" : "Mini"} vì thiếu chỗ đỗ ô tô và khách chi mạnh ít vào hẻm!</span>`
         : (grade !== "nghi" && area < 36)
           ? `<br/><span class="c-red">⚠ <b>Chưa đủ diện tích:</b> Xây mẫu ${grade === "cao" ? "Cao cấp" : "Mini"} cần lô tối thiểu <b>4×9 m (36 m²)</b>! Dưới 36 m² chỉ xây được Nhà nghỉ.</span>`
@@ -5259,7 +5349,7 @@
         <div class="mb-row"><span class="mb-ico">💰</span><div><b>Dự tính vốn (Đất + Xây):</b> Mua đất <b>~${fmtMoney(landPrice)}</b> · Xây trọn gói <b>~${fmtMoney(buildTotal)}</b>${parkCost ? ` <small class="muted">(gồm ${parkBays} chỗ ô tô ${fmtMoney(parkCost)})</small>` : ""} → <b>Tổng ~${fmtMoney(totalCap)}</b><br/><small class="muted">Mua đất qua môi giới thật thà giảm 8–15% · Xây thêm chỗ đỗ ô tô sau khi xong bị đội giá ×1,5.</small></div></div>
         <div class="mb-row"><span class="mb-ico">🏢</span><div><b>Quy mô (${rooms} phòng · 6 tầng):</b> ${landAdvice}</div></div>
         <div class="mb-row"><span class="mb-ico">👷</span><div><b>Đội hình chuẩn:</b> <b>${lt}</b> Lễ tân · <b>${bp}</b> Buồng phòng · <b>${bv}</b> Bảo vệ<br/><small class="muted">${staffNote}</small></div></div>
-        <div class="mb-row"><span class="mb-ico">📍</span><div><b>Gợi ý khu vực:</b> ${HOTEL_ZONES[zone]}${warn}</div></div>
+        <div class="mb-row"><span class="mb-ico">📍</span><div><b>Gợi ý khu vực:</b> ${zoneHtml}${warn}</div></div>
       </div>`;
     }
 
