@@ -3535,28 +3535,26 @@
       const linePts = lineCount * 2;
       if (lineCount && lineCount === pose.lineSlots.length) goods.push("ro_dang");
 
-      // 5. Focal dominance + Color + Home + Occasion in a single tight pass!
+      // 5. Focal dominance + Color + Home + Occasion (exact 2.2.4 #39058 scoreSilk + #88429 addClash + #39114 familyOf)
       const fBoost = focalSt ? focalSt._pop * 1.3 + 0.15 : 0;
-      let maxOther = 0, sumW = 0, chromCount = 0, allPastel = true;
-      let hasVivHong = false, hasVivDo = false, allTimPas = true, allCamPas = true;
-      const tw = {}, mainTw = {}, toneSlots = {}, seenHome = new Set(), occUniq = new Set();
+      let maxOther = 0, sumAll = 0, sumPas = 0, hasViv = false;
+      const tw = {}, famW = {}, pastelW = {}, vividW = {}, toneSlots = {}, seenHome = new Set(), occUniq = new Set();
       let homePts = 0, stemCost = 0, totalStems = 0, phuNuSlots = 0;
 
       for (let i = 0; i < placed.length; i++) {
         const x = placed[i], st = x.st, t = st.tone;
         stemCost += st.price * x.stems;
         totalStems += x.stems;
-        (toneSlots[t] || (toneSlots[t] = [])).push(x.sl);
         if (x.sl !== "nhan" && st._pop > maxOther) maxOther = st._pop;
-        if (t !== "xanh" && t !== "nau") mainTw[t] = (mainTw[t] || 0) + st._pop * x.stems;
-        if (st._cw) {
-          chromCount++;
+        if (t !== "xanh" && t !== "nau") {
+          (toneSlots[t] || (toneSlots[t] = [])).push(x.sl);
           const w = st._pop * x.stems;
           tw[t] = (tw[t] || 0) + w;
-          sumW += w;
-          if (!st._pas) { allPastel = false; if (t === "tim") allTimPas = false; if (t === "cam") allCamPas = false; }
-          if (t === "hong" && st._viv) hasVivHong = true;
-          if (t === "do" && st._viv) hasVivDo = true;
+          sumAll += w;
+          const fam = (t === "cam" || t === "do") ? (st._pas ? "hong" : "do") : t;
+          famW[fam] = (famW[fam] || 0) + w;
+          if (st._pas) { pastelW[t] = (pastelW[t] || 0) + w; sumPas += w; }
+          if (st._viv) { vividW[t] = (vividW[t] || 0) + w; hasViv = true; }
         }
         if (st._home.has(poseId) && !seenHome.has(st.id)) {
           seenHome.add(st.id);
@@ -3574,47 +3572,77 @@
         else goods.push("nhan_ro");
       }
 
-      const tones = Object.keys(tw);
-      const sortedT = tones.map(t => ({ t, sh: sumW > 0 ? tw[t] / sumW : 0 })).sort((a, b) => b.sh - a.sh);
-      let mainTone = null, mainMax = 0;
-      for (const t in mainTw) { if (mainTw[t] > mainMax) { mainMax = mainTw[t]; mainTone = t; } }
-      const tiedMain = mainMax > 0 ? Object.keys(mainTw).filter(t => Math.abs(mainTw[t] - mainMax) < 1e-9) : [];
-
-      let clashCount = 0, hasHardClash = false, clashPts = 0;
-      if (tones.length >= 2 && sumW > 0) {
-        if (tw.tim && tw.cam && Math.min(tw.tim, tw.cam) / sumW >= 0.15) {
-          clashCount++;
-          const soft = allTimPas || allCamPas;
-          if (!soft) hasHardClash = true;
-          clashPts -= soft ? 5 : 10;
-          bads.push("kỵ màu tím - cam");
-        }
-        if (hasVivHong && hasVivDo && Math.min(tw.hong || 0, tw.do || 0) / sumW >= 0.15) {
-          clashCount++; hasHardClash = true; clashPts -= 10;
-          bads.push("kỵ màu hồng rực - đỏ rực");
-        }
-        if (clashPts < -15) clashPts = -15;
+      const wheelTones = ["hong", "do", "cam", "vang", "tim"].filter(t => toneSlots[t]);
+      const denom = sumAll || 1;
+      const famKeys = Object.keys(famW);
+      let maxFamShare = 0;
+      for (let i = 0; i < famKeys.length; i++) {
+        const sh = famW[famKeys[i]] / denom;
+        if (sh > maxFamShare) maxFamShare = sh;
       }
+      let mainTone = null, mainMax = 0;
+      for (const t in tw) { if (tw[t] > mainMax) { mainMax = tw[t]; mainTone = t; } }
+      const tiedMain = mainMax > 0 ? Object.keys(tw).filter(t => Math.abs(tw[t] - mainMax) < 1e-9) : [];
+
+      const warmOf = t => (t === "cam" ? "do" : t);
+      const clashMap = new Map();
+      const addClash = (a, b, requireVivid) => {
+        if (!tw[a] || !tw[b]) return;
+        const side = x => {
+          const wx = warmOf(x);
+          let w = 0, sh = 0, pw = 0, vw = 0;
+          for (let i = 0; i < wheelTones.length; i++) {
+            const t = wheelTones[i];
+            if (warmOf(t) === wx) {
+              const wt = tw[t] || 0;
+              w += wt; sh += wt / denom; pw += pastelW[t] || 0; vw += vividW[t] || 0;
+            }
+          }
+          const wd = w || 1;
+          return { sh, pas: pw / wd, viv: vw / wd };
+        };
+        const sA = side(a), sB = side(b);
+        if (requireVivid && !(sA.viv > 0.5 && sB.viv > 0.5)) return;
+        let sev = Math.min(sA.sh, sB.sh) >= 0.15 ? 2 : 1;
+        if (sA.pas > 0.5) sev -= 1;
+        if (sB.pas > 0.5) sev -= 1;
+        if (sev <= 0) return;
+        const key = warmOf(a) < warmOf(b) ? `${warmOf(a)}:${warmOf(b)}` : `${warmOf(b)}:${warmOf(a)}`;
+        clashMap.set(key, Boolean(clashMap.get(key)) || sev >= 2);
+      };
+      addClash("tim", "cam", false);
+      addClash("tim", "do", false);
+      addClash("hong", "do", true);
+      addClash("hong", "cam", true);
+
+      let clashPts = 0;
+      for (const [ck, isHard] of clashMap) {
+        clashPts += isHard ? -10 : -5;
+        bads.push(ck === "do:tim" ? (isHard ? "kỵ màu tím - đỏ/cam" : "điểm kỵ tím - đỏ/cam") : (isHard ? "kỵ màu hồng rực - đỏ/cam rực" : "điểm kỵ hồng - đỏ/cam"));
+      }
+      if (clashPts < -15) clashPts = -15;
+      const hasClash = clashMap.size > 0;
 
       let cPts = clashPts;
-      if (tones.length <= 1) { cPts += 10; goods.push("mot_ho"); }
-      else if (tones.length === 2) {
-        const [tA, tB] = tones, d = wheelDist(tA, tB), nTrang = (toneSlots.trang || []).length;
+      if (famKeys.length > 4) {
+        if (maxFamShare >= 0.35) { cPts -= 6; bads.push("nhiều họ màu"); }
+        else { cPts += occ === "tet" ? -4 : -16; bads.push("loạn màu"); }
+      } else if (wheelTones.length <= 1) {
+        cPts += 10; goods.push("mot_ho");
+      } else if (wheelTones.length === 2) {
+        const [tA, tB] = wheelTones, d = wheelDist(tA, tB), nTrang = (toneSlots.trang || []).length;
         const isAcc = (t, oth) => toneSlots[t] && toneSlots[t].length === 1 && toneSlots[t][0] === "nhan" && ((toneSlots[oth] ? toneSlots[oth].length : 0) + nTrang) >= 2;
         if (isAcc(tA, tB) || isAcc(tB, tA)) { cPts += d <= 1 ? 14 : 12; goods.push(d <= 1 ? "tuong_phan" : "tuong_phan_xa"); }
-        else if (d <= 1) { if (!hasHardClash) { cPts += 10; goods.push("cap_hai_hoa"); } }
+        else if (d <= 1) { if (!hasClash) { cPts += 10; goods.push("cap_hai_hoa"); } }
         else if (d === 2) cPts += 4;
         else { cPts -= 4; bads.push("hai màu quá xa nhau"); }
-      } else if (tones.length === 3) {
-        if (wheelArc(tones) <= 2) cPts += 4;
-        else if (sortedT[0].sh < 0.55) { cPts -= 4; bads.push("ba màu lẫn nhau"); }
       } else {
-        if (sortedT[0].sh >= 0.35) { cPts -= 6; bads.push("nhiều họ màu"); }
-        else { cPts += occ === "tet" ? -4 : -16; bads.push("loạn màu"); }
+        if (wheelArc(wheelTones) <= 2) cPts += 4;
+        else if (maxFamShare < 0.55) { cPts -= 4; bads.push("ba màu lẫn nhau"); }
       }
-      if (chromCount >= 2 && allPastel) goods.push("pastel_diu");
+      if (!hasViv && sumAll > 0 && sumPas / denom > 0.7) goods.push("pastel_diu");
       let vPen = 0;
-      if ((vase.tone === "hong" || vase.tone === "tim") && sumW > 0 && ((tw.do || 0) + (tw.cam || 0)) / sumW > 0.30 && ((tw.hong || 0) + (tw.tim || 0)) / sumW < 0.25) {
+      if (vase.tone === "hong" && sumAll > 0 && ((tw.do || 0) + (tw.cam || 0)) / denom > 0.30 && ((tw.hong || 0) + (tw.tim || 0)) / denom < 0.25) {
         vPen = -4; cPts -= 4; bads.push("bình lệch màu hoa");
       }
       const cClamped = cPts < -20 ? -20 : cPts;
@@ -3622,7 +3650,7 @@
       vasePts += vPen;
 
       if (seenHome.size >= 2) goods.push("chat_dang");
-      const airyPts = (poseId === "toigian" && missSlots === 0 && tones.length <= 2 && clashCount === 0) ? 6 : 0;
+      const airyPts = (poseId === "toigian" && missSlots === 0 && wheelTones.length <= 2 && !hasClash) ? 6 : 0;
 
       let occPts = 0;
       const allMainIn = set => tiedMain.length > 0 && tiedMain.every(t => set.includes(t));
@@ -3729,9 +3757,9 @@
                       const c = cands[ci], t = c.tone;
                       let r = c.occB - c.pCost * cw;
                       if (c.pop > fBoost) r -= 95;
-                      if ((fTone === "tim" && t === "cam") || (fTone === "cam" && t === "tim")) r -= 95;
-                      if ((mainT === "tim" && t === "cam") || (mainT === "cam" && t === "tim")) r -= 95;
-                      if (fViv && c.viv && ((fTone === "do" && t === "hong") || (fTone === "hong" && t === "do"))) r -= 95;
+                      if ((fTone === "tim" && (t === "cam" || t === "do")) || ((fTone === "cam" || fTone === "do") && t === "tim")) r -= 95;
+                      if ((mainT === "tim" && (t === "cam" || t === "do")) || ((mainT === "cam" || mainT === "do") && t === "tim")) r -= 95;
+                      if (fViv && c.viv && (((fTone === "do" || fTone === "cam") && t === "hong") || (fTone === "hong" && (t === "do" || t === "cam")))) r -= 95;
                       if (vHong && (t === "do" || t === "cam")) r -= 30;
                       if (reqTone && t === reqTone) r += 70;
                       else if (reqTone && t !== "xanh" && t !== "nau" && t !== "trang") r -= 35;
