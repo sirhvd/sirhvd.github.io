@@ -775,6 +775,62 @@
       color: var(--red);
     }
 
+    .cap-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f2fbf5;
+      border: 1px solid #bfe3cb;
+      border-left: 4px solid var(--green);
+      font-size: var(--fs-sm);
+      color: #164b2a;
+      line-height: 1.48;
+    }
+
+    .cap-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .cap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #b5dfc3;
+      color: #164b2a;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+    }
+
+    .cap-pill.vip {
+      background: #fff8e6;
+      border-color: #e6c67c;
+      color: #6e4700;
+    }
+
+    .cap-pill.max {
+      background: #fef2f2;
+      border-color: #f2c2c7;
+      color: #96232f;
+    }
+
+    .cap-pill.def {
+      background: #f6f3ee;
+      border-color: #d9cbb6;
+      color: #4f3b27;
+    }
+
+    .cap-note {
+      font-size: var(--fs-xs);
+      color: #356045;
+    }
+
     .tip-box {
       margin-top: 8px;
       padding: 8px 10px;
@@ -2354,7 +2410,7 @@
                 <ul class="tip-list">
                   <li><b>Tránh ghép 2 màu kỵ nhau:</b> Ví dụ tông hồng đi cùng cam <i>(như Cẩm chướng hồng + Đồng tiền cam)</i> sẽ bị chấm kỵ màu tụt sao — công cụ bên dưới đã tự lọc bỏ sẵn các cặp kỵ giúp bạn.</li>
                   <li><b>Bão hoà quanh tiệm:</b> Bán hoa lụa dồn dập liên tục khách sẽ thưa dần, nghỉ bán vài hôm rồi bán lại sẽ đông trở lại.</li>
-                  <li><b>Đơn đặt vs Bày kệ build ngược nhau:</b> <b>Đơn đặt</b> trả tiền cố định nên chọn <b>Rẻ vốn nhất</b>; còn <b>Bày kệ</b> giá bán tăng theo vốn nên chọn chế độ <b>Lãi cao nhất</b> trong tầm túi tiền khách (<b>1,8–2,6tr</b> dễ bán cho đa số khách; <b>3,0–3,5tr</b> cho khách Tân gia / Văn phòng, tránh vượt 3,8tr kẻo kén khách).</li>
+                  <li><b>Mẹo ăn lời đậm nhất khi bày kệ:</b> Khách mua hoa lụa bày kệ chỉ xem <b>bình đủ 5★</b> và <b>giá bán nằm trong túi tiền</b> — không quan tâm vốn gốc cao hay thấp! Bạn hoàn toàn có thể cắm bình <b>5★ rẻ vốn</b> rồi bấm vào bình trên kệ, nhấn dấu <b>+</b> nâng thẳng giá bán lên mức khách chịu chi (<b>2,4–2,8tr</b> bán nhanh; <b>3,3–3,8tr</b> đợi khách sộp Văn phòng / Nhà mới; kịch trần khách VIP hiếm tới <b>5,7tr</b> ở tỉnh hoặc <b>6,56tr</b> ở TP lớn). Lưu ý giá gợi ý mặc định của game tự lấy chung theo mức giá <i>Bình dân / Vừa / Sang</i> đang bật bên Tiệm Hoa Tươi và giá mua nguyên liệu thực tế (Chợ Hoa đắt hơn Quảng Châu 1,6 lần).</li>
                   <li><b>Ưu tiên xả mạnh dịp lễ lớn:</b> Các dịp <b>Tết, Noel, 20/10, 8/3, Vu Lan</b> được cộng thưởng mùa lễ nên rất dễ lên <b>5★</b> và bán chạy hơn hẳn ngày thường.</li>
                   <li><b>Lưu ý chỗ bày ở Tiệm Lan:</b> Bình hoa lụa cỡ rộng chiếm <b>2 chỗ kệ</b>, nên cân đối số lượng bày nếu tiệm đang chạy nhiều đơn lan lớn.</li>
                 </ul>
@@ -2374,9 +2430,9 @@
               <select id="guSel" onchange="solveAndRender()">
                 <option value="order">Đơn dặn dáng (rẻ vốn nhất)</option>
                 <option value="order_tone">Đơn dặn dáng + tông màu</option>
-                <option value="shelf">Bày kệ — Rẻ vốn nhất</option>
-                <option value="shelf_fast">Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,6tr)</option>
-                <option value="shelf_vip">Bày kệ — Lãi cao nhất (Khách VIP ≤ 3,5tr)</option>
+                <option value="shelf">Bày kệ — Rẻ vốn nhất (tự bấm + nâng giá)</option>
+                <option value="shelf_fast">Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,8tr)</option>
+                <option value="shelf_vip">Bày kệ — Lãi cao nhất (Khách sộp ≤ 3,8tr)</option>
               </select>
             </div>
             <div id="toneBox" style="display:none">
@@ -3898,10 +3954,30 @@
       return `${[...silkInvVases].sort().join(",")}|${[...silkInvStems].sort().join(",")}`;
     }
     function silkGoalInfo(gu) {
-      if (gu === "shelf_fast") return { evalGu: "shelf", isProfit: true, sellCap: 2600000, isOrder: false };
-      if (gu === "shelf_vip") return { evalGu: "shelf", isProfit: true, sellCap: 3500000, isOrder: false };
+      if (gu === "shelf_fast") return { evalGu: "shelf", isProfit: true, sellCap: 2800000, isOrder: false };
+      if (gu === "shelf_vip") return { evalGu: "shelf", isProfit: true, sellCap: 3800000, isOrder: false };
       if (gu === "shelf") return { evalGu: "shelf", isProfit: false, sellCap: Infinity, isOrder: false };
       return { evalGu: gu === "order_tone" ? "order_tone" : "order", isProfit: false, sellCap: Infinity, isOrder: true };
+    }
+    function silkSellCapsOf(poseId) {
+      // Exact 2.3.0 SILK_BUDGET x POT_GUEST_WEIGHTS (max 1.5 Chị chủ spa) x cityGuestPay (1.0 tỉnh / 1.15 TP lớn)
+      const avoidOffice = (GAME.whyAvoid && GAME.whyAvoid.van_phong || []).includes(poseId);
+      if (avoidOffice) {
+        // Kỵ Văn phòng -> nhóm chi cao nhất còn lại là Nhà mới (1,6–3,0tr)
+        return {
+          fastProv: 2200000, fastCity: 2500000,
+          vipProv: 2900000, vipCity: 3300000,
+          maxProv: 4500000, maxCity: 5180000,
+          topWho: "Nhà mới"
+        };
+      }
+      // Không kỵ Văn phòng (1,9–3,8tr)
+      return {
+        fastProv: 2400000, fastCity: 2800000,
+        vipProv: 3300000, vipCity: 3800000,
+        maxProv: 5700000, maxCity: 6560000,
+        topWho: "Văn phòng"
+      };
     }
     function silkNorm(s) {
       return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -4477,10 +4553,10 @@
           : gu === "order_tone"
             ? `🎨 <b>Đơn dặn dáng + tông màu${wantTone !== "any" ? ` (${TONE_VI[wantTone]})` : ""}:</b> ${wantTone === "any" ? "Chọn đúng màu ở ô <b>Tông khách dặn</b> phía trên để lọc công thức chuẩn màu." : `Đã lọc sẵn công thức rẻ nhất chuẩn <b>tông ${TONE_VI[wantTone]}</b>.`} <b>Lưu ý:</b> sang màn hình xác nhận giao cho khách sẽ tự nhảy lên <b>5★</b>!`
             : gu === "shelf_fast"
-              ? '💰 <b>Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,6tr):</b> Tối ưu <b>tiền lãi mỗi bình</b> mà giá bán vẫn nằm gọn trong túi tiền đa số khách (Quán cà phê, Văn phòng, Quà Tết · 20/10) giúp vừa lời đậm vừa xoay vòng nhanh!'
+              ? '💰 <b>Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,8tr):</b> Tối ưu <b>tiền lãi mặc định</b> nằm gọn trong túi tiền đa số khách (bán nhanh không cần chờ lâu). Muốn lãi to hơn nữa mà ít vốn, chọn <b>Rẻ vốn nhất</b> rồi bấm <b>+</b> nâng giá tay trên kệ!'
               : gu === "shelf_vip"
-                ? '💎 <b>Bày kệ — Lãi cao nhất (Khách VIP / Tân gia ≤ 3,5tr):</b> Đẩy giá bán lên sát ngưỡng <b>3,5tr</b> để ăn lãi tối đa (~1,8–2,2tr/bình) từ nhóm khách chịu chi nhất (Quà tân gia, Văn phòng giàu). Nên bày kèm với bình tầm 2,2–2,6tr!'
-                : '🪴 <b>Bày kệ — Rẻ vốn nhất:</b> Dành cho lúc ít vốn hoặc muốn quay vòng vốn thật nhẹ (ở tay nghề thấp chỉ dáng <b>Tối giản</b> hiện sẵn 5★ lúc cắm; bày lên kệ gặp khách hợp dáng vẫn lên 5★ lúc bán).';
+                ? '💎 <b>Bày kệ — Lãi cao nhất (Khách sộp ≤ 3,8tr):</b> Đẩy giá gợi ý lên tầm khách chịu chi (Văn phòng, Nhà mới, Chị chủ spa · Anh soái ca). Xem khung <b>Giá bán tối đa khách vẫn mua</b> bên dưới để bấm <b>+</b> chỉnh sát trần!'
+                : '🪴 <b>Bày kệ — Rẻ vốn nhất (Mẹo lãi cao nhất!):</b> Khách bày kệ chỉ cần bình <b>5★</b> và <b>giá ≤ túi tiền</b>, không quan tâm vốn gốc — bạn cứ cắm bình rẻ vốn rồi bấm vào bình trên kệ nhấn <b>+</b> nâng thẳng giá bán lên mức bên dưới!';
       }
       lastSkillPts = Math.min(5, Math.floor(sk / 20));
       $("skillLbl").textContent = String(sk);
@@ -4545,18 +4621,31 @@
         currentResults.map((x, i) => {
           const pickTag = invOn ? `<span class="own-tag ${x.matchedPicked ? "ok" : "buy"}" style="margin:0">dùng ${x.matchedPicked}/${x.maxPickedPossible}</span>` : "";
           const rTxt = goal.isProfit
-            ? `<span style="white-space:nowrap">Lãi <b style="color:var(--green)">+${vnd(x.profit)}</b></span> <small class="muted" style="white-space:nowrap">(bán ${vnd(x.sellEst)})</small>`
-            : (invOn ? `<span style="white-space:nowrap">Mua thêm <b>${vnd(x.buyCost)}</b></span> <small class="muted" style="white-space:nowrap">(vốn ${vnd(x.totalCost)})</small>` : `<span class="alt-price">${vnd(x.totalCost)}</span>`);
+            ? `<span style="white-space:nowrap">Lãi <b style="color:var(--green)">+${vnd(x.profit)}</b></span> <small class="muted" style="white-space:nowrap">(gợi ý ${vnd(x.sellEst)})</small>`
+            : `<span class="alt-price">${vnd(x.totalCost)}</span>`;
           return `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:5px">${pickTag}<b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★</b></span><span class="alt-sep"> · </span>${rTxt}</div></div>`;
         }).join("") : "";
       const resetBtn = customSwap ? ` <button class="sub-more" onclick="resetSilkSwap()" style="vertical-align:middle;margin-left:4px">↺ Về gốc</button>` : "";
       const tonePill = (gu === "order_tone" && wantTone === "any") ? `<span class="pill blue">🎨 Tông chủ đạo: ${TONE_VI[r.mainTone] || "Trắng"}</span>` : "";
       const invPill = invOn ? `<span class="pill ${r.matchedPicked >= r.maxPickedPossible ? "ok" : "gold"}">📦 Dùng ${r.matchedPicked}/${r.maxPickedPossible} món bạn chọn</span>` : "";
       const costBlock = goal.isProfit
-        ? `<span>Lãi dự kiến (${r.count} cành · vốn ${vnd(r.totalCost)})</span><strong style="color:var(--green)">+${vnd(profitEst)}</strong><span>Bán dự kiến ~${vnd(sellEst)}${invOn ? ` · Cần mua thêm ${vnd(r.buyCost)}` : ""}</span>`
-        : (invOn
-          ? `<span>Cần mua thêm (đã gồm tiền lấp)</span><strong style="color:${r.buyCost <= 28000 ? "var(--green)" : "var(--accent)"}">${vnd(r.buyCost)}</strong><span>Tổng vốn ${vnd(r.totalCost)} · Bán ~${vnd(sellEst)} (Lãi +${vnd(profitEst)})</span>`
-          : `<span>Tổng vốn (bình + ${r.count} cành + lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Bán ~${vnd(sellEst)} · <b style="color:var(--green)">Lãi +${vnd(profitEst)}</b></span>`);
+        ? `<span>Lãi mặc định (${r.count} cành · vốn nhập sỉ ${vnd(r.totalCost)})</span><strong style="color:var(--green)">+${vnd(profitEst)}</strong>`
+        : goal.isOrder
+          ? `<span>Vốn nhập sỉ (bình + ${r.count} cành + xốp lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Tiền đơn ước tính ~${vnd(sellEst)} · <b style="color:var(--green)">Lãi +${vnd(profitEst)}</b></span>`
+          : `<span>Vốn nhập sỉ (bình + ${r.count} cành + xốp lấp)</span><strong>${vnd(r.totalCost)}</strong>`;
+
+      const cap = !goal.isOrder ? silkSellCapsOf(r.poseId) : null;
+      const fmtCap = n => (n / 1e6).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + "tr";
+      const capBoxHtml = cap ? `<div class="cap-box">
+        <div class="cap-row">
+          <b>💰 Giá bán &amp; Trần khách vẫn mua (dáng ${pose.name}):</b>
+          <span class="cap-pill def">🏷️ Giá bán mặc định: ~${vnd(sellEst)}</span>
+          <span class="cap-pill">⚡ Bán nhanh: tới ${fmtCap(cap.fastProv)} (tỉnh) · ${fmtCap(cap.fastCity)} (TP lớn)</span>
+          <span class="cap-pill vip">💎 Đợi khách sộp: tới ${fmtCap(cap.vipProv)} (tỉnh) · ${fmtCap(cap.vipCity)} (TP lớn)</span>
+          <span class="cap-pill max">👑 Kịch trần VIP (${cap.topWho}): ${fmtCap(cap.maxProv)} (tỉnh) · ${fmtCap(cap.maxCity)} (TP lớn)</span>
+        </div>
+        <div class="cap-note">💡 Khi bày kệ ở Tiệm Lan, bấm vào bình có nút <b>+ / −</b> chỉnh giá tự do (không giới hạn trần). Khách mua bình 5★ chỉ xét <b>giá ≤ túi tiền</b> chứ không xét vốn gốc — nên bình rẻ vốn bấm <b>+</b> lên vẫn bán được giá trên! <i>(Giá mặc định ăn theo mức giá đang bật bên Tiệm Hoa Tươi, Tháng Chạp ×1,2 và giá nhập thực tế của nguyên liệu.)</i></div>
+      </div>` : "";
 
       box.innerHTML = `<div class="winner ${is5 ? "" : "not5"}">
         <div class="winner-top">
@@ -4575,6 +4664,7 @@
           ${(pose._liked.length ? pose._liked : ["Đa dạng"]).map(x => `<span class="guest-tag">${x}</span>`).join("")}
           ${pose._avoided.length ? `<span class="guest-lbl" style="color:var(--red);margin-left:4px">🚫 Kỵ:</span>${pose._avoided.map(x => `<span class="guest-tag avoid">${x}</span>`).join("")}` : ""}
         </div>
+        ${capBoxHtml}
         <div class="sub-hint">💡 Thiếu món nào thì bấm <b>⇄ Đổi</b> ngay trên dòng đó để chọn món thay thế vẫn đạt 5★.</div>
         ${upgradeHtml}
       </div>${altList}`;
