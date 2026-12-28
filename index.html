@@ -1764,7 +1764,7 @@
 
       .nav-tabs {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 3px;
         overflow: visible;
       }
@@ -1848,8 +1848,10 @@
         min-height: 30px;
       }
 
-      .mp-setup-grid {
-        grid-template-columns: 1fr 1fr;
+      .mp-setup-grid,
+      .mp-setup-grid.g4,
+      .mp-setup-grid.g2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
       }
 
@@ -1864,7 +1866,7 @@
         min-width: 0;
         padding: 6px 8px;
         font-size: var(--fs-body);
-        min-height: 36px;
+        min-height: 38px;
       }
 
       .mp-setup-grid.g2 select {
@@ -1974,6 +1976,12 @@
         min-width: 0;
         font-size: 0.88rem;
         line-height: 1.28;
+        flex-wrap: wrap;
+        row-gap: 3px;
+      }
+
+      .r-stem .own-tag {
+        margin-left: 0;
       }
 
       .r-price {
@@ -2063,11 +2071,14 @@
       }
     }
 
-    /* ================= SMALL PHONES (<= 460px) ================= */
-    @media (max-width: 460px) {
+    /* ================= SMALL PHONES (<= 480px) ================= */
+    @media (max-width: 480px) {
 
       .opt-bar,
       .opt-bar.has-tone,
+      .mp-setup-grid,
+      .mp-setup-grid.g4,
+      .mp-setup-grid.g2,
       .fp-stats {
         grid-template-columns: 1fr;
       }
@@ -2200,8 +2211,14 @@
     }
     .inv-chip small { color: var(--muted); font-weight: 500; font-size: 0.68rem; }
     .inv-chip.on small { color: #266b41; }
+    #resultArea {
+      scroll-margin-top: 68px;
+    }
     .own-tag {
       display: inline-block;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
       font-size: 0.68rem;
       font-weight: 700;
       padding: 1px 6px;
@@ -4272,7 +4289,12 @@
       return results;
     }
 
-    function pickAlt(i) { activeIdx = i; customSwap = null; openSubSlot = null; renderResults(); }
+    function pickAlt(i) {
+      activeIdx = i; customSwap = null; openSubSlot = null;
+      renderResults();
+      const el = $("resultArea");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     function swapSilkSlot(slotKey, newId) {
       const base = customSwap || currentResults[activeIdx] || currentResults[0];
       if (!base) return;
@@ -4410,11 +4432,11 @@
 
       const altList = currentResults.length > 1 ? `<div class="alt-head">Các dáng khác (bấm để xem chi tiết):</div>` +
         currentResults.map((x, i) => {
-          const pickTag = invOn ? `<span class="own-tag ${x.matchedPicked ? "ok" : "buy"}" style="margin-right:4px">dùng ${x.matchedPicked}/${x.maxPickedPossible}</span>` : "";
+          const pickTag = invOn ? `<span class="own-tag ${x.matchedPicked ? "ok" : "buy"}" style="margin:0">dùng ${x.matchedPicked}/${x.maxPickedPossible}</span>` : "";
           const rTxt = goal.isProfit
-            ? `Lãi <b style="color:var(--green)">+${vnd(x.profit)}</b> <small class="muted">(bán ${vnd(x.sellEst)})</small>`
-            : (invOn ? `Mua thêm <b>${vnd(x.buyCost)}</b> <small class="muted">(vốn ${vnd(x.totalCost)})</small>` : `<span class="alt-price">${vnd(x.totalCost)}</span>`);
-          return `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right">${pickTag}<b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★</b><span class="alt-sep"> · </span>${rTxt}</div></div>`;
+            ? `<span style="white-space:nowrap">Lãi <b style="color:var(--green)">+${vnd(x.profit)}</b></span> <small class="muted" style="white-space:nowrap">(bán ${vnd(x.sellEst)})</small>`
+            : (invOn ? `<span style="white-space:nowrap">Mua thêm <b>${vnd(x.buyCost)}</b></span> <small class="muted" style="white-space:nowrap">(vốn ${vnd(x.totalCost)})</small>` : `<span class="alt-price">${vnd(x.totalCost)}</span>`);
+          return `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:5px">${pickTag}<b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★</b></span><span class="alt-sep"> · </span>${rTxt}</div></div>`;
         }).join("") : "";
       const resetBtn = customSwap ? ` <button class="sub-more" onclick="resetSilkSwap()" style="vertical-align:middle;margin-left:4px">↺ Về gốc</button>` : "";
       const tonePill = (gu === "order_tone" && wantTone === "any") ? `<span class="pill blue">🎨 Tông chủ đạo: ${TONE_VI[r.mainTone] || "Trắng"}</span>` : "";
