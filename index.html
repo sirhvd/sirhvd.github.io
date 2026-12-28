@@ -1150,6 +1150,7 @@
       font-size: var(--fs-body);
       font-weight: 600;
       color: var(--ink);
+      white-space: nowrap;
     }
 
     .area-box input {
@@ -2095,6 +2096,122 @@
       }
     }
 
+    /* Silk Inventory Picker (Tab 1) */
+    .silk-inv-box {
+      border: 1px solid #e2d1b3;
+      border-radius: 10px;
+      background: #fdf9f1;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .silk-inv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+      user-select: none;
+      background: #f9f1e2;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+    }
+    .silk-inv-head:hover { background: #f5e9d3; }
+    .silk-inv-head-l {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .silk-inv-body {
+      padding: 10px 11px 11px;
+      border-top: 1px solid #ebdec6;
+    }
+    .silk-inv-box.collapsed .silk-inv-body { display: none; }
+    .silk-inv-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .silk-inv-modes {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .silk-inv-modes .btn {
+      font-size: var(--fs-xs);
+      padding: 5px 9px;
+    }
+    .silk-inv-modes .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .silk-inv-search {
+      flex: 1;
+      min-width: 150px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font: inherit;
+      font-size: var(--fs-xs);
+    }
+    .silk-inv-grp {
+      margin-top: 8px;
+    }
+    .silk-inv-grp:first-child { margin-top: 0; }
+    .silk-inv-gtit {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .silk-inv-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .inv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .inv-chip:hover { border-color: var(--accent); background: #fff6e6; }
+    .inv-chip.on {
+      background: #e7f6ec;
+      border-color: #2f8a52;
+      color: #16542e;
+    }
+    .inv-chip small { color: var(--muted); font-weight: 500; font-size: 0.68rem; }
+    .inv-chip.on small { color: #266b41; }
+    .own-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .own-tag.ok { background: #e6f6ec; color: #1b6b3a; border: 1px solid #b5e0c5; }
+    .own-tag.buy { background: #fff1dc; color: #9c4c08; border: 1px solid #f0cba0; }
+
     @media (pointer: coarse) {
       input[type="range"]::-webkit-slider-thumb {
         width: 22px;
@@ -2122,6 +2239,8 @@
             class="nav-full">Siêu Thị</span><span class="nav-short">Siêu Thị</span></button>
         <button class="nav-btn" onclick="openTab('hotel', this)"><span class="nav-ic">🏨</span><span
             class="nav-full">Khách Sạn</span><span class="nav-short">Khách Sạn</span></button>
+        <button class="nav-btn" onclick="openTab('bridal', this)"><span class="nav-ic">👰</span><span
+            class="nav-full">Tiệm Áo Cưới</span><span class="nav-short">Áo Cưới</span></button>
       </nav>
     </div>
   </header>
@@ -2130,8 +2249,39 @@
     <!-- ================= TAB 1: BUILD HOA LỤA 5 SAO ================= -->
     <section id="tab-silk" class="tab-pane active">
       <div class="silk-wrap">
+        <div class="card tips-card tips-collapsed" id="silkTipsCard">
+          <h2>
+            <span>📚 Cẩm nang Mẹo &amp; Cơ chế Hoa Lụa 5★</span>
+            <span class="hd-acts">
+              <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('silkTipsCard')">Mở mẹo ▾</button>
+            </span>
+          </h2>
+          <div class="tip-body">
+            <div class="tip-pane active" data-t="0">
+              <div class="tip-card">
+                <strong>⭐ Mẹo cắm chuẩn 5★ (rất dễ mất oan sao)</strong>
+                <ul class="tip-list">
+                  <li><b>Học nghề cô Diệp càng sớm càng tốt</b> <i>(gặp buổi sáng ở gần Trung tâm thương mại)</i>: Chưa học nghề thì bình cắm đẹp mấy, giá gợi ý cũng chỉ ngang <b>3★</b>.</li>
+                  <li><b>Nên ra tiệm cắm thay vì cắm ở nhà:</b> Bình cắm trên bàn ở nhà dễ bị chấm thấp hơn (hay rớt còn 4★). Nếu buổi tối thử cắm ở nhà thấy thiếu sao thì khoan chốt — để sáng mai ra tiệm cắm sẽ dễ lên <b>5★</b> hơn.</li>
+                  <li><b>Dáng Tối giản bắt buộc cắm từ 3 ô trở lên:</b> Thiếu ô sẽ mất điểm thoáng và tụt thẳng xuống <b>3★</b>.</li>
+                  <li><b>Mẹo xem sao Đơn khách dặn:</b> Trên Bàn cắm và lúc bấm <i>Cắm xong</i>, game chưa cộng thưởng hợp đơn nên có thể chỉ hiện <b>4★</b> — sang màn hình xác nhận giao cho khách sẽ tự nhảy lên <b>5★</b>.</li>
+                </ul>
+              </div>
+              <div class="tip-card">
+                <strong>🎨 Phối màu, Mùa lễ &amp; Xả hàng lời nhất</strong>
+                <ul class="tip-list">
+                  <li><b>Tránh ghép 2 màu kỵ nhau:</b> Ví dụ tông hồng đi cùng cam <i>(như Cẩm chướng hồng + Đồng tiền cam)</i> sẽ bị chấm kỵ màu tụt sao — công cụ bên dưới đã tự lọc bỏ sẵn các cặp kỵ giúp bạn.</li>
+                  <li><b>Bão hoà quanh tiệm:</b> Bán hoa lụa dồn dập liên tục khách sẽ thưa dần, nghỉ bán vài hôm rồi bán lại sẽ đông trở lại.</li>
+                  <li><b>Đơn đặt vs Bày kệ build ngược nhau:</b> <b>Đơn đặt</b> trả tiền cố định nên chọn <b>Rẻ vốn nhất</b>; còn <b>Bày kệ</b> giá bán tăng theo vốn nên chọn chế độ <b>Lãi cao nhất</b> trong tầm túi tiền khách (<b>1,8–2,6tr</b> dễ bán cho đa số khách; <b>3,0–3,5tr</b> cho khách Tân gia / Văn phòng, tránh vượt 3,8tr kẻo kén khách).</li>
+                  <li><b>Ưu tiên xả mạnh dịp lễ lớn:</b> Các dịp <b>Tết, Noel, 20/10, 8/3, Vu Lan</b> được cộng thưởng mùa lễ nên rất dễ lên <b>5★</b> và bán chạy hơn hẳn ngày thường.</li>
+                  <li><b>Lưu ý chỗ bày ở Tiệm Lan:</b> Bình hoa lụa cỡ rộng chiếm <b>2 chỗ kệ</b>, nên cân đối số lượng bày nếu tiệm đang chạy nhiều đơn lan lớn.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="card">
-          <h2><span>🌺 Công thức Hoa Lụa 5 sao giá rẻ nhất</span></h2>
+          <h2><span>🌺 Công cụ Build Hoa Lụa 5★ (Rẻ vốn &amp; Lãi cao nhất)</span></h2>
           <div class="opt-bar" id="silkOptBar">
             <div>
               <label><span>Dáng cắm</span></label>
@@ -2140,9 +2290,11 @@
             <div>
               <label><span>Mục đích cắm</span></label>
               <select id="guSel" onchange="solveAndRender()">
-                <option value="order">Đơn khách dặn dáng</option>
+                <option value="order">Đơn dặn dáng (rẻ vốn nhất)</option>
                 <option value="order_tone">Đơn dặn dáng + tông màu</option>
-                <option value="shelf">Bày kệ (không có đơn)</option>
+                <option value="shelf">Bày kệ — Rẻ vốn nhất</option>
+                <option value="shelf_fast">Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,6tr)</option>
+                <option value="shelf_vip">Bày kệ — Lãi cao nhất (Khách VIP ≤ 3,5tr)</option>
               </select>
             </div>
             <div id="toneBox" style="display:none">
@@ -2173,6 +2325,23 @@
                 onchange="onSkillCommit()" />
             </div>
           </div>
+          <div class="silk-inv-box collapsed" id="silkInvBox">
+            <div class="silk-inv-head" onclick="toggleSilkInvBox()">
+              <div class="silk-inv-head-l">
+                <span>📦 Cắm kèm nguyên liệu có sẵn (xả đồ dư)</span>
+                <span class="pill" id="silkInvPill">Chưa chọn · Tự do mọi món</span>
+              </div>
+              <button class="btn" type="button" id="silkInvToggleBtn" style="padding:3px 9px;font-size:.75rem">Mở chọn ▾</button>
+            </div>
+            <div class="silk-inv-body">
+              <div class="muted" style="font-size:.76rem;margin-bottom:7px">💡 Tick <b>1 hoặc vài bình / cành</b> bạn đang có sẵn muốn dùng — công thức 5★ sẽ <b>ưu tiên nhét tối đa các món bạn chọn</b> vào bình, các ô còn lại tự bù theo mục đích cắm (rẻ nhất hoặc lãi cao nhất).</div>
+              <div class="silk-inv-bar">
+                <input type="text" class="silk-inv-search" id="silkInvSearch" placeholder="🔍 Tìm tên bình hoặc cành đang dư..." oninput="renderSilkInvGroups()" />
+                <button type="button" class="btn" onclick="clearSilkInv()" style="font-size:.74rem;padding:5px 9px">✕ Bỏ chọn hết</button>
+              </div>
+              <div id="silkInvGroups"></div>
+            </div>
+          </div>
           <div class="gu-hint" id="guHint"></div>
           <div id="resultArea"></div>
         </div>
@@ -2183,7 +2352,7 @@
     <section id="tab-flower" class="tab-pane">
       <div class="card tips-card tips-collapsed" id="flowerTipsCard">
         <h2>
-          <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm hoa tươi</span>
+          <span>📚 Cẩm nang Mẹo &amp; Cơ chế Tiệm hoa tươi</span>
           <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('flowerTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Mở mẹo ▾</button>
@@ -2191,29 +2360,26 @@
         </h2>
         <div class="tip-tabs">
           <button class="btn active" onclick="setCardTipTab('flowerTipsCard',0,this)">🎯 Cắm 5★ &amp; Phụ kiện</button>
-          <button class="btn" onclick="setCardTipTab('flowerTipsCard',1,this)">💰 Giá, Nhân sự &amp; Công ty</button>
-          <button class="btn" onclick="setCardTipTab('flowerTipsCard',2,this)">📈 Follow &amp; Cạnh tranh</button>
-          <button class="btn" onclick="setCardTipTab('flowerTipsCard',3,this)">📍 Chọn mặt bằng</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',1,this)">💰 Giá, Đơn cưới &amp; Nhân sự</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',2,this)">🏢 Công ty, Kế toán &amp; Cổ đông</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',3,this)">📈 Follow &amp; Cạnh tranh</button>
+          <button class="btn" onclick="setCardTipTab('flowerTipsCard',4,this)">📍 Mặt bằng &amp; Cho thuê tạm</button>
         </div>
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
               <strong>💐 Mẹo cắm dễ đạt 5★</strong>
               <ul class="tip-list">
-                <li><b>Bó / Hộp / Kệ:</b> <b>Rải đều bông</b> (quan trọng nhất, tránh cắm tụ 1 cục), chọn đúng hoa hợp
-                  dịp &amp; tông màu, kèm lá xanh + thiệp/băng rôn.</li>
-                <li><b>Giỏ / Vòng:</b> <b>Che kín mút</b> và <b>đúng hoa hợp dịp</b> (2 yếu tố quyết định 5★), luôn kèm
-                  hoa phụ + lá cho dày và cân đối.</li>
+                <li><b>Bó / Hộp / Kệ:</b> <b>Rải đều bông</b> (quan trọng nhất, tránh cắm tụ 1 cục), chọn đúng hoa hợp dịp và tông màu, kèm lá xanh với thiệp hoặc băng rôn.</li>
+                <li><b>Giỏ / Vòng:</b> <b>Che kín mút</b> và <b>đúng hoa hợp dịp</b> (2 yếu tố quyết định 5★), luôn kèm hoa phụ và lá cho dày, cân đối.</li>
+                <li><b>Cẩn thận hoa kỵ:</b> Dính dù chỉ 1 cành hoa kỵ của dịp đó sẽ bị chấm thẳng <b>1★</b> và khách bỏ về (tra nhanh ở bảng bên dưới).</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🎀 Phụ kiện siêu lời &amp; 7 Hoa sợ lạnh</strong>
               <ul class="tip-list">
-                <li><b>Phụ kiện lãi ×4–×5:</b> Thiệp nhỏ (1k→<b>5k</b>), Ngọc trai / Bướm / Bông lúa / Cành thông / Tim
-                  gỗ (2k→<b>8k</b>), Lá dương xỉ (1,5k→<b>5k</b>), Dây đèn / Vương miện (8k→<b>25k</b>), Socola
-                  (12k→<b>35k</b>), Gấu bông (15k→<b>40k</b>).</li>
-                <li><b>7 hoa sợ lạnh:</b> <i>Lan dendro, Hồng môn, Thiên điểu, Lan hồ điệp, Sen, Trạng nguyên, Lan vũ
-                    nữ</i> — <b>để ngoài tủ mát</b> vì bỏ tủ không giữ thêm ngày nào.</li>
+                <li><b>Phụ kiện lời gấp 4–5 lần vốn:</b> Thiệp nhỏ (nhập 1k bán <b>5k</b>), Ngọc trai / Bướm / Bông lúa / Cành thông / Tim gỗ (2k bán <b>8k</b>), Lá dương xỉ (1,5k bán <b>5k</b>), Dây đèn / Vương miện (8k bán <b>25k</b>), Socola (12k bán <b>35k</b>), Gấu bông (15k bán <b>40k</b>).</li>
+                <li><b>7 hoa sợ lạnh:</b> <i>Lan dendro, Hồng môn, Thiên điểu, Lan hồ điệp, Sen, Trạng nguyên, Lan vũ nữ</i> — <b>để ngoài tủ mát</b> vì bỏ tủ không giữ thêm được ngày nào.</li>
               </ul>
             </div>
           </div>
@@ -2221,118 +2387,85 @@
             <div class="tip-card">
               <strong>🏷️ Mức giá "Vừa" hời nhất &amp; Mốc mở khóa</strong>
               <ul class="tip-list">
-                <li><b>Chọn giá Vừa (×2,2):</b> Lời hơn hẳn Bình dân (×1,8) mà khách không chấm khắt khe hơn. Giá
-                  <b>Sang (×2,4)</b> khách chấm khó tính hơn hẳn — chỉ nên lên khi đã cắm quen tay.
-                </li>
-                <li><b>Tích xanh (20.000 follow):</b> Tăng +10% khách, gọi KOL nhanh hơn.</li>
-                <li><b>Đơn cưới (80 tiếng vang):</b> Mở đơn cưới lớn; có xe sang cho thuê kiếm thêm <b>1,5
-                    triệu/chuyến</b> <i>(nếu bạn chơi nghề khác hoặc đã đổi tiệm chính, chỉ cần đang mở 1 tiệm hoa thuê
-                    vẫn nhận được đơn cưới)</i>. <b>Mẹo dời tiệm không bị phạt:</b> Khi đang có đơn cưới chưa giao,
-                  muốn đóng tiệm hoa cũ thì <b>mở trước 1 tiệm hoa mới rồi hãy đóng</b> — sáng mai đơn cưới tự chuyển
-                  sang tiệm mới <i>(nếu đóng hết không còn tiệm hoa nào sẽ bị huỷ đơn, phải trả lại cọc và đền thêm bằng
-                    tiền cọc)</i>.</li>
-                <li><b>Lên Công ty:</b> Mở <b>Đơn hoa Doanh nghiệp</b> (xuất VAT, giá <b>×1,3</b> so với khách lẻ) và
-                  <b>Hợp đồng trọn gói</b> — xem mẹo chi tiết ở khung Công ty bên dưới.
-                </li>
+                <li><b>Chọn giá Vừa (gấp 2,2 lần vốn):</b> Lời hơn hẳn Bình dân (1,8 lần) mà khách không chấm khắt khe hơn. Giá <b>Sang (2,4 lần)</b> khách chấm khó tính hơn nhiều — chỉ nên lên khi đã cắm quen tay.</li>
+                <li><b>Tích xanh (20.000 lượt theo dõi):</b> Tăng thêm 10% khách và gọi KOL nhanh hơn.</li>
+                <li><b>Đơn cưới (80 tiếng vang):</b> Mở đơn cưới lớn; có xe sang cho thuê kiếm thêm <b>1,5 triệu/chuyến</b> <i>(nếu chơi nghề khác hoặc đã đổi tiệm chính, chỉ cần đang mở 1 tiệm hoa thuê vẫn nhận được đơn cưới)</i>.</li>
+                <li><b>Mẹo dời tiệm khi đang có đơn cưới:</b> Muốn đóng tiệm hoa cũ thì <b>mở trước 1 tiệm hoa mới rồi hãy đóng</b> — sáng mai đơn cưới tự chuyển sang tiệm mới <i>(nếu đóng hết không còn tiệm hoa nào sẽ bị huỷ đơn, phải trả lại cọc và đền thêm bằng tiền cọc)</i>.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>👷 Nhân viên, Quản lý, Trợ lý &amp; Thời vụ</strong>
               <ul class="tip-list">
-                <li><b>Nhân viên gói hoa (tiệm chính):</b> Ưu tiên <b>Nhanh nhẹn</b> (gói nhanh hơn 25%, lương +10%),
-                  <b>Cẩn thận</b> (gói đều tay, dễ 5★) hoặc <b>Vui vẻ</b> (khách chịu chờ lâu hơn). Tránh tật <b>Hay
-                    quên / Thiếu tập trung / Hậu đậu</b>.
-                </li>
-                <li><b>Quản lý chi nhánh (từ tiệm thứ 2):</b> Nên tuyển <b>Chu đáo</b> (+7% khách &amp; +25% khách chịu
-                  chờ, lương +10%), <b>Tính toán</b> (+3% tiền lời) hoặc <b>Thật thà</b> (không tự nghỉ). <b>Tránh tuyệt
-                    đối: Tay hòm</b> (lấy trộm <b>8% doanh thu</b>).</li>
-                <li><b>Trợ lý &amp; Phân phối kho:</b> Khi có kho thuê, bật <b>Phân phối kho</b> cho trợ lý để cô tự chở
-                  hoa từ kho về đỡ mua mới; mỗi tối mở <b>file tồn kho</b> trợ lý gửi qua Mét để xem nhanh món đã hết /
-                  sắp hết / mai hết hạn tô màu sẵn.</li>
-                <li><b>Thuê thời vụ:</b> Tối đa <b>2 người/tiệm</b>, tối đa <b>7 ngày</b>, lương ×1,5 (4% bùng ca).</li>
-              </ul>
-            </div>
-            <div class="tip-card">
-              <strong>🏢 Mẹo Lên Công ty, Hợp đồng trọn gói, Kế toán &amp; Cổ đông</strong>
-              <ul class="tip-list">
-                <li><b>Chỉ đưa tiệm cần đơn DN vào Công ty:</b> Tiệm chỉ bán khách lẻ (như Siêu thị, Khách sạn…) cứ để ở
-                  <b>Hộ kinh doanh</b> cho nhẹ thuế; chỉ đưa tiệm <b>Hoa / Lan / Bánh kem / May</b> vào Công ty
-                  <i>(quầy 1 Hành chính công › Đổi bên một tiệm — đổi xong rất lâu mới đổi lại được)</i>.
-                </li>
-                <li><b>Săn Hợp đồng trọn gói &amp; +12% khách DN:</b> Đưa <b>từ 2 loại tiệm trở lên</b> trong 4 loại
-                  <i>(Hoa, Lan, Bánh kem, May)</i> vào Công ty và <b>khai đủ, nộp đủ thuế</b> → hồ sơ đẹp kéo thêm tới
-                  <b>+12% khách doanh nghiệp</b> và mở lời mời <i>Hợp đồng trọn gói</i> <i>(nhớ chừa sẵn tiền nhập hàng
-                    vì làm trước, cuối tháng mới chốt tiền về tài khoản công ty)</i>.
-                </li>
-                <li><b>Mẹo cứu lỗi thuế &amp; Kế toán riêng:</b> Lỡ khai bớt doanh thu khách lẻ thì bấm <b>Khai bổ
-                    sung</b> <i>trước khi thuế báo kiểm tra</i> để <b>khỏi bị phạt</b> (chỉ đóng phần thiếu). Nên rủ
-                  người quen làm <b>Kế toán riêng</b> <i>(hay gặp ở Hành chính công; tuyển ngoài nhớ bấm Hỏi chỗ làm
-                    cũ)</i> để bớt thuế đúng luật, tự gửi báo cáo quý cho cổ đông và <b>Soi sổ</b> quán nhượng quyền
-                  giấu doanh thu.</li>
-                <li><b>Né bẫy Cổ đông &amp; Nhượng quyền:</b> Có cổ đông nhớ gửi báo cáo quý đúng hẹn, chia cổ tức đều
-                  và bấm <b>Hoàn tạm ứng</b> ở app <i>FBB Mobile</i> <i>(tránh tiêu tiền công ty như tiền túi hay khai
-                    khống kẻo bị đòi kiểm toán / rút vốn)</i>. Quán nhượng quyền nhớ bấm <b>Kèm nghề</b> để khách khỏi
-                  chê ngược về tiệm mình.</li>
+                <li><b>Nhân viên gói hoa (tiệm chính):</b> Ưu tiên <b>Nhanh nhẹn</b> (gói nhanh hơn 25%, lương +10%), <b>Cẩn thận</b> (gói đều tay, dễ 5★) hoặc <b>Vui vẻ</b> (khách chịu chờ lâu hơn). Tránh tật <b>Hay quên / Thiếu tập trung / Hậu đậu</b>.</li>
+                <li><b>Quản lý chi nhánh (từ tiệm thứ 2):</b> Nên tuyển <b>Chu đáo</b> (+7% khách và +25% khách chịu chờ, lương +10%), <b>Tính toán</b> (+3% tiền lời) hoặc <b>Thật thà</b> (không tự nghỉ). <b>Tránh tuyệt đối: Tay hòm</b> (lấy trộm <b>8% doanh thu</b>).</li>
+                <li><b>Cài đặt quyền Trợ lý (bản mới):</b> Bật <b>Phân phối kho</b> để trợ lý tự chở hoa từ kho về đỡ mua mới và gửi file tồn kho tô màu sẵn qua Mét mỗi tối. Có thể cấp thêm quyền <b>tự duyệt đơn xin nghỉ</b> của nhân viên, <b>tự nhận đơn online</b> và <b>sang đứng phụ</b> các tiệm khác.</li>
+                <li><b>Thuê thời vụ (áp dụng chung các tiệm):</b> Tối đa <b>2 người/tiệm</b>, tối đa <b>7 ngày</b>, lương gấp rưỡi (4% tỉ lệ bùng ca).</li>
               </ul>
             </div>
           </div>
           <div class="tip-pane" data-t="2">
             <div class="tip-card">
-              <strong>📈 Tăng Follow Fakebuc nhanh (mở Tích xanh 20k)</strong>
+              <strong>🏢 Lên Công ty &amp; Săn Hợp đồng trọn gói</strong>
               <ul class="tip-list">
-                <li><b>KOL ghé tiệm:</b> Phục vụ <b>5★</b> kéo tới <b>+25.000 follow/lần</b> (25% thành <i>fan cứng</i>
-                  — không bị tụt follow; 4★ ăn 60%; bị chê trừ 6–14%).</li>
-                <li><b>Người quen Idol Livestream:</b> Thụ động tăng <b>+15%</b> (thân) / <b>+30%</b> (rất thân) mọi
-                  nguồn follow; rủ live chung kéo +4–10% (tối đa <b>+20.000</b>, chọn người thật thà).</li>
-                <li><b>Đăng bài đúng giờ &amp; nhịp:</b> Canh giờ vàng thực tế Việt Nam <b>12h–13h &amp; 20h–22h</b>
-                  (×1,25 like; tránh 0h–5h bị ×0,55). Đăng <b>cách đúng 3 ngày/bài</b> (×1,2 like + giữ fan cứng; không
-                  spam ≥ 6 bài/3 ngày).</li>
-                <li><b>Nội dung chuẩn:</b> Dài 15–90 từ + ảnh 5★ + giá + liên hệ + 2–5 hashtag, không copy lặp bài cũ.
-                </li>
-                <li><b>Đơn Fakebuc 5★:</b> Tỷ lệ follow tăng <b>×2,5 (30%)</b> và vào thẳng fan cứng không tụt.</li>
+                <li><b>Chỉ đưa 6 loại tiệm có đơn doanh nghiệp vào Công ty:</b> Gồm <b>Hoa tươi, Lan, Bánh kem, May, Xôi, Cơm tấm</b> <i>(đổi ở quầy 1 Hành chính công › Đổi bên một tiệm — đổi xong rất lâu mới đổi lại được)</i>.</li>
+                <li><b>Tiệm chỉ bán khách lẻ cứ để ở Hộ kinh doanh:</b> Siêu thị, Khách sạn… không có đơn doanh nghiệp nên để Hộ kinh doanh cho nhẹ thuế.</li>
+                <li><b>Mẹo kéo thêm +12% khách doanh nghiệp:</b> Đưa <b>từ 2 loại tiệm trở lên</b> trong 6 loại trên vào Công ty và <b>khai đủ, nộp đủ thuế</b> — hồ sơ đẹp sẽ mở đơn doanh nghiệp (giá cao hơn khách lẻ <b>30%</b>), kéo thêm khách doanh nghiệp và mở lời mời <b>Hợp đồng trọn gói</b>.</li>
+                <li><b>Chừa sẵn vốn quay vòng:</b> Hợp đồng trọn gói làm trước rồi cuối tháng tiền mới chốt về tài khoản công ty, nên luôn giữ sẵn tiền nhập hàng.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>⚔️ Tiệm cạnh tranh (từ chương 4 — tròn 5 năm)</strong>
+              <strong>🧾 Mẹo cứu lỗi thuế, Kế toán riêng &amp; Cổ đông</strong>
               <ul class="tip-list">
-                <li><b>Cách làm quen:</b> Buổi sáng <i>(trước khi mở tiệm)</i>, mở bản đồ khu phố › chạm tiệm đối thủ ›
-                  bấm <b>Ghé xem</b> để nói chuyện.</li>
-                <li><b>Quen rồi</b> có thể ghé sáng hoặc nhắn <b>chat Mét › Bàn chuyện</b> <i>(lúc nào cũng được)</i> để
-                  làm 4 việc:
-                  <ol class="tip-sub">
-                    <li><b>Hỏi chuyện tiệm</b> (7 ngày/lần): Xem họ đang lời hay lỗ, còn gồng được mấy tháng.</li>
-                    <li><b>Rủ chia món</b> (mức <i>Bạn</i>): Gật đầu thì <b>60 ngày giảm nửa giành khách</b> <i>(người
-                        ích kỷ / nói dối có thể nuốt lời)</i>.</li>
-                    <li><b>Hỏi nguồn hàng</b> (mức <i>Bạn thân</i>): Chỉ mối đặt <b>Quảng Châu không thuế, khỏi bay</b>.
-                    </li>
-                    <li><b>Sang lại tiệm:</b> Lúc họ cạn vốn hoặc mới đóng cửa trong 2 tuần, vào <b>Ghé xem</b>
-                      <i>(sáng/ban ngày)</i> mua rẻ gần một nửa, còn nguyên đồ đạc.
-                    </li>
-                  </ol>
-                </li>
-                <li><b>Đừng bỏ tiệm quá lâu:</b> Nếu bạn không ghé tiệm quá <b>12 ngày/tháng</b>, những ngày bạn vắng
-                  tiền lời sẽ bị hụt <b>30%</b>; vắng quá <b>18 ngày/tháng</b> tiền lời tụt tới <b>70–90%</b> và nhân
-                  viên dễ xin nghỉ việc.</li>
+                <li><b>Cứu lỗi khi lỡ khai thiếu thuế:</b> Lỡ khai bớt doanh thu khách lẻ thì bấm <b>Khai bổ sung</b> <i>trước khi thuế báo kiểm tra</i> để <b>khỏi bị phạt</b> (chỉ đóng phần thiếu).</li>
+                <li><b>Tuyển Kế toán riêng:</b> Nên rủ người quen làm Kế toán <i>(hay gặp ở Hành chính công; nếu tuyển ngoài nhớ bấm Hỏi chỗ làm cũ)</i> để giảm thuế đúng luật, tự gửi báo cáo quý cho cổ đông và <b>Soi sổ</b> quán nhượng quyền giấu doanh thu.</li>
+                <li><b>Né bẫy Cổ đông:</b> Nhớ gửi báo cáo quý đúng hẹn, chia cổ tức đều và bấm <b>Hoàn tạm ứng</b> trong app <i>FBB Mobile</i> — đừng tiêu tiền công ty như tiền túi hay khai khống kẻo bị đòi kiểm toán và rút vốn.</li>
+                <li><b>Quán nhượng quyền:</b> Nhớ bấm <b>Kèm nghề</b> để tay nghề quán mới không bị kém làm khách chê ngược về thương hiệu mình.</li>
               </ul>
             </div>
           </div>
           <div class="tip-pane" data-t="3">
             <div class="tip-card">
-              <strong>🏆 Top 3 vị trí LÃI NHẤT (đông khách, thuê mềm)</strong>
+              <strong>📈 Tăng Follow Fakebuc nhanh (mở Tích xanh 20k)</strong>
               <ul class="tip-list">
-                <li><b>1. Gần bệnh viện:</b> <b>+30% khách</b> (cao nhất game), tiền thuê chỉ +10%.</li>
-                <li><b>2. Gần chợ:</b> <b>+25% khách</b>, tiền thuê chỉ +15%.</li>
-                <li><b>3. Gần chùa:</b> <b>+20% khách</b> mà <b>không đội tiền thuê (×1,0)</b>.</li>
-                <li><b>Combo đẹp nhất:</b> Gần bệnh viện + Gần chợ (hoặc Gần chùa) ở Phường Trung bình / Giàu.</li>
+                <li><b>KOL ghé tiệm:</b> Phục vụ <b>5★</b> kéo tới <b>+25.000 lượt theo dõi/lần</b> (25% thành <i>fan cứng</i> — không bị tụt; 4★ chỉ ăn 60%; bị chê bị trừ 6–14%).</li>
+                <li><b>Người quen Idol Livestream:</b> Thụ động tăng <b>+15%</b> (thân) hoặc <b>+30%</b> (rất thân) mọi nguồn theo dõi; rủ livestream chung kéo thêm 4–10% (tối đa <b>+20.000</b>, nhớ chọn người thật thà).</li>
+                <li><b>Đăng bài đúng giờ vàng &amp; nhịp:</b> Canh giờ thực tế Việt Nam <b>12h–13h và 20h–22h</b> (tăng 25% tương tác; tránh đăng lúc 0h–5h bị giảm gần một nửa). Đăng <b>cách đúng 3 ngày/bài</b> để tăng 20% tương tác và giữ fan cứng; đừng đăng dồn từ 6 bài trở lên trong 3 ngày.</li>
+                <li><b>Nội dung bài đăng chuẩn:</b> Dài 15–90 từ, kèm ảnh 5★, giá bán, thông tin liên hệ và 2–5 hashtag, không copy lặp lại bài cũ.</li>
+                <li><b>Đơn Fakebuc 5★:</b> Tỉ lệ tăng người theo dõi cao gấp <b>2,5 lần</b> (30%) và vào thẳng fan cứng không bị tụt.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>📐 Diện tích chuẩn 18–30 m² &amp; Vị trí nên tránh</strong>
+              <strong>⚔️ Tiệm cạnh tranh (từ chương 4) &amp; Luật vắng tiệm</strong>
               <ul class="tip-list">
-                <li><b>Diện tích đẹp:</b> Từ <b>15 m²</b> trở lên là đủ chuẩn (dưới 15 m² bị −10% vì chật). Không nên
-                  thuê quá <b>35 m²</b> vì từ 40 m² chỉ cộng thêm +5% mà tốn tiền thuê.</li>
-                <li><b>Không hời:</b> <i>Phố đi bộ</i> (thuê +40%, khách chỉ +10%), <i>Mặt tiền</i> (thuê +50%, khách
-                  +15%) và <i>Trong hẻm</i> (bị <b>−15% khách</b>).</li>
+                <li><b>Làm quen tiệm đối thủ (áp dụng chung cho mọi tiệm):</b> Buổi sáng <i>(trước khi mở tiệm)</i>, mở bản đồ khu phố › chạm tiệm đối thủ › bấm <b>Ghé xem</b> để nói chuyện.</li>
+                <li><b>Quen rồi</b> có thể ghé sáng hoặc nhắn <b>chat Mét › Bàn chuyện</b> lúc nào cũng được để làm 4 việc:
+                  <ol class="tip-sub">
+                    <li><b>Hỏi chuyện tiệm</b> (7 ngày/lần): Xem họ đang lời hay lỗ, còn trụ được mấy tháng.</li>
+                    <li><b>Rủ chia món</b> (mức <i>Bạn</i>): Gật đầu thì <b>60 ngày giảm nửa giành khách</b> <i>(người ích kỷ / nói dối có thể nuốt lời)</i>.</li>
+                    <li><b>Hỏi nguồn hàng</b> (mức <i>Bạn thân</i>): Chỉ mối đặt <b>Quảng Châu không thuế, khỏi cần bay</b>.</li>
+                    <li><b>Sang lại tiệm:</b> Lúc họ cạn vốn hoặc mới đóng cửa trong 2 tuần, vào <b>Ghé xem</b> ban ngày để mua lại rẻ gần một nửa, còn nguyên đồ đạc.</li>
+                  </ol>
+                </li>
+                <li><b>Đừng bỏ vắng tiệm lâu (luật chung mọi tiệm):</b> Không ghé tiệm quá <b>12 ngày/tháng</b> sẽ bị hụt <b>30% tiền lời</b> những hôm vắng; vắng quá <b>18 ngày/tháng</b> hụt tới <b>70–90%</b> và nhân viên dễ xin nghỉ việc.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-pane" data-t="4">
+            <div class="tip-card">
+              <strong>🏆 Top 3 vị trí LÃI NHẤT (đông khách, thuê mềm)</strong>
+              <ul class="tip-list">
+                <li><b>1. Gần bệnh viện:</b> <b>+30% khách</b> (cao nhất game), tiền thuê chỉ tăng 10%.</li>
+                <li><b>2. Gần chợ:</b> <b>+25% khách</b>, tiền thuê chỉ tăng 15%.</li>
+                <li><b>3. Gần chùa:</b> <b>+20% khách</b> mà <b>không bị đội tiền thuê</b>.</li>
+                <li><b>Combo đẹp nhất:</b> Gần bệnh viện + Gần chợ (hoặc Gần chùa) ở Phường Trung bình hoặc Phường Giàu.</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>📐 Diện tích 18–30 m², Vị trí né &amp; Cho thuê tạm</strong>
+              <ul class="tip-list">
+                <li><b>Diện tích đẹp:</b> Từ <b>15 m²</b> trở lên là đủ chuẩn (dưới 15 m² bị giảm 10% khách vì chật). Không nên thuê quá <b>35 m²</b> vì từ 40 m² chỉ thêm 5% khách mà tốn tiền nhà.</li>
+                <li><b>Vị trí không hời:</b> <i>Phố đi bộ</i> (thuê tăng 40%, khách chỉ tăng 10%), <i>Mặt tiền</i> (thuê tăng 50%, khách tăng 15%) và <i>Trong hẻm</i> (bị <b>giảm 15% khách</b>).</li>
+                <li><b>Mẹo mới — Cho thuê tạm mặt bằng:</b> Nếu có mặt bằng thuê đang bỏ trống hoặc chờ sửa chưa kịp bán, có thể đăng <b>Cho thuê tạm</b> vài tuần để gỡ tiền nhà hằng tuần.</li>
               </ul>
             </div>
           </div>
@@ -2432,48 +2565,37 @@
 
     <!-- ================= TAB 3: TIỆM LAN & CÂY CẢNH ================= -->
     <section id="tab-orchid" class="tab-pane">
-      <div class="card tips-card" id="orchidTipsCard">
+      <div class="card tips-card tips-collapsed" id="orchidTipsCard">
         <h2>
-          <span>📚 Cẩm nang Mẹo & Cơ chế Tiệm lan, cây cảnh & Hoa lụa</span>
+          <span>📚 Cẩm nang Mẹo &amp; Cơ chế Tiệm Lan &amp; Cây Cảnh</span>
           <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('orchidTipsCard')">📖 Xem hết</button>
-            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('orchidTipsCard')">Thu gọn ▴</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('orchidTipsCard')">Mở mẹo ▾</button>
           </span>
         </h2>
         <div class="tip-tabs">
           <button class="btn active" onclick="setCardTipTab('orchidTipsCard',0,this)">📍 Mặt bằng &amp; Mùa</button>
           <button class="btn" onclick="setCardTipTab('orchidTipsCard',1,this)">🪴 Ghép 5★ &amp; Màu lan</button>
-          <button class="btn" onclick="setCardTipTab('orchidTipsCard',2,this)">🏺 Chậu Quảng Châu &amp; Vựa Đà
-            Lạt</button>
-          <button class="btn" onclick="setCardTipTab('orchidTipsCard',3,this)">🌙 Ghép đêm, Thuê cây &amp; Hoa
-            lụa</button>
+          <button class="btn" onclick="setCardTipTab('orchidTipsCard',2,this)">🏺 Chậu Quảng Châu &amp; Vựa Đà Lạt</button>
+          <button class="btn" onclick="setCardTipTab('orchidTipsCard',3,this)">🌙 Ghép đêm, Thuê cây &amp; Trợ lý</button>
         </div>
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
-              <strong>📍 Mặt bằng &amp; Diện tích lãi nhất</strong>
+              <strong>📍 Mặt bằng, Điểm vàng 90 m² &amp; Công ty</strong>
               <ul class="tip-list">
-                <li><b>Vị trí ngon nhất:</b> Văn phòng, mặt tiền, có chỗ đậu xe (đông và chịu chi nhất).</li>
-                <li><b>Diện tích lãi nhất — 90 m²:</b> Chạm trần cả lượng khách, <b>36 chỗ kệ</b> lẫn <b>18 đơn chờ</b>
-                  (tháng Chạp lên <b>24 đơn</b>). Thuê 95–100 m² chỉ thêm kho. Vốn nhỏ chọn 45–60 m².</li>
-                <li><b>Lên Công ty (Hành chính công):</b> Mở <b>hợp đồng Lan / Thuê cây văn phòng</b> (tối đa 6 hợp
-                  đồng) và <b>Lan Tết Doanh nghiệp</b> (xuất VAT). Ghép tiệm Lan chung Công ty với ít nhất 1 tiệm
-                  <b>Hoa / Bánh kem / May</b> và giữ hồ sơ thuế sạch để kéo thêm tới <b>+12% khách doanh nghiệp</b> và
-                  mở thêm <b>Hợp đồng trọn gói</b>.
-                </li>
+                <li><b>Vị trí ngon nhất:</b> Văn phòng, Mặt tiền, Có chỗ đậu xe (khách vừa đông vừa chịu chi).</li>
+                <li><b>Diện tích lãi nhất — 90 m²:</b> Chạm trần cả lượng khách, <b>36 chỗ kệ</b> lẫn <b>18 đơn chờ</b> (tháng Chạp lên <b>24 đơn</b>). Thuê 95–100 m² chỉ thêm kho. Vốn nhỏ chọn 45–60 m².</li>
+                <li><b>Lên Công ty (Hành chính công):</b> Mở <b>hợp đồng Lan / Thuê cây văn phòng</b> (tối đa 6 hợp đồng) và <b>Lan Tết Doanh nghiệp</b>. Ghép tiệm Lan chung Công ty với ít nhất 1 tiệm khác trong nhóm 6 ngành <i>(Hoa, Lan, Bánh kem, May, Xôi, Cơm tấm)</i> và nộp đủ thuế để kéo thêm tới <b>+12% khách doanh nghiệp</b> và mở <b>Hợp đồng trọn gói</b>.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>📅 Mùa bán chạy &amp; Lưu ý vận hành</strong>
+              <strong>📅 Mùa bán chạy, Ngày trộm vía &amp; Lưu ý</strong>
               <ul class="tip-list">
-                <li><b>Tháng Chạp</b> đông nhất năm (chuộng tím đỏ &amp; vàng). Tuần trước <b>20/10, 8/3, 20/11</b> lan
-                  mini vọt <b>×3,5</b>. Tháng 7 âm vắng hẳn.</li>
-                <li><b>Cây xanh</b> (Kim tiền, Lưỡi hổ, Phát tài) không cần canh độ nở như lan hồ điệp.</li>
-                <li><b>Lưu ý kệ &amp; vắng tiệm:</b> Bình hoa lụa rộng chiếm <b>2 chỗ kệ</b>; có đơn lớn bên tiệm hoa về
-                  không kịp sẽ bị huỷ; không ghé tiệm quá <b>12 ngày/tháng</b> sẽ bị hụt 30–90% tiền lời những ngày
-                  vắng.</li>
-                <li><b>Tiệm cạnh tranh:</b> Sáng ghé làm quen chủ tiệm qua bản đồ › <b>Ghé xem</b> để rủ chia món, hỏi
-                  mối Quảng Châu không thuế hoặc sang lại giá rẻ lúc họ cạn vốn.</li>
+                <li><b>Mùa cao điểm:</b> <b>Tháng Chạp</b> đông nhất năm (khách chuộng màu tím đỏ và vàng). Tuần trước <b>20/10, 8/3, 20/11</b> lan mini bán chạy gấp <b>3,5 lần</b>. Tháng 7 âm vắng hẳn.</li>
+                <li><b>Ngày trộm vía &amp; ngày ế ngẫu nhiên:</b> Mỗi nửa tháng có 1 ngày khách đông bất ngờ và 1 ngày ế không báo trước (tính riêng với tiệm hoa; riêng Tháng Chạp và tuần 20/10, 8/3 không có ngày ế).</li>
+                <li><b>Cây xanh rất nhàn:</b> Kim tiền, Lưỡi hổ, Phát tài không cần canh độ nở như lan hồ điệp.</li>
+                <li><b>Tránh huỷ đơn &amp; mất lãi:</b> Có đơn lớn bên tiệm hoa mà về không kịp sẽ bị huỷ; nhớ ghé tiệm đều <i>(đừng bỏ vắng quá 12 ngày/tháng)</i> và có thể ghé làm quen tiệm lan đối thủ từ sáng giống tiệm hoa.</li>
               </ul>
             </div>
           </div>
@@ -2481,20 +2603,16 @@
             <div class="tip-card">
               <strong>⭐ Mẹo ghép 5★ &amp; Lách lỗi "Cân đối"</strong>
               <ul class="tip-list">
-                <li><b>Độ nở chuẩn 70–95%:</b> Dưới 50% bị chấm rớt sao nặng. Luôn xoay mặt hoa ra trước, chọn <b>Lót lá
-                    Nhiều</b> và cắm đúng thế.</li>
-                <li><b>Lách lỗi Cân đối:</b> Khi kho chỉ còn cành nở lệch nhau, cắm thế <b>Thác một bên</b> hoặc <b>Bậc
-                    thang</b> (2 thế này không chấm lỗi Cân đối).</li>
-                <li><b>Chậu vòm:</b> Phối theo từng mảng nhiều chùm, tránh chèn 1 chùm lạc màu.</li>
+                <li><b>Độ nở chuẩn 70–95%:</b> Dưới 50% bị chấm rớt sao rất nặng. Luôn xoay mặt hoa ra trước, chọn <b>Lót lá Nhiều</b> và cắm đúng thế.</li>
+                <li><b>Lách lỗi Cân đối:</b> Khi kho chỉ còn các cành nở lệch nhau, cắm thế <b>Thác một bên</b> hoặc <b>Bậc thang</b> (2 thế này không chấm lỗi Cân đối).</li>
+                <li><b>Chậu vòm:</b> Phối theo từng mảng nhiều chùm đều nhau, tránh chèn 1 chùm lạc màu.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🎨 Màu lan lời nhất &amp; Lan mini</strong>
+              <strong>🎨 Màu lan lời nhất &amp; Lan mini để bàn</strong>
               <ul class="tip-list">
-                <li><b>Thứ tự màu lời nhất:</b> <b>Vàng (×1,25)</b> &gt; Trắng đốm tím (×1,2) &gt; Đỏ/Tím đỏ (×1,15)
-                  &gt; Hồng (×1,1) &gt; Trắng/Tím (×1,0).</li>
-                <li><b>Lan mini để bàn:</b> Bán mạnh ở <b>Gần trường (×1,5)</b> và Văn phòng / Khu trọ / Hẻm (×1,3).
-                  Luôn chọn cành đứng dài, nở 70–95% (cành rủ bị chê).</li>
+                <li><b>Thứ tự màu bán lời nhất:</b> <b>Vàng</b> (+25% giá) đứng đầu, tiếp đến <b>Trắng đốm tím</b> (+20%), <b>Đỏ / Tím đỏ</b> (+15%), <b>Hồng</b> (+10%), cuối cùng là <b>Trắng / Tím</b> (giá chuẩn).</li>
+                <li><b>Lan mini để bàn:</b> Bán mạnh nhất ở <b>Gần trường</b> (đông gấp rưỡi), tiếp đến là <b>Văn phòng / Khu trọ / Hẻm</b> (tăng 30%). Luôn chọn cành đứng dài, nở 70–95% (cành rủ sẽ bị chê).</li>
               </ul>
             </div>
           </div>
@@ -2502,47 +2620,33 @@
             <div class="tip-card">
               <strong>🏺 Mẹo Chậu đẹp Quảng Châu</strong>
               <ul class="tip-list">
-                <li><b>Bày sẵn trên kệ</b> (chưa giữ cho đơn) giúp kéo thêm khách và tăng độ chịu chi cho mọi chậu trong
-                  tiệm (chậu vòm tính bằng 2 chậu).</li>
-                <li><b>Chọn đúng khách:</b> <i>Chủ shop, Spa, Soái ca</i> trả đủ <b>100%</b> giá chậu đẹp; <i>Phụ huynh,
-                    Cô giáo</i> hầu như không trả thêm → đừng ghép chậu sang cho nhóm này.</li>
-                <li><b>Nguồn nhập:</b> Chành Quảng Châu luôn rẻ hơn Sốp pi kể cả lúc giảm giá.</li>
+                <li><b>Bày sẵn trên kệ</b> (chậu chưa giữ cho đơn) giúp kéo thêm khách và làm khách chịu chi hơn cho mọi chậu trong tiệm (chậu vòm tính bằng 2 chậu).</li>
+                <li><b>Chọn đúng khách để ghép chậu sang:</b> <i>Chủ shop, Spa, Soái ca</i> chịu trả đủ <b>100%</b> giá chậu đẹp; còn <i>Phụ huynh, Cô giáo</i> hầu như không trả thêm nên đừng dùng chậu đắt cho nhóm này.</li>
+                <li><b>Nguồn nhập rẻ nhất:</b> Chành Quảng Châu luôn rẻ hơn Sốp pi kể cả khi Sốp pi giảm giá.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🚛 Vựa lan Đà Lạt &amp; Canh nở trên xe</strong>
               <ul class="tip-list">
-                <li><b>Lấy số chú Tám chủ vựa:</b> Đi Đà Lạt gặp 1 lần lấy số → từ đó buổi tối bấm thẳng <b>Nhập
-                    hàng</b> ngay trên thẻ tiệm lan <i>(hoặc gọi trong Danh bạ)</i> để đặt giá vựa từ xa, rẻ hơn hẳn
-                  Gian lan chợ hoa; có trợ lý có thể duyệt nhanh bảng kế hoạch nhập lan buổi tối.</li>
-                <li><b>Canh độ nở:</b> Lan vẫn tiếp tục nở trên xe chở về → chọn cây còn nụ vừa đủ để về tới tiệm nở đẹp
-                  <b>70–95%</b>.
-                </li>
+                <li><b>Lấy số chú Tám chủ vựa:</b> Đi Đà Lạt gặp 1 lần lấy số — từ đó buổi tối bấm thẳng <b>Nhập hàng</b> ngay trên thẻ tiệm lan <i>(hoặc gọi trong Danh bạ)</i> để đặt giá vựa từ xa, rẻ hơn hẳn Gian lan chợ hoa.</li>
+                <li><b>Canh độ nở khi đặt hàng:</b> Lan vẫn tiếp tục nở trên xe chở về nên chọn cây còn nụ vừa đủ, để về tới tiệm nở đúng chuẩn <b>70–95%</b>.</li>
               </ul>
             </div>
           </div>
           <div class="tip-pane" data-t="3">
             <div class="tip-card">
-              <strong>🌙 Ghép đêm, Thợ ghép &amp; Cho thuê cây</strong>
+              <strong>🌙 Ghép đêm &amp; Khóa khay lan xịn</strong>
               <ul class="tip-list">
-                <li><b>Ghép đêm (từ 22h):</b> Không tốn giờ ban ngày, bấm là xong ngay → dồn chậu vòm 20/30 cành &amp;
-                  hợp đồng lớn sang ghép đêm để ban ngày đứng quầy (<b>chủ đứng quầy khách không mặc cả</b>).</li>
-                <li><b>Khóa khay lan xịn:</b> Bật <b>Để chủ ghép</b> để thợ đại trà (thường chỉ ra 3★) không lấy làm phí
-                  cành.</li>
-                <li><b>Cho thuê cây:</b> <b>Lưỡi hổ</b> bền &amp; nhàn nhất, <b>Phát tài</b> xuống nhanh nhất, <b>Lan lễ
-                    tân</b> tiền thuê cao nhất nhưng 3 tuần phải đổi chậu (nhớ giữ tiền két chăm hàng tuần).</li>
+                <li><b>Ghép đêm (từ 22h):</b> Không tốn giờ ban ngày, bấm là xong ngay — dồn chậu vòm 20/30 cành và hợp đồng lớn sang ghép đêm để ban ngày đứng quầy <i>(chủ đứng quầy khách sẽ không mặc cả)</i>.</li>
+                <li><b>Khóa khay lan xịn:</b> Bật <b>Để chủ ghép</b> để thợ đại trà <i>(thường chỉ ghép ra 3★)</i> không lấy cành đẹp làm phí hàng.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🌺 Mẹo bán Hoa Lụa lời nhất</strong>
+              <strong>🪴 Cho thuê cây, Trợ lý đặt chậu &amp; Hoa lụa</strong>
               <ul class="tip-list">
-                <li><b>Học nghề cô Diệp sớm</b> (buổi sáng ở gần Trung tâm thương mại): Trước khi học, bình đẹp mấy giá
-                  gợi ý cũng chỉ ngang <b>3★</b>.</li>
-                <li><b>Dáng Tối giản:</b> Phải cắm <b>đủ từ 3 ô trở lên</b> (thiếu ô mất thưởng thoáng và tụt còn
-                  <b>3★</b>).
-                </li>
-                <li><b>Bão hoà quanh tiệm:</b> Bán dồn dập khách sẽ thưa dần, nghỉ một thời gian lại đông → ưu tiên xả
-                  mạnh dịp <b>Tết, Noel, 20/10, 8/3, Vu Lan</b> (được cộng thưởng mùa lễ nên rất dễ lên 5★).</li>
+                <li><b>Cho thuê cây văn phòng:</b> <b>Lưỡi hổ</b> bền và nhàn nhất, <b>Phát tài</b> xuống nhanh nhất, <b>Lan lễ tân</b> tiền thuê cao nhất nhưng cứ 3 tuần phải đổi chậu (nhớ chừa tiền két chăm cây hằng tuần).</li>
+                <li><b>Trợ lý tự đặt chậu rỗng (bản mới):</b> Có trợ lý thì tối có thể duyệt nhanh kế hoạch nhập lan; trợ lý còn tự đếm đơn hẹn từng cỡ chậu <i>(cả chậu mini, lan Tết, chậu thay văn phòng)</i> để tự đặt thêm chậu trên Sốp pi trước khi thiếu.</li>
+                <li><b>Bán kèm Hoa Lụa:</b> Bình hoa lụa cỡ rộng chiếm <b>2 chỗ kệ</b> — xem mẹo cắm &amp; bán 5★ chi tiết ngay ở tab <b>Build Hoa Lụa 5★</b>.</li>
               </ul>
             </div>
           </div>
@@ -2623,45 +2727,33 @@
     <section id="tab-mart" class="tab-pane">
       <div class="card tips-card tips-collapsed" id="martTipsCard">
         <h2>
-          <span>📚 Cẩm nang Mẹo & Cơ chế Siêu thị</span>
+          <span>📚 Cẩm nang Mẹo &amp; Cơ chế Siêu thị</span>
           <span class="hd-acts">
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('martTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('martTipsCard')">Mở mẹo ▾</button>
           </span>
         </h2>
         <div class="tip-tabs">
-          <button class="btn active" onclick="setCardTipTab('martTipsCard',0,this)">📐 Mặt bằng, Giá &amp; Thẻ
-            đỏ</button>
+          <button class="btn active" onclick="setCardTipTab('martTipsCard',0,this)">📐 Mặt bằng, Giá &amp; Thẻ đỏ</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',1,this)">👷 Nhân sự &amp; Tính cách</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',2,this)">📦 Kho, Nhà cung cấp &amp; Ôm hàng</button>
-          <button class="btn" onclick="setCardTipTab('martTipsCard',3,this)">🚀 Marketing, Thẻ &amp; Khách quen</button>
+          <button class="btn" onclick="setCardTipTab('martTipsCard',3,this)">🚀 Quảng bá, Thẻ &amp; Khách quen</button>
         </div>
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
               <strong>📏 Chọn diện tích siêu thị &amp; Xếp kệ</strong>
               <ul class="tip-list">
-                <li><b>Càng rộng càng lãi cao:</b> <b>95–98 m²</b> (vốn nhỏ ~300–320tr, 1 quầy, chưa cần Châm hàng/Bảo
-                  vệ) · <b>175–200 m²</b> (phủ đủ 132 món, từ 200 m² bắt buộc Bảo vệ) · <b>300–500 m²</b> (lãi cao nhất,
-                  càng rộng càng lãi nhiều — nên chọn mặt bằng có từ <b>2 đặc điểm đẹp trở lên</b> như <i>Khu dân cư,
-                    Văn phòng, Mặt tiền, Gần chợ, Chỗ đậu xe</i>).</li>
-                <li><b>Mẹo xếp kệ:</b> Mọi ô bán như nhau. Đẩy đồ uống ra <b>Kệ đôi</b> (0đ điện), ép <b>Tủ đông sát
-                    tường</b> vẫn đủ 8/8 rổ.</li>
-                <li><b>Vị trí nên tránh:</b> Tuyệt đối né <b>Trong hẻm (−35% khách)</b>.</li>
+                <li><b>Càng rộng càng lãi cao:</b> <b>95–98 m²</b> (vốn nhỏ ~300–320tr, 1 quầy, chưa cần Châm hàng/Bảo vệ) · <b>175–200 m²</b> (phủ đủ 132 món, từ 200 m² bắt buộc Bảo vệ) · <b>300–500 m²</b> (lãi cao nhất — nên chọn chỗ có từ <b>2 đặc điểm đẹp trở lên</b> như <i>Khu dân cư, Văn phòng, Mặt tiền, Gần chợ, Chỗ đậu xe</i>).</li>
+                <li><b>Mẹo xếp kệ:</b> Mọi ô bán như nhau. Đẩy đồ uống ra <b>Kệ đôi</b> (không tốn điện), ép <b>Tủ đông sát tường</b> vẫn đủ 8/8 rổ.</li>
+                <li><b>Vị trí cần né &amp; gỡ vốn:</b> Tuyệt đối né <b>Trong hẻm</b> (giảm 35% khách). Nếu lỡ thuê mặt bằng to chưa kịp gom tiền setup, có thể đăng <b>Cho thuê tạm</b> vài tuần để đỡ tiền nhà.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🔴 Mồi thẻ đỏ &amp; 🟡 Xả cận date 17:00</strong>
               <ul class="tip-list">
-                <li><b>Thẻ đỏ (tối đa 8 món):</b> Chạm kệ › chạm ô có hàng › bấm <b>Khuyến mãi</b>. Giữ giá gốc rồi giảm
-                  giá
-                  <b>10%</b> cho <b>3–4 món thiết yếu bán chạy</b> là ăn trọn trần <b>+10% khách vãng lai</b> mà vẫn
-                  lời.
-                </li>
-                <li><b>Xả hàng sắp hết hạn lúc 17:00 (khuyên chọn giảm 50%):</b> Vào <b>Nhập hàng › tab Chung › Hàng cận
-                    date</b> chọn sẵn 1 lần (áp dụng từ sáng mai, tự chạy mỗi ngày kể cả chưa có Quản lý): chọn <b>giảm
-                    giá 50%</b> để vét kịch trần <b>95%</b> <i>(mức 30% chỉ bán bớt ~72%; chỉ xả hàng bày trên kệ, không
-                    xả trong kho)</i>.</li>
+                <li><b>Thẻ đỏ (tối đa 8 món):</b> Chạm kệ › chạm ô có hàng › bấm <b>Khuyến mãi</b>. Giữ giá gốc rồi giảm <b>10%</b> cho <b>3–4 món thiết yếu bán chạy</b> là ăn trọn trần <b>+10% khách vãng lai</b> mà vẫn có lời.</li>
+                <li><b>Xả hàng sắp hết hạn lúc 17:00 (khuyên chọn giảm 50%):</b> Vào <b>Nhập hàng › tab Chung › Hàng cận date</b> chọn sẵn 1 lần (áp dụng từ sáng mai, tự chạy mỗi ngày kể cả chưa có Quản lý): chọn <b>giảm giá 50%</b> để vét kịch trần <b>95%</b> <i>(mức 30% chỉ bán bớt ~72%; chỉ xả hàng bày trên kệ, không xả trong kho)</i>.</li>
               </ul>
             </div>
           </div>
@@ -2669,15 +2761,10 @@
             <div class="tip-card tip-wide">
               <strong>👷 Mẹo Nhân sự, Châm hàng &amp; Quản lý</strong>
               <ul class="tip-list">
-                <li><b>Thu ngân kiêm châm hàng:</b> Khi rảnh quầy thu ngân tự đi châm (60% tốc độ nhân viên châm hàng).
-                  Đủ quầy thì bấm <b>Đứng quầy</b> thay 1 người để họ đi châm giúp miễn phí.</li>
-                <li><b>Chủ tự châm:</b> Đạt 80 món/giờ và có thể <b>châm sẵn buổi tối / trước giờ mở cửa</b>.</li>
-                <li><b>Tuyển &amp; né:</b> Ưu tiên Thu ngân <i>Nhanh tay</i> (+20% tốc độ, lương +5%). Tránh tuyệt đối
-                  tật <b>Tắt mắt / Ăn bớt</b> (lấy trộm 0,4% doanh thu/ngày — mất 6–10tr/tháng).</li>
-                <li><b>Quản lý:</b> Tự đặt hàng mỗi tối, thay nhân viên bị ốm và <b>hôm đi làm tự giảm giá 30%</b> hàng
-                  sắp hết hạn lúc 17:00 <i>(nếu bạn chưa tự chọn mức)</i>. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau
-                  tổng kết tháng để Quản lý gắn bó không xin nghỉ (nếu Quản lý có tính <i>Gắt gỏng</i> cũng sẽ đỡ khó
-                  tính với nhân viên hơn).</li>
+                <li><b>Thu ngân kiêm châm hàng:</b> Khi rảnh quầy thu ngân tự đi châm (tốc độ bằng 60% nhân viên châm hàng). Đủ quầy thì bấm <b>Đứng quầy</b> thay 1 người để họ đi châm giúp miễn phí.</li>
+                <li><b>Chủ tự châm:</b> Đạt 80 món/giờ và có thể <b>châm sẵn buổi tối hoặc trước giờ mở cửa</b>.</li>
+                <li><b>Tuyển &amp; né:</b> Ưu tiên Thu ngân <i>Nhanh tay</i> (+20% tốc độ, lương +5%). Tránh tuyệt đối tật <b>Tắt mắt / Ăn bớt</b> (lấy trộm 0,4% doanh thu mỗi ngày — mất 6–10tr/tháng).</li>
+                <li><b>Quản lý:</b> Tự đặt hàng mỗi tối, thay nhân viên bị ốm và <b>hôm đi làm tự giảm 30%</b> hàng sắp hết hạn lúc 17:00 <i>(nếu bạn chưa tự chọn mức)</i>. Nhớ <b>thưởng qua Mét trong 7 ngày</b> sau tổng kết tháng để Quản lý gắn bó không xin nghỉ (nếu Quản lý có tính <i>Gắt gỏng</i> cũng sẽ dịu tính với nhân viên hơn).</li>
               </ul>
             </div>
             <div class="tip-tbl-block">
@@ -2700,27 +2787,19 @@
             <div class="tip-card">
               <strong>🛡️ Hợp đồng Bên lớn &amp; Chống hư hàng tươi</strong>
               <ul class="tip-list">
-                <li><b>Hợp đồng Bên lớn (3–6 tháng):</b> Chiết khấu <b>2–6%</b>, nợ 15 ngày, đặc biệt <b>hoàn 50% giá
-                    vốn</b> hàng hết hạn. Nhớ trả nợ đúng hạn &amp; nhập đủ ≥ 90% trước ngày 20.</li>
-                <li><b>Hàng lạnh &amp; Rau:</b> Né <i>Bảo Ngân</i> (30% lô cận date) → ký <b>hợp đồng Tuyết Sơn</b>; sạp
-                  rau lớn ký <b>hợp đồng HTX Đồng Xanh</b> (+1 ngày tươi).</li>
-                <li><b>Tránh hư thịt/gà &amp; rau:</b> Không bày quá nhiều ô đồ hạn 2–3 ngày; trong màn hình <b>Nhập
-                    hàng</b> luôn giữ cố định <b>Số ngày bán = 1–2 ngày</b> <i>(đẹp nhất 2 ngày để vừa đủ hàng khô/nước
-                    giao cách ngày, vừa không để đồ tươi tồn chết trong kho)</i>.</li>
-                <li><b>Báo cáo tuần:</b> Có mục kê riêng <b>hàng sắp hết hạn</b> — nhớ mở xem để bớt ô bày món hay hư
-                  hoặc chọn <b>giảm giá 50%</b> cho hàng sắp hết hạn.</li>
+                <li><b>Hợp đồng Bên lớn (3–6 tháng):</b> Chiết khấu <b>2–6%</b>, nợ 15 ngày, đặc biệt <b>hoàn 50% giá vốn</b> hàng hết hạn. Nhớ trả nợ đúng hạn và nhập đủ từ <b>90% trở lên</b> trước ngày 20.</li>
+                <li><b>Hàng lạnh &amp; Rau:</b> Né <i>Bảo Ngân</i> (30% lô cận date), thay bằng ký <b>hợp đồng Tuyết Sơn</b>; sạp rau lớn nên ký <b>hợp đồng HTX Đồng Xanh</b> (+1 ngày tươi).</li>
+                <li><b>Tránh hư thịt/gà &amp; rau:</b> Không bày quá nhiều ô đồ hạn 2–3 ngày; trong màn hình <b>Nhập hàng</b> luôn giữ cố định <b>Số ngày bán = 1–2 ngày</b> <i>(đẹp nhất 2 ngày để vừa đủ hàng khô/nước giao cách ngày, vừa không để đồ tươi tồn chết trong kho)</i>.</li>
+                <li><b>Báo cáo tuần &amp; Đơn web (bản mới):</b> Mở báo cáo tuần xem mục <b>hàng sắp hết hạn</b> để bớt ô món hay hư. Nếu có <b>Đơn web siêu thị</b>, xe sẽ tới lấy chậm nhất lúc đóng cửa ngày hẹn nên nhớ chừa hàng kịp giao.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🌦️ Mốc ôm hàng mùa vụ &amp; Thời tiết</strong>
               <ul class="tip-list">
-                <li><b>Nắng nóng (T4–T5):</b> Giá nhập Nước +10%, Đông +8% &amp; dễ khan → từ <b>10/3</b> đặt ôm sớm 14
-                  món giải nhiệt.</li>
-                <li><b>Cận Tết (từ rằm Chạp):</b> Bánh kẹo <b>×2</b> (<i>Bánh quy thiếc ×3,2</i>), Nước ×1,6, Gia vị
-                  ×1,4, Khô/Mát ×1,3, Rau ×1,2 (<i>Cam/Táo/Chuối ×1,68</i>) → ôm sớm từ <b>mùng 8 Chạp</b>.</li>
-                <li><b>Rằm / Mùng 1 &amp; Trung Thu:</b> Rằm/Mùng 1 <i>Cam, Táo, Chuối</i> <b>×1,8</b>; Trung Thu Bánh
-                  kẹo ×1,4.</li>
-                <li><b>Mưa / Bão:</b> Rau đắt +7% đến +40% &amp; khan 50% (không cần mở thêm sạp rau).</li>
+                <li><b>Nắng nóng (Tháng 4–5):</b> Giá nhập Nước tăng 10%, Đồ đông tăng 8% và dễ khan hàng — từ <b>10/3</b> nên đặt ôm sớm 14 món giải nhiệt.</li>
+                <li><b>Cận Tết (từ rằm Chạp):</b> Bánh kẹo bán <b>gấp đôi</b> <i>(riêng Bánh quy thiếc gấp 3,2 lần)</i>, Nước tăng 60%, Gia vị tăng 40%, Khô/Mát tăng 30%, Rau tăng 20% <i>(Cam, Táo, Chuối tăng 68%)</i> — nên ôm sớm từ <b>mùng 8 Chạp</b>.</li>
+                <li><b>Rằm / Mùng 1 &amp; Trung Thu:</b> Rằm và Mùng 1 sức mua <i>Cam, Táo, Chuối</i> tăng <b>80%</b>; Trung Thu Bánh kẹo tăng 40%.</li>
+                <li><b>Mưa / Bão:</b> Rau đắt thêm 7–40% và khan 50% (không cần mở thêm sạp rau).</li>
               </ul>
             </div>
             <div class="tip-tbl-block">
@@ -2744,29 +2823,18 @@
             <div class="tip-card">
               <strong>📣 Phát tờ rơi, Hội siêu thị &amp; Thẻ thành viên</strong>
               <ul class="tip-list">
-                <li><b>Phát tờ rơi:</b> Gói khu (<b>1,2tr</b>, +2% tiếng vang) · Gói phường (<b>2,6tr</b>, +5% nổi
-                  tiếng). Phải <b>cách đủ 7 ngày</b> mới phát lại để không bị giảm nửa tác dụng.</li>
-                <li><b>Khai trương / Hội siêu thị:</b> Giá <b>10tr + 75k/m²</b> (tối đa 40tr, đặt trước 2 ngày). Khai
-                  trương (14 ngày đầu) kéo <b>×2,5 khách</b>; Hội siêu thị (cách 30 ngày) kéo <b>×2 khách</b>, ×1,15 giỏ
-                  hàng &amp; +8% tiếng vang.</li>
-                <li><b>Thẻ thành viên:</b> Mở 5tr + 500k/tháng. Chọn mức hoàn <b>2% là hời nhất</b> (giảm 22% rụng
-                  khách, +10% lên khách quen). Quét thẻ tốn +8 giây/khách ở quầy và <b>đã bật thì đừng tắt</b> (tắt rụng
-                  thẳng 12% khách quen).</li>
+                <li><b>Phát tờ rơi:</b> Gói khu (<b>1,2tr</b>, +2% tiếng vang) · Gói phường (<b>2,6tr</b>, +5% tiếng vang). Phải <b>cách đủ 7 ngày</b> mới phát lại để không bị giảm nửa tác dụng.</li>
+                <li><b>Khai trương / Hội siêu thị:</b> Giá <b>10tr + 75k/m²</b> (tối đa 40tr, đặt trước 2 ngày). Khai trương (14 ngày đầu) kéo khách <b>gấp 2,5 lần</b>; Hội siêu thị (cách 30 ngày) kéo khách <b>gấp đôi</b>, giỏ hàng tăng 15% và +8% tiếng vang.</li>
+                <li><b>Thẻ thành viên:</b> Mở 5tr + 500k/tháng. Chọn mức hoàn <b>2% là hời nhất</b> (giảm 22% rụng khách, +10% lên khách quen). Quét thẻ tốn thêm 8 giây/khách ở quầy và <b>đã bật thì đừng tắt</b> (tắt sẽ rụng thẳng 12% khách quen).</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🚀 4 nguyên tắc giữ Khách quen không tụt</strong>
               <ul class="tip-list">
                 <li><b>1. Không để trống kệ:</b> Phủ đủ hàng và châm kịp thời (hết hàng bị trừ hài lòng rất nặng).</li>
-                <li><b>2. 1–2 tháng đầu ưu tiên giá mềm:</b> Bật 3–6 Thẻ đỏ &amp; khoan tăng giá để lên khách quen nhanh
-                  gấp đôi; sang tháng 2–3 mới tăng nhóm màu xanh.</li>
-                <li><b>3. Giữ quầy không ùn quá 6 phút</b> (chờ quá 12 phút khách bỏ về) và thuê Bảo vệ sớm nếu siêu thị
-                  &gt;100 m².</li>
-                <li><b>4. Không đóng cửa nghỉ &amp; đừng bỏ tiệm lâu:</b> Mỗi ngày đóng cửa mất <b>−4% khách quen</b>
-                  &amp; −1,5% tiếng vang; không ghé siêu thị quá <b>12 ngày/tháng</b> sẽ bị hụt 30–90% tiền lời những
-                  ngày vắng.</li>
-                <li><b>Siêu thị cạnh tranh:</b> Sáng ghé làm quen chủ tiệm qua bản đồ › <b>Ghé xem</b> để rủ chia món
-                  (60 ngày giảm nửa giành khách) hoặc đợi họ cạn vốn sang lại giá rẻ.</li>
+                <li><b>2. 1–2 tháng đầu ưu tiên giá mềm:</b> Bật 3–6 Thẻ đỏ và khoan tăng giá để lên khách quen nhanh gấp đôi; sang tháng 2–3 mới tăng nhóm màu xanh.</li>
+                <li><b>3. Giữ quầy không ùn quá 6 phút</b> (chờ quá 12 phút khách bỏ về) và thuê Bảo vệ sớm nếu siêu thị rộng trên 100 m².</li>
+                <li><b>4. Không đóng cửa nghỉ &amp; đừng bỏ vắng lâu:</b> Mỗi ngày đóng cửa mất <b>4% khách quen</b> và 1,5% tiếng vang; ghé đều (tránh vắng quá 12 ngày/tháng) và có thể làm quen siêu thị cạnh tranh từ sáng để rủ chia món hoặc chờ sang lại giá rẻ.</li>
               </ul>
             </div>
           </div>
@@ -2925,8 +2993,7 @@
           </span>
         </h2>
         <div class="tip-tabs">
-          <button class="btn active" onclick="setCardTipTab('hotelTipsCard',0,this)">🗺️ Mua đất &amp; Sang
-            nhượng</button>
+          <button class="btn active" onclick="setCardTipTab('hotelTipsCard',0,this)">🗺️ Mua đất &amp; Sang nhượng</button>
           <button class="btn" onclick="setCardTipTab('hotelTipsCard',1,this)">🏗️ Mẫu xây &amp; Hầm xe</button>
           <button class="btn" onclick="setCardTipTab('hotelTipsCard',2,this)">⚖️ Giấy tờ &amp; Công an</button>
           <button class="btn" onclick="setCardTipTab('hotelTipsCard',3,this)">💰 Giá phòng &amp; Sao App</button>
@@ -2936,29 +3003,20 @@
         <div class="tip-body">
           <div class="tip-pane active" data-t="0">
             <div class="tip-card">
-              <strong>🗺️ Cách mua đất sổ đỏ, Gọi xây &amp; Sang nhượng Khách sạn</strong>
+              <strong>🗺️ Mua đất sổ đỏ, Gọi xây &amp; Sang nhượng</strong>
               <ul class="tip-list">
-                <li><b>Mua đất trống:</b> Ban ngày mở <b>app Tìm mặt bằng › Đất xây dựng › Tìm kiếm</b> <i>(kiểm tra qua
-                    các ngày vì ít tin rao)</i> → bấm Mua trả 1 lần để có sổ đỏ.</li>
-                <li><b>Người quen môi giới nhà đất:</b> Chỉ cần có số điện thoại môi giới, họ sẽ nhắn Mét báo lô &amp;
-                  giữ riêng 1 tuần. Người thật thà giảm <b>8–15%</b>; ai có tật <i>Nói dối / Ham tiền</i> thổi giá
-                  +15–30%.</li>
-                <li><b>Mua đứt tiệm đang thuê:</b> Chơi đủ <b>2 năm</b> (không nợ thuê) chủ nhà tự gọi chào bán; hoặc
-                  thuê đủ <b>180 ngày</b> chủ động gọi hỏi mua (50% đồng ý).</li>
-                <li><b>Gọi xây &amp; Bán khách sạn:</b> Có sổ đỏ rồi thì buổi tối gọi <b>anh Tư › Xây dựng</b> <i>(khách
-                    sạn xây trên Đất xây dựng vẫn tính vào <b>trần 10 cơ sở</b>)</i>. Mở đủ 14 ngày có thể rao bán (giá
-                  đất + 6 tháng lãi; phí 1%, thuế 2%).</li>
-                <li><b>Môi giới gọi hỏi mua (từ chương 4 — tròn 5 năm):</b> Bạn chỉ chịu <b>2% thuế thu nhập cá nhân</b>
-                  <i>(khỏi tốn 1% phí rao bán)</i>; bấm đòi thêm giá có <b>45%</b> chốt giá cao hơn.
-                </li>
+                <li><b>Mua đất trống:</b> Ban ngày mở <b>app Tìm mặt bằng › Đất xây dựng › Tìm kiếm</b> <i>(nhớ kiểm tra qua nhiều ngày vì ít tin rao)</i> rồi bấm Mua trả 1 lần để có sổ đỏ.</li>
+                <li><b>Môi giới nhà đất:</b> Chỉ cần có số môi giới, họ sẽ nhắn Mét báo lô và giữ riêng 1 tuần. Người thật thà giảm <b>8–15%</b>; ai có tật <i>Nói dối / Ham tiền</i> thổi giá thêm 15–30%.</li>
+                <li><b>Mua đứt tiệm đang thuê:</b> Chơi đủ <b>2 năm</b> (không nợ tiền nhà) chủ nhà tự gọi chào bán; hoặc thuê đủ <b>180 ngày</b> chủ động gọi hỏi mua (50% đồng ý).</li>
+                <li><b>Gọi xây &amp; Bán khách sạn:</b> Có sổ đỏ rồi thì buổi tối gọi <b>anh Tư › Xây dựng</b> <i>(khách sạn xây trên Đất xây dựng vẫn tính vào <b>trần 10 cơ sở</b>)</i>. Mở đủ 14 ngày có thể rao bán (giá đất + 6 tháng lãi; phí 1%, thuế 2%).</li>
+                <li><b>Môi giới gọi hỏi mua (từ chương 4 — tròn 5 năm):</b> Chỉ chịu <b>2% thuế thu nhập cá nhân</b> <i>(khỏi tốn 1% phí rao bán)</i>; bấm đòi thêm giá có <b>45%</b> chốt được giá cao hơn.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>📐 Điểm vàng 74–80 m² (Tối đa 20 phòng)</strong>
               <ul class="tip-list">
                 <li><b>Lô từ 74 m²</b> đã chạm trần tối đa <b>20 phòng</b> (Mini / Cao cấp cần tối thiểu 36 m²).</li>
-                <li><b>Tránh lô 70–73 m²</b> (thiếu vài m² tụt còn <b>15 phòng</b>, mất 25% doanh thu) và tránh lô
-                  &gt;100 m² (không thêm phòng mà đội tiền xây).</li>
+                <li><b>Tránh lô 70–73 m²</b> (thiếu vài m² tụt còn <b>15 phòng</b>, mất 25% doanh thu) và tránh lô <b>trên 100 m²</b> (không thêm phòng mà đội tiền xây).</li>
               </ul>
             </div>
           </div>
@@ -2966,22 +3024,16 @@
             <div class="tip-card">
               <strong>🏆 Chọn Mẫu xây &amp; Hạng nào lời nhất?</strong>
               <ul class="tip-list">
-                <li><b>Cao cấp (Tân cổ điển):</b> Tổng lãi ròng cao nhất nếu đúng Phường Giàu + Du lịch / Văn phòng,
-                  nhưng chi phí nặng (9 nhân viên lương ×1,15, không có khách giờ).</li>
-                <li><b>⭐ Mini Hiện đại (món hời ẩn):</b> Tiền xây chỉ hơn Mini thường <b>+3%</b> mà giá phòng cao hơn
-                  <b>+20%</b>, chỉ cần 6 nhân viên &amp; vẫn ăn khách giờ (35%) → <b>chơi Mini luôn chọn Hiện đại</b>.
-                </li>
-                <li><b>Nhà nghỉ:</b> Vốn xây rẻ hơn ~3 tỷ (không thang máy), không cần Bảo vệ, mạnh khách giờ (80%) →
-                  hợp Phường bình dân / Hẻm / Gần bệnh viện, chợ.</li>
+                <li><b>Cao cấp (Tân cổ điển):</b> Tổng lãi ròng cao nhất nếu đúng Phường Giàu + Du lịch hoặc Văn phòng, nhưng chi phí nặng (9 nhân viên, lương cao hơn 15%, không có khách giờ).</li>
+                <li><b>⭐ Mini Hiện đại (món hời ẩn):</b> Tiền xây chỉ hơn Mini thường <b>3%</b> mà giá phòng cao hơn tới <b>20%</b>, chỉ cần 6 nhân viên và vẫn ăn khách giờ (35%) — <b>chơi Mini luôn chọn Hiện đại</b>.</li>
+                <li><b>Nhà nghỉ:</b> Vốn xây rẻ hơn ~3 tỷ (không thang máy), không cần Bảo vệ, mạnh khách giờ (80%) — hợp Phường bình dân, Hẻm hoặc Gần bệnh viện, chợ.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🚗 Làm chỗ đỗ Ô tô NGAY lúc xây &amp; Né tự giành khách</strong>
               <ul class="tip-list">
-                <li><b>Làm chỗ đỗ ô tô ngay từ đầu:</b> Xây xong mới gọi sửa thêm bị đội giá <b>×1,5 lần</b>. Có chỗ đậu
-                  xe tăng giá phòng (+3% Mini / +6% Cao cấp), kéo khách ô tô <b>×1,5</b> và khách đoàn +30%.</li>
-                <li><b>Không xây 2 khách sạn cùng hạng trong 1 khu:</b> Khách bị chia đều nên tự giành khách với chính
-                  mình <i>(1 Cao cấp giữa khu Nhà nghỉ thì ít đụng)</i>.</li>
+                <li><b>Làm chỗ đỗ ô tô ngay từ đầu:</b> Xây xong mới gọi sửa thêm bị đội giá <b>gấp rưỡi</b>. Có chỗ đậu xe giúp tăng giá phòng (+3% Mini / +6% Cao cấp), kéo khách ô tô tăng <b>50%</b> và khách đoàn tăng <b>30%</b>.</li>
+                <li><b>Không xây 2 khách sạn cùng hạng trong 1 khu:</b> Khách bị chia đều nên tự giành khách với chính mình <i>(1 Cao cấp đặt giữa khu Nhà nghỉ thì ít đụng)</i>.</li>
               </ul>
             </div>
           </div>
@@ -2989,21 +3041,16 @@
             <div class="tip-card">
               <strong>📋 2 giấy bắt buộc trong 7 ngày đầu sau khi mở cửa</strong>
               <ul class="tip-list">
-                <li><b>1. Bổ sung ngành "Dịch vụ lưu trú"</b> vào giấy Hộ kinh doanh <i>(làm ở <b>Hành chính công</b>;
-                    thiếu sẽ bị phường lập biên bản phạt)</i>.</li>
-                <li><b>2. Xin giấy An ninh trật tự:</b> Nộp ở <b>Công an phường</b>, lệ phí chỉ <b>300.000đ</b>, chờ 5
-                  ngày làm việc.</li>
-                <li><b>Cảnh báo:</b> Chưa có giấy An ninh trật tự mà đón khách sẽ bị công an kiểm tra gấp 3 lần
-                  (12%/tối), phạt thẳng <b>10.000.000đ/lần</b>.</li>
+                <li><b>1. Bổ sung ngành "Dịch vụ lưu trú"</b> vào giấy Hộ kinh doanh <i>(làm ở <b>Hành chính công</b>; thiếu sẽ bị phường lập biên bản phạt)</i>.</li>
+                <li><b>2. Xin giấy An ninh trật tự:</b> Nộp ở <b>Công an phường</b>, lệ phí chỉ <b>300.000đ</b>, chờ 5 ngày làm việc.</li>
+                <li><b>Cảnh báo:</b> Chưa có giấy An ninh trật tự mà đón khách sẽ bị công an kiểm tra gấp 3 lần (12%/tối), phạt thẳng <b>10.000.000đ/lần</b>.</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🚔 Quên khai báo lưu trú phạt 500k/khách</strong>
               <ul class="tip-list">
-                <li>Mỗi khách nhận phòng bắt buộc bấm <b>Khai báo lưu trú</b> trên máy lễ tân. Công an kiểm tra tối thấy
-                  khách chưa khai phạt <b>500.000đ/khách</b> (tối đa 5.000.000đ/lần).</li>
-                <li><b>Mẹo nhàn:</b> Thuê <b>Lễ tân</b> đi làm → tự khai báo cho mọi khách, kể cả khai bù giúp khách chủ
-                  tự nhận trước đó.</li>
+                <li>Mỗi khách nhận phòng bắt buộc bấm <b>Khai báo lưu trú</b> trên máy lễ tân. Công an kiểm tra tối thấy khách chưa khai phạt <b>500.000đ/khách</b> (tối đa 5.000.000đ/lần).</li>
+                <li><b>Mẹo nhàn:</b> Thuê <b>Lễ tân</b> đi làm sẽ tự khai báo cho mọi khách, kể cả khai bù giúp khách chủ tự nhận trước đó.</li>
               </ul>
             </div>
           </div>
@@ -3012,18 +3059,15 @@
               <strong>🏷️ Đổi Hạng miễn phí &amp; Cấm "treo biển sang hơn nhà"</strong>
               <ul class="tip-list">
                 <li>Tab <i>Lưu trú</i> buổi tối cho <b>đổi hạng miễn phí</b> ngay lập tức.</li>
-                <li><b>Cấm nâng hạng khống:</b> Xây Nhà nghỉ/Mini nhưng treo biển Cao cấp khách sẽ chấm <b>2–3★</b>, tụt
-                  sạch điểm App.</li>
+                <li><b>Cấm nâng hạng khống:</b> Xây Nhà nghỉ/Mini nhưng treo biển Cao cấp khách sẽ chấm <b>2–3★</b>, tụt sạch điểm App.</li>
                 <li><b>Hạ hạng không bị phạt sao</b> (chỉ bớt khách chi mạnh).</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>⭐ Giữ ≥ 4,7★ App &amp; Bẫy hoa hồng khách bùng phòng</strong>
+              <strong>⭐ Giữ từ 4,7★ App &amp; Bẫy hoa hồng khách bùng phòng</strong>
               <ul class="tip-list">
-                <li><b>Giữ App ≥ 4,2★</b> để tăng tiếng vang (<b>≥ 4,7★</b> lên nhanh nhất; dưới 4,0★ bị tụt). Đặt đắt
-                  hơn giá gợi ý bị trừ sao nặng. <b>Thứ 7 &amp; Chủ nhật</b> khách tự tăng <b>×1,3</b>.</li>
-                <li><b>Khách đặt không tới (bùng phòng):</b> Khách đặt App không tới thì hôm sau nhớ vào tab <i>Đặt</i>
-                  bấm <b>báo App</b> để khỏi mất oan hoa hồng <i>(có lễ tân tự báo giúp)</i>.</li>
+                <li><b>Giữ App từ 4,2★ trở lên</b> để tăng tiếng vang (<b>từ 4,7★</b> lên nhanh nhất; dưới 4,0★ bị tụt). Đặt đắt hơn giá gợi ý bị trừ sao nặng. <b>Thứ 7 &amp; Chủ nhật</b> khách tự tăng <b>30%</b>.</li>
+                <li><b>Khách đặt không tới (bùng phòng):</b> Khách đặt App không tới thì hôm sau nhớ vào tab <i>Đặt</i> bấm <b>báo App</b> để khỏi mất oan hoa hồng <i>(có lễ tân tự báo giúp)</i>.</li>
               </ul>
             </div>
           </div>
@@ -3031,43 +3075,32 @@
             <div class="tip-card">
               <strong>🌸🍰 Lấy hoa &amp; bánh từ tiệm nhà (Gói Trang trí phòng)</strong>
               <ul class="tip-list">
-                <li>Khách đặt trước hay kèm gói trang trí: <b>Sinh nhật (600k)</b>, <b>Kỷ niệm (500k)</b>, <b>Tân hôn
-                    (800k)</b> <i>(Cao cấp nhân ×1,35)</i>.</li>
-                <li>Nếu đã mở <b>Tiệm Hoa tươi / Tiệm Bánh</b>, khách sạn tự lấy đồ tiệm nhà: riêng bánh sinh nhật chỉ
-                  tốn vốn <b>120k</b> thay vì mua ngoài 250k → lời cả 2 đầu.</li>
+                <li>Khách đặt trước hay kèm gói trang trí: <b>Sinh nhật (600k)</b>, <b>Kỷ niệm (500k)</b>, <b>Tân hôn (800k)</b> <i>(riêng hạng Cao cấp giá gói tăng thêm 35%)</i>.</li>
+                <li>Nếu đã mở <b>Tiệm Hoa tươi / Tiệm Bánh</b>, khách sạn tự lấy đồ tiệm nhà: riêng bánh sinh nhật chỉ tốn vốn <b>120k</b> thay vì mua ngoài 250k nên lời cả 2 đầu.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🥤 Trick Xe nước đậu ngay trước cửa Khách sạn</strong>
+              <strong>🥤 Mẹo đẩy Xe nước đậu ngay trước cửa Khách sạn</strong>
               <ul class="tip-list">
                 <li>Có <b>Xe nước</b> thì buổi tối đẩy xe đậu ngay <b>trước cửa Khách sạn của mình</b>.</li>
-                <li>Khách ở khách sạn hay xuống mua nước, đồng thời bạn <b>kiêm luôn trực lễ tân</b>: có khách tới quầy
-                  hay chuông reo là màn xe nước báo ngay, bấm sang tiếp không tốn thời gian di chuyển.</li>
+                <li>Khách ở khách sạn hay xuống mua nước, đồng thời bạn <b>kiêm luôn trực lễ tân</b>: có khách tới quầy hay chuông reo là màn xe nước báo ngay, bấm sang tiếp không tốn thời gian di chuyển.</li>
               </ul>
             </div>
           </div>
           <div class="tip-pane" data-t="5">
             <div class="tip-card">
-              <strong>🌙 Mẹo tiết kiệm lương, Tạp vụ ngoài &amp; Thời vụ</strong>
+              <strong>🌙 Mẹo tiết kiệm lương &amp; Gọi Tạp vụ ngoài</strong>
               <ul class="tip-list">
-                <li><b>Nhà nghỉ không xếp ca đêm:</b> Lễ tân ca ngày tự trực đêm, <b>không cần Bảo vệ</b>. Dưới <b>6
-                    phòng</b> lễ tân tự dọn luôn, chưa cần thuê Buồng phòng.</li>
-                <li><b>Tạp vụ dọn ngoài:</b> Chỉ <b>30.000đ/lượt</b> (25 phút) → phòng ít hoặc ngày khách trả phòng dồn
-                  gọi
-                  tạp vụ ngoài lời hơn nuôi thêm người.</li>
-                <li><b>Thời vụ &amp; Vắng tiệm:</b> Thuê thời vụ tối đa 2 người/tiệm, tối đa 7 ngày (lương ×1,5). Không
-                  nên bỏ vắng quá <b>12 ngày/tháng</b> để khỏi bị hụt 30–90% tiền lời những ngày không ghé.</li>
+                <li><b>Nhà nghỉ không xếp ca đêm:</b> Lễ tân ca ngày tự trực đêm, <b>không cần Bảo vệ</b>. Dưới <b>6 phòng</b> lễ tân tự dọn luôn, chưa cần thuê Buồng phòng.</li>
+                <li><b>Tạp vụ dọn ngoài:</b> Chỉ <b>30.000đ/lượt</b> (25 phút) — phòng ít hoặc ngày khách trả phòng dồn thì gọi tạp vụ ngoài lời hơn nuôi thêm người.</li>
+                <li><b>Nhắc gọn:</b> Có thể thuê thời vụ lúc quá tải (tối đa 2 người, 7 ngày) và nhớ ghé đều để tránh vắng quá 12 ngày/tháng.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🥤 Minibar &amp; Chủ đứng quầy</strong>
+              <strong>🥤 Minibar (tủ lạnh phòng) &amp; Chủ đứng quầy</strong>
               <ul class="tip-list">
-                <li><b>Minibar:</b> Nước suối miễn phí (0đ), chỉ <b>nước ngọt lon</b> mới lãi (vốn 9k, bán <b>15k</b>).
-                  <b>Mẹo:</b> kiểm kho và <b>nhập sẵn thùng nước ngay buổi tối</b> <i>(trong bảng quản lý buổi tối)</i>
-                  để không bao giờ cạn nước ngọt giữa ca ban ngày.
-                </li>
-                <li><b>Chủ đứng quầy:</b> Có thể bớt giá nhẹ chốt khách hỏi giá (lễ tân luôn giữ cứng giá niêm yết).
-                </li>
+                <li><b>Minibar:</b> Nước suối miễn phí (0đ), chỉ <b>nước ngọt lon</b> mới lãi (vốn 9k, bán <b>15k</b>). <b>Mẹo:</b> kiểm kho và <b>nhập sẵn thùng nước ngay buổi tối</b> <i>(trong bảng quản lý buổi tối)</i> để không bao giờ cạn nước ngọt giữa ca ban ngày.</li>
+                <li><b>Chủ đứng quầy:</b> Có thể bớt giá nhẹ chốt khách hỏi giá (lễ tân luôn giữ cứng giá niêm yết).</li>
               </ul>
             </div>
             <div class="tip-tbl-block">
@@ -3140,6 +3173,274 @@
           </select>
         </div>
         <div id="htOutput"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: TIỆM ÁO CƯỚI ================= -->
+    <section id="tab-bridal" class="tab-pane">
+      <div class="card tips-card tips-collapsed" id="bridalTipsCard">
+        <h2>
+          <span>📚 Cẩm nang Mẹo ẩn &amp; Cơ chế Tiệm Áo Cưới</span>
+          <span class="hd-acts">
+            <button class="btn js-tips-all" onclick="toggleCardTipsAll('bridalTipsCard')">📖 Xem hết</button>
+            <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('bridalTipsCard')">Mở mẹo ▾</button>
+          </span>
+        </h2>
+        <div class="tip-tabs">
+          <button class="btn active" onclick="setCardTipTab('bridalTipsCard',0,this)">📍 Mặt bằng &amp; Showroom</button>
+          <button class="btn" onclick="setCardTipTab('bridalTipsCard',1,this)">👗 Phối đồ &amp; Bí mật ẩn</button>
+          <button class="btn" onclick="setCardTipTab('bridalTipsCard',2,this)">💰 Chốt đơn &amp; Quảng Châu</button>
+          <button class="btn" onclick="setCardTipTab('bridalTipsCard',3,this)">⚠️ Bẫy tụt sao &amp; Rủi ro</button>
+          <button class="btn" onclick="setCardTipTab('bridalTipsCard',4,this)">📅 Mùa cưới &amp; Nhân sự</button>
+        </div>
+        <div class="tip-body">
+          <div class="tip-pane active" data-t="0">
+            <div class="tip-card">
+              <strong>📐 Thuê mặt bằng: đẹp nhất là 54–80 m²</strong>
+              <ul class="tip-list">
+                <li><b>Đừng thuê quá chật cũng đừng thuê quá rộng:</b> Thuê dưới <b>26 m²</b> tiệm bị chật nên vắng khách; còn thuê <b>trên 80 m²</b> lại bị trống trải (mất khoảng 10% khách so với tiệm 80 m² mà tiền thuê lại đắt hơn nhiều).</li>
+                <li><b>Đủ 54 m² là tối đa 3 nhân viên:</b> Dù bạn thuê rộng hơn nữa cũng không thuê thêm được người. Riêng <b>80 m²</b> đã treo được <b>36 chiếc</b> — thừa đủ treo hết 18 mẫu váy + 3 bộ vest trong game kèm đồ dự phòng.</li>
+                <li><b>Vị trí đông khách &amp; chịu chi nhất:</b> Nên chọn khu <b>Văn phòng</b> hoặc <b>Du lịch</b>; ưu tiên chỗ có <b>Phố đi bộ, Mặt tiền, Khu văn phòng, Khu dân cư, Chỗ đậu xe</b>. <b>Tránh xa Hẻm</b> và <b>Gần bệnh viện</b> vì cực ít khách cưới.</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>🏛️ Muốn mở tiệm lớn thì mua đất xây Showroom</strong>
+              <ul class="tip-list">
+                <li><b>Showroom 1 (70 m² · 2 tầng · bản vẽ 120tr):</b> Treo tới <b>84 váy</b>, thuê được <b>5 nhân viên</b>, đông khách hơn hẳn tiệm thuê và sẵn trang trí đẹp.</li>
+                <li><b>Showroom 2 (150 m² · 2 tầng · bản vẽ 250tr):</b> Treo tới <b>150 váy</b>, thuê <b>7 nhân viên</b>, khách cực đông và toàn khách chi mạnh (tích hợp sẵn Studio sang trọng, không bị phạt vì rộng như tiệm thuê).</li>
+                <li><b>2 kiểu bán đang mở:</b> Tiệm hỗ trợ cả <b>Cho thuê</b> và <b>Bán đứt</b> (bật/tắt tùy ý ngay trong bảng quản lý tiệm).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-pane" data-t="1">
+            <div class="tip-card">
+              <strong>🕵️ Mẹo xử lý 8 Bí mật ẩn của cô dâu</strong>
+              <ul class="tip-list">
+                <li><b>Bí mật "Mẹ chồng ngại váy hở" (rất dễ nhầm!):</b> Đừng chọn váy <i>Kín đáo</i> — thực tế váy <b>Hở nhẹ</b> lại hợp ý khách nhất (chấm điểm cao gấp đôi váy Kín đáo!).</li>
+                <li><b>"Chú rể ngại đồ đen":</b> Tuyệt đối <b>tránh Tuxedo đen</b> (bị trừ rất nặng); chọn <b>Vest ngà</b> hoặc <b>Áo dài gấm</b> sẽ được cộng điểm đẹp.</li>
+                <li><b>Khi chưa hỏi ra cô dâu thích kín hay hở:</b> Cứ chọn váy <b>Hở nhẹ</b> cho an toàn — khách thích Quyến rũ không bị trừ điểm, còn khách thích Kín đáo cũng chỉ trừ rất nhẹ.</li>
+                <li><b>Nhớ hỏi chuyện trước khi lấy váy:</b> Khai thác ra bí mật ẩn (sợ váy nặng, mê hoa, mẹ thích đỏ, muốn nổi nhất tiệc…) ảnh hưởng rất lớn đến điểm hài lòng.</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>👑 Bẫy đeo Voan, Áo dài &amp; Đơn Bán đứt</strong>
+              <ul class="tip-list">
+                <li><b>Khách Mua đứt không cần chọn Tóc &amp; Makeup:</b> Đơn bán đứt chỉ chấm 3 món <b>Váy + Vest + Phụ kiện</b> — đừng mất công chọn tóc hay trang điểm.</li>
+                <li><b>Cẩn thận khi đeo thêm Voan:</b> Chỉ có đúng <b>5 mẫu váy</b> hợp đeo Voan kèm Vương miện (<i>Satin ngà, Ren trắng, Đỏ trắng hoa ren, Trời sao xanh, Satin nơ lớn</i>). Đeo Voan cho <b>13 mẫu còn lại sẽ bị trừ điểm ngược</b>!</li>
+                <li><b>Luật Áo dài:</b> Cô dâu mặc <i>Áo dài đỏ thêu</i> <b>bắt buộc</b> đi cùng <b>Áo dài gấm</b> và <b>Khăn vành</b> (hoặc Hoa cài). Váy cưới Tây tuyệt đối không ghép Áo dài gấm hay Khăn vành kẻo mất sạch điểm.</li>
+                <li><b>Đơn Thuê luôn chọn kèm Makeup:</b> Chọn đủ Tóc + Makeup vừa ăn trọn điểm vừa thu đủ <b>600k</b> (vốn chỉ 220k, lời ngay 380k); bỏ Makeup bị cắt nửa tiền làm đẹp và mất gần hết điểm phần này.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-pane" data-t="2">
+            <div class="tip-card">
+              <strong>🎯 Mẹo chốt đơn &amp; Kéo khách VIP chịu chi</strong>
+              <ul class="tip-list">
+                <li><b>Đừng chọn đồ vượt quá túi tiền khách:</b> Tổng đơn nằm trong ngân sách (đẹp nhất là hơi thấp hơn khoảng 10%) thì khách chốt rất dễ; cứ <b>vượt quá ngân sách</b> là tỷ lệ khách từ chối tăng vọt.</li>
+                <li><b>Khi nào nên bấm Giảm giá?</b> Giảm <b>10% tiền đơn</b> sẽ giúp tăng đáng kể khả năng chốt — rất nên bấm khi giá hơi sát ngân sách hoặc gặp khách khó tính.</li>
+                <li><b>Nâng Trang trí lên "Studio sang trọng" (70tr) càng sớm càng tốt:</b> Không chỉ giúp tiệm đông khách hơn mà còn <b>kéo rất nhiều cặp đôi nhà giàu</b> vào tiệm (chịu chi tới 21tr tiền thuê hoặc 220tr mua đứt để chốt được mấy mẫu váy VIP đắt nhất).</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>🚢 Mẹo hốt bạc: Nhập Quảng Châu về Bán Đứt</strong>
+              <ul class="tip-list">
+                <li><b>Nhập thường để Bán đứt lời khá mỏng:</b> Chỉ lãi khoảng 12–20% trên giá nhập, không lời bằng cho thuê lâu dài.</li>
+                <li><b>Bí kíp Quảng Châu:</b> Đi đánh hàng <b>Quảng Châu</b> mua váy rẻ hơn <b>20%</b>, nhưng mang về tiệm <b>Bán đứt</b> vẫn bán đúng giá niêm yết nên <b>lãi thực nhảy vọt lên ~45%/chiếc</b> (riêng chiếc <i>Lam ngọc hoàng gia</i> bán 1 cái lời hơn 45 triệu!).</li>
+                <li><b>Nhập thường để Cho Thuê:</b> Các mẫu mau thu hồi vốn nhất (cho thuê khoảng 8 lần là gỡ vốn): <i>Ren trắng, Tiên hồng, Rượu vang, Hồng nhung</i>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-pane" data-t="3">
+            <div class="tip-card">
+              <strong>🚨 Bẫy váy cũ sau 17 lần mặc &amp; Phạt vỡ đơn</strong>
+              <ul class="tip-list">
+                <li><b>Thanh lý váy ngay khi đủ 17 lần cho thuê:</b> Dù váy dùng được tối đa 25 lần, nhưng từ <b>lần thứ 18</b> khách mặc sẽ chê váy sờn cũ và <b>tự động trừ thẳng 1★</b>!</li>
+                <li><b>Mỗi đơn thuê giữ váy 3 ngày liên tiếp:</b> Tính từ hôm trước cưới, ngày cưới cho tới hôm sau trả váy — nên có bản dự phòng cho các mẫu hay được đặt vào mùa cưới.</li>
+                <li><b>Tránh để thiếu váy phải đổi hoặc hủy:</b> Đổi sang mẫu khác vừa bị <b>giảm 20% tiền</b> vừa <b>tụt 1★</b>; vỡ đơn không có váy giao bị <b>đền gấp đôi tiền cọc</b> (tiền cọc là 30% đơn) + ăn 1★.</li>
+                <li><b>Giữ sao tiệm trên 3★:</b> Khách bất mãn (1–2★) rất hay viết đánh giá xấu; tiệm tụt dưới 3★ sẽ khiến khách mới vào trả giá bèo hơn hẳn.</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>🌧️ Cẩn thận rách/bẩn váy ở tiệc Ngoài trời &amp; Váy nặng</strong>
+              <ul class="tip-list">
+                <li><b>Tiệc Sân vườn, Bãi biển và Rạp ở nhà</b> làm váy dễ bị dơ nặng (giặt tốn gấp đôi) và rách cao hơn hẳn tiệc ở Nhà hàng / Khách sạn.</li>
+                <li><b>Váy nặng nhiều tầng</b> (như <i>Công chúa pha lê, Lam ngọc, Mây ngàn tầng</i>…) đi tiệc ngoài trời càng dễ rách hơn nữa.</li>
+                <li><b>Khách chỉ đền 60% tiền sửa</b>, 40% còn lại tiệm tự chịu và váy đang sửa không kịp giao đơn kế tiếp — nên nếu khách tổ chức ngoài trời, ưu tiên tư vấn các mẫu váy gọn nhẹ.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tip-pane" data-t="4">
+            <div class="tip-card">
+              <strong>📅 Mùa cưới, Giờ đông khách &amp; Quà thưởng ẩn</strong>
+              <ul class="tip-list">
+                <li><b>Gom váy &amp; nâng trang trí từ Tháng 7–8 dương:</b> Lúc mới mở tiệm chủ yếu là khách đặt gấp, nhưng chạy quen rồi phần lớn khách sẽ <b>đặt trước 2–3 tháng</b>. Mùa cưới đông gấp đôi rơi vào <b>Tháng 10–12 dương, Tháng 1, Cuối tuần và Đầu xuân</b> nên phải chuẩn bị sẵn từ Tháng 7–8! Vắng nhất là <b>Tháng 7 âm (Cô hồn)</b> và <b>Tết</b>.</li>
+                <li><b>Khung giờ đông khách nhất ngày:</b> <b>17:00 – 20:00</b> (khách ghé rất đông, nên trực tiệm giờ này). Giờ trưa <b>12:00 – 14:00</b>, sáng sớm trước 9h và tối sau 20h khá vắng.</li>
+                <li><b>Thưởng ẩn khi phối đồ đẹp:</b> Bộ đồ đạt điểm rất cao (<b>từ 86đ trở lên</b>) gần một nửa số khách sẽ <b>boa thêm tiền tip</b> lúc trả váy; khách chấm <b>5★</b> còn hay <b>giới thiệu bạn bè</b> tới tiệm!</li>
+              </ul>
+            </div>
+            <div class="tip-card">
+              <strong>👥 Tuyển nhân viên Tiệm Áo Cưới: Nên săn &amp; Nên né</strong>
+              <ul class="tip-list">
+                <li><b>⭐ Tinh ý (ưu tiên số 1):</b> Tự hỏi và đọc ra Bí mật ẩn &amp; Ngân sách của khách cực giỏi — đáng tiền nhất dù lương cao hơn chút.</li>
+                <li><b>⭐ Khéo nói:</b> Giúp khách dễ gật đầu chốt đơn hơn hẳn.</li>
+                <li><b>✓ Nhanh nhẹn:</b> Tiếp khách nhanh, đỡ bị dồn hàng vào giờ cao điểm 17h–20h. <b>Kỹ tính:</b> đọc khách khá tốt nhưng làm hơi chậm.</li>
+                <li><b>✕ Tuyệt đối né:</b> <b>Ngại hỏi</b> (rất ít khi hỏi ra bí mật &amp; ngân sách khách nên rất dễ phối sai), <b>Vội vàng</b>, <b>Hay quên</b> và <b>Trầm tính</b>.</li>
+                <li><b>Trợ lý đứng phụ (bản mới):</b> Có thể cử Trợ lý sang Tiệm Áo Cưới để tư vấn, giao và nhận váy như nhân viên bán hàng lúc đông khách.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card box-card box-collapsed" id="bridalCostCard">
+        <h2>
+          <span>🧮 Dự tính Tiền Thuê / Xây Showroom, Setup &amp; Lãi Tiệm Áo Cưới</span>
+          <span class="hd-acts">
+            <span class="pill" id="brCostPill">60 m² · Điểm vàng</span>
+            <button class="btn js-box-col" onclick="toggleBoxCollapse('bridalCostCard')">Mở tính ▾</button>
+          </span>
+        </h2>
+        <div class="box-body">
+          <div class="mp-subhd">
+            <span>📍 Đặc điểm mặt bằng <small style="font-weight:500">(bấm chọn nhiều chỗ cùng lúc)</small>: <b id="brMultLbl">×1,80</b></span>
+            <button class="mp-clear-btn" onclick="clearSpotFeats('bridal')">✕ Bỏ chọn</button>
+          </div>
+          <div class="mart-chips" id="brFeatChips"></div>
+          <div class="mp-setup-grid g4">
+            <label class="area-box" id="brAreaWrap" title="Diện tích mặt bằng thuê Tiệm Áo Cưới: 18–100 m² (Điểm vàng: 54–80 m²)">
+              <span>📐 Diện tích:</span>
+              <input type="number" id="brArea" min="18" max="100" step="1" value="60" oninput="renderBridalCost()"
+                onchange="renderBridalCost(true)" />
+              <span>m²</span>
+              <small id="brAreaHint">54–80 m²</small>
+            </label>
+            <select id="brMode" onchange="renderBridalCost()">
+              <option value="rent" selected>Hình thức: Thuê mặt bằng</option>
+              <option value="sr1">Xây Showroom 1 (70 m² · 84 váy · 5 NV)</option>
+              <option value="sr2">Xây Showroom 2 (150 m² · 150 váy · 7 NV)</option>
+            </select>
+            <select id="brCity" onchange="renderBridalCost()">
+              <optgroup label="Thành phố lớn">
+                <option value="1:hn">Hà Nội</option>
+                <option value="1:hcm" selected>TP. Hồ Chí Minh</option>
+              </optgroup>
+              <optgroup label="Đô thị">
+                <option value="2:dn">Đà Nẵng</option>
+                <option value="2:hp">Hải Phòng</option>
+                <option value="2:ct">Cần Thơ</option>
+                <option value="2:qn">Quảng Ninh</option>
+                <option value="2:bn">Bắc Ninh</option>
+                <option value="2:hue">Huế</option>
+                <option value="2:kh">Khánh Hoà</option>
+                <option value="2:dnai">Đồng Nai</option>
+              </optgroup>
+              <optgroup label="24 tỉnh còn lại">
+                <option value="3:tinh">Tỉnh khác</option>
+              </optgroup>
+            </select>
+            <select id="brDecor" onchange="renderBridalCost()">
+              <option value="binh">Trang trí: Gọn gàng (0đ)</option>
+              <option value="dep">Trang trí: Gương lớn, đèn chùm (25tr)</option>
+              <option value="sang" selected>Trang trí: Studio sang trọng (70tr · VIP)</option>
+            </select>
+          </div>
+          <div class="fp-stats" id="brCostOut"></div>
+          <div id="brCostBrief"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>👰 Công cụ Chọn Váy &amp; Phối Bộ 100đ Tiệm Áo Cưới</span>
+          <span class="pill ok" id="brTopPill">Đạt chuẩn 5★ · Có cơ hội ăn tip</span>
+        </h2>
+        <div class="mp-setup-grid g4" style="margin-bottom:10px">
+          <select id="brOrderType" onchange="renderBridalTool()">
+            <option value="rent" selected>Loại đơn: Cho thuê (5 món · 100đ)</option>
+            <option value="buy">Loại đơn: Bán đứt (3 món · bỏ Tóc/Makeup)</option>
+          </select>
+          <select id="brTaste" onchange="renderBridalTool()">
+            <option value="cong_chua" selected>Gu: Lộng lẫy (Công chúa)</option>
+            <option value="thanh_lich">Gu: Thanh lịch</option>
+            <option value="lang_man">Gu: Lãng mạn</option>
+            <option value="truyen_thong">Gu: Truyền thống</option>
+            <option value="noi_bat">Gu: Nồng nàn (Nổi bật)</option>
+          </select>
+          <select id="brVenue" onchange="renderBridalTool()">
+            <option value="nha_hang" selected>Tiệc: Nhà hàng tiệc cưới</option>
+            <option value="khach_san">Tiệc: Khách sạn</option>
+            <option value="san_vuon">Tiệc: Sân vườn (×1,6 dơ/rách)</option>
+            <option value="bien">Tiệc: Bãi biển (×1,6 dơ/rách)</option>
+            <option value="tai_nha">Tiệc: Rạp ở nhà (×1,6 dơ/rách)</option>
+          </select>
+          <select id="brSecret" onchange="renderBridalTool()">
+            <option value="none" selected>Bí mật ẩn: Chưa biết / Không rõ</option>
+            <option value="kin_vai">Bí mật: Muốn kín đáo</option>
+            <option value="khoe_dang">Bí mật: Muốn khoe dáng</option>
+            <option value="me_kin">Bí mật: Mẹ chồng ngại váy hở (chọn Hở nhẹ!)</option>
+            <option value="noi_nhat">Bí mật: Muốn nổi nhất tiệc</option>
+            <option value="nhe_nhang">Bí mật: Sợ váy nặng</option>
+            <option value="me_thich_do">Bí mật: Mẹ thích sắc đỏ</option>
+            <option value="me_hoa">Bí mật: Mê hoa</option>
+            <option value="ngai_den">Bí mật: Chú rể ngại đồ đen</option>
+          </select>
+          <select id="brTone" onchange="renderBridalTool()">
+            <option value="none" selected>Tông màu: Không yêu cầu</option>
+            <option value="trang">Tông màu: Trắng</option>
+            <option value="do">Tông màu: Đỏ</option>
+            <option value="hong">Tông màu: Hồng</option>
+            <option value="xanh">Tông màu: Xanh</option>
+          </select>
+          <select id="brCover" onchange="renderBridalTool()">
+            <option value="none" selected>Độ kín: Không yêu cầu</option>
+            <option value="kin">Độ kín: Kín đáo</option>
+            <option value="vua">Độ kín: Hở nhẹ</option>
+            <option value="ru">Độ kín: Quyến rũ</option>
+          </select>
+          <select id="brTemper" onchange="renderBridalTool()">
+            <option value="de">Tính khách: Dễ tính (+4đ sao · dễ chốt)</option>
+            <option value="vua" selected>Tính khách: Bình thường</option>
+            <option value="kho">Tính khách: Khó tính (−5đ sao · khó chốt)</option>
+          </select>
+          <label class="area-box" title="Nhập ngân sách khách (triệu đồng) để xem tỷ lệ chốt &amp; gợi ý giảm giá 10%; để 0 nếu chưa biết">
+            <span>💵 Ngân sách:</span>
+            <input type="number" id="brBudget" min="0" max="250" step="0.5" value="0" oninput="renderBridalTool()" />
+            <span>tr</span>
+            <small>0 = tự do</small>
+          </label>
+        </div>
+        <div id="brRecOut"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📋 Bảng đủ 18 mẫu Váy cưới (Giá thường vs Quảng Châu &amp; Bộ phối #1)</span>
+          <span class="pill" id="brCatPill">18 mẫu</span>
+        </h2>
+        <div class="toolbar">
+          <input type="text" id="brSearch" class="search-input" placeholder="Tìm tên váy, màu, phụ kiện, vest..."
+            oninput="debBridalCat()" />
+          <button class="btn active" onclick="setBrFilter('all', this)">Tất cả (18)</button>
+          <button class="btn" onclick="setBrFilter('light', this)">🪶 Nhẹ (bậc 1)</button>
+          <button class="btn" onclick="setBrFilter('hoa', this)">🌸 Có hoa</button>
+          <button class="btn" onclick="setBrFilter('do', this)">❤️ Sắc đỏ</button>
+          <button class="btn" onclick="setBrFilter('veil', this)">👰 Hợp Voan (5)</button>
+          <button class="btn" onclick="setBrFilter('vip', this)">💎 VIP</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Mẫu váy</th>
+                <th>Thuộc tính</th>
+                <th class="num">Nhập thường / Quảng Châu</th>
+                <th class="num">Giá thuê (Hồi vốn)</th>
+                <th>Bộ phối #1 chuẩn 100đ</th>
+              </tr>
+            </thead>
+            <tbody id="brCatBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </div>
@@ -3255,7 +3556,8 @@
     const spotFeatsState = {
       flower: ["gan_benh_vien"],
       orchid: ["mat_tien", "cho_dau_xe", "khu_van_phong"],
-      hotel: ["mat_tien", "pho_di_bo"]
+      hotel: ["mat_tien", "pho_di_bo"],
+      bridal: ["mat_tien", "khu_van_phong"]
     };
     const HEM_CONFLICT = new Set(["mat_tien", "nga_tu", "pho_di_bo", "cho_dau_xe"]);
     function toggleSpotFeat(tab, fid) {
@@ -3276,6 +3578,7 @@
       if (tab === "flower") renderFlowerCost();
       else if (tab === "orchid") renderOrchidCost();
       else if (tab === "hotel") renderHotelCalc();
+      else if (tab === "bridal") renderBridalCost();
     }
     function clearSpotFeats(tab) {
       if (!spotFeatsState[tab]) return;
@@ -3283,6 +3586,7 @@
       if (tab === "flower") renderFlowerCost();
       else if (tab === "orchid") renderOrchidCost();
       else if (tab === "hotel") renderHotelCalc();
+      else if (tab === "bridal") renderBridalCost();
     }
     function renderSpotChips(tab, elId, multId) {
       const list = spotFeatsState[tab] || [];
@@ -3386,7 +3690,7 @@
     }
 
     // Lazy tab initialization (renders non-active tabs only when first opened)
-    const tabReady = { silk: true, flower: false, orchid: false, mart: false, hotel: false };
+    const tabReady = { silk: true, flower: false, orchid: false, mart: false, hotel: false, bridal: false };
     function openTab(id, btn) {
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -3398,6 +3702,7 @@
         else if (id === "orchid") { renderOrchidTab(); renderOrchidCost(); }
         else if (id === "mart") { renderMartPlanner(); renderMartMeta(); }
         else if (id === "hotel") { renderHotelCalc(); renderHotelTraits(); }
+        else if (id === "bridal") { renderBridalCost(); renderBridalTool(); renderBridalCatalog(); }
       }
     }
 
@@ -3460,9 +3765,16 @@
     }
 
     let savedSkill = 0;
+    const silkInvVases = new Set();
+    const silkInvStems = new Set();
+    let silkInvRendered = false;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && typeof saved.skill === "number") savedSkill = Math.max(0, Math.min(100, saved.skill));
+      if (saved) {
+        if (typeof saved.skill === "number") savedSkill = Math.max(0, Math.min(100, saved.skill));
+        if (Array.isArray(saved.vases)) saved.vases.forEach(id => { if (vaseMap[id]) silkInvVases.add(id); });
+        if (Array.isArray(saved.stems)) saved.stems.forEach(id => { if (stemMap[id]) silkInvStems.add(id); });
+      }
     } catch (_) { }
 
     let currentResults = [], activeIdx = 0;
@@ -3471,7 +3783,91 @@
 
     function saveSkill() {
       const sk = +$("skillRange").value || 0;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ skill: sk })); } catch (_) { }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          skill: sk, vases: [...silkInvVases], stems: [...silkInvStems]
+        }));
+      } catch (_) { }
+    }
+
+    function silkInvActive() { return silkInvVases.size > 0 || silkInvStems.size > 0; }
+    function silkInvKey() {
+      if (!silkInvActive()) return "0";
+      return `${[...silkInvVases].sort().join(",")}|${[...silkInvStems].sort().join(",")}`;
+    }
+    function silkGoalInfo(gu) {
+      if (gu === "shelf_fast") return { evalGu: "shelf", isProfit: true, sellCap: 2600000, isOrder: false };
+      if (gu === "shelf_vip") return { evalGu: "shelf", isProfit: true, sellCap: 3500000, isOrder: false };
+      if (gu === "shelf") return { evalGu: "shelf", isProfit: false, sellCap: Infinity, isOrder: false };
+      return { evalGu: gu === "order_tone" ? "order_tone" : "order", isProfit: false, sellCap: Infinity, isOrder: true };
+    }
+    function silkNorm(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    }
+    function updateSilkInvSummary() {
+      const pill = $("silkInvPill");
+      if (pill) {
+        if (!silkInvActive()) {
+          pill.className = "pill";
+          pill.textContent = "Chưa chọn · Tự do mọi món";
+        } else {
+          pill.className = "pill ok";
+          const parts = [];
+          if (silkInvVases.size) parts.push(`${silkInvVases.size} bình`);
+          if (silkInvStems.size) parts.push(`${silkInvStems.size} cành`);
+          pill.textContent = `✓ Ưu tiên dùng: ${parts.join(" · ")}`;
+        }
+      }
+    }
+    function toggleSilkInvBox() {
+      const box = $("silkInvBox"), btn = $("silkInvToggleBtn");
+      if (!box) return;
+      const col = box.classList.toggle("collapsed");
+      if (btn) btn.textContent = col ? "Mở chọn ▾" : "Thu gọn ▴";
+      if (!col && !silkInvRendered) { silkInvRendered = true; renderSilkInvGroups(); }
+    }
+    function toggleSilkInvItem(kind, id) {
+      const set = kind === "vase" ? silkInvVases : silkInvStems;
+      if (set.has(id)) set.delete(id); else set.add(id);
+      updateSilkInvSummary();
+      renderSilkInvGroups();
+      saveSkill();
+      solveAndRender();
+    }
+    function clearSilkInv() {
+      silkInvVases.clear();
+      silkInvStems.clear();
+      updateSilkInvSummary();
+      renderSilkInvGroups();
+      saveSkill();
+      solveAndRender();
+    }
+    function renderSilkInvGroups() {
+      const el = $("silkInvGroups");
+      if (!el) return;
+      const q = silkNorm(($("silkInvSearch") || {}).value || "").trim();
+      const match = item => !q || silkNorm(item.name).includes(q) || silkNorm(TONE_VI[item.tone] || item.tone).includes(q);
+      const vases = GAME.vases.filter(match);
+      const heads = GAME.stems.filter(s => s.cls === "head" && match(s));
+      const stems = GAME.stems.filter(s => s.cls === "stem" && match(s));
+      const extras = GAME.stems.filter(s => (s.cls === "hang" || s.cls === "scatter") && match(s));
+      const renderGrp = (title, items, kind) => {
+        if (!items.length) return "";
+        const set = kind === "vase" ? silkInvVases : silkInvStems;
+        const cnt = items.filter(x => set.has(x.id)).length;
+        return `<div class="silk-inv-grp">
+          <div class="silk-inv-gtit"><span>${title}</span><span>${cnt ? `<b style="color:var(--green)">Đã chọn ${cnt}</b> / ` : ""}${items.length} món</span></div>
+          <div class="silk-inv-grid">${items.map(x => {
+            const on = set.has(x.id);
+            return `<button type="button" class="inv-chip${on ? " on" : ""}" onclick="toggleSilkInvItem('${kind}','${x.id}')"><span class="dot" style="background:${TONE_HEX[x.tone] || "#bbb"}"></span><span>${x.name}</span><small>${kPrice(x.price)}</small></button>`;
+          }).join("")}</div>
+        </div>`;
+      };
+      const htmlOut = renderGrp("🏺 Bình cắm", vases, "vase") +
+        renderGrp("🌸 Hoa chính / Điểm nhấn", heads, "stem") +
+        renderGrp("🌿 Cành / Nét / Lá nền", stems, "stem") +
+        renderGrp("🌾 Cành rủ & Hoa điểm", extras, "stem");
+      el.innerHTML = htmlOut || '<div class="muted" style="font-size:.8rem">Không tìm thấy bình hoặc cành phù hợp.</div>';
     }
 
     const SLOT_CLS = {
@@ -3660,10 +4056,11 @@
       else if (occ === "vu_lan") occPts = Math.min(6, occUniq.size * 3);
       if (occPts > 0) goods.push("hop_dip");
 
+      const goal = silkGoalInfo(guMode);
       let guPts = 0;
-      if (guMode === "order") {
+      if (goal.evalGu === "order") {
         guPts = 6;
-      } else if (guMode === "order_tone") {
+      } else if (goal.evalGu === "order_tone") {
         if (!wantTone || wantTone === "any") {
           guPts = 11;
         } else {
@@ -3678,30 +4075,82 @@
       if (missReq) stars = Math.min(stars, 2);
 
       const lapCost = vase.isLoe ? 28000 : GAME.lapPrice;
+      const totalCost = vase.price + stemCost + lapCost;
+      const SHELF_PRICE = [0, 0.4, 0.55, 0.75, 0.9, 1];
+      const tetSellMult = (occ === "tet" && !goal.isOrder) ? 1.2 : 1;
+      const sellEst = Math.round(((totalCost + totalStems * 15000) * 2.25 * (goal.isOrder ? 1.2 : tetSellMult) * SHELF_PRICE[stars]) / 10000) * 10000;
+      const profit = sellEst - totalCost;
+      const invOn = silkInvActive();
+      let buyCost = totalCost, ownedSlots = 0, matchedVase = 0;
+      const matchedStemSet = invOn ? new Set() : null;
+      if (invOn) {
+        const hasV = silkInvVases.has(vaseId);
+        buyCost = lapCost + (hasV ? 0 : vase.price);
+        if (hasV) { matchedVase = 1; ownedSlots++; }
+        for (let i = 0; i < placed.length; i++) {
+          const x = placed[i];
+          if (silkInvStems.has(x.st.id)) { matchedStemSet.add(x.st.id); ownedSlots++; }
+          else buyCost += x.st.price * x.stems;
+        }
+      }
+      const matchedPicked = matchedVase + (matchedStemSet ? matchedStemSet.size : 0);
+      const maxPickedPossible = (silkInvVases.size > 0 ? 1 : 0) + silkInvStems.size;
       return {
         poseId, vaseId, slots: slotsObj, total, stars, goods, bads, count: totalStems, mainTone: mainTone || "trang",
-        stemCost, totalCost: vase.price + stemCost + lapCost,
+        stemCost, totalCost, sellEst, profit, buyCost, ownedSlots, matchedPicked, maxPickedPossible, totalParts: placed.length + 1,
         vasePts, slotPts, globalPts: { base: 63, color: colorGlobalPts, full: fullPts, airy: airyPts, skill: skillPts, occ: occPts, gu: guPts }
       };
     }
 
-    function isBetter(a, b) {
+    function isBetter(a, b, opt) {
       const a5 = a.stars === 5 ? 1 : 0, b5 = b.stars === 5 ? 1 : 0;
       if (a5 !== b5) return a5 > b5;
-      if (a5 === 1) return a.totalCost !== b.totalCost ? a.totalCost < b.totalCost : a.total > b.total;
-      return a.total !== b.total ? a.total > b.total : a.totalCost < b.totalCost;
+      const invOn = opt && opt.invOn;
+      // Priority 2 (when user selected leftover items): use as many DISTINCT selected items as possible while keeping 5★!
+      if (invOn && a5 === 1 && a.matchedPicked !== b.matchedPicked) return a.matchedPicked > b.matchedPicked;
+      const isProfit = opt && opt.isProfit;
+      const sellCap = (opt && opt.sellCap) || Infinity;
+      if (a5 === 1) {
+        if (isProfit) {
+          const aOk = a.sellEst <= sellCap ? 1 : 0, bOk = b.sellEst <= sellCap ? 1 : 0;
+          if (aOk !== bOk) return aOk > bOk;
+          if (aOk === 0) return a.sellEst !== b.sellEst ? a.sellEst < b.sellEst : a.profit > b.profit;
+          if (a.profit !== b.profit) return a.profit > b.profit;
+          if (invOn && a.buyCost !== b.buyCost) return a.buyCost < b.buyCost;
+          return a.total > b.total;
+        }
+        if (invOn && a.buyCost !== b.buyCost) return a.buyCost < b.buyCost;
+        return a.totalCost !== b.totalCost ? a.totalCost < b.totalCost : a.total > b.total;
+      }
+      if (invOn && a.matchedPicked !== b.matchedPicked) return a.matchedPicked > b.matchedPicked;
+      if (a.total !== b.total) return a.total > b.total;
+      if (invOn && a.buyCost !== b.buyCost) return a.buyCost < b.buyCost;
+      return a.totalCost < b.totalCost;
     }
 
     const ADJ_TONES = { hong: ["tim", "do"], do: ["hong", "cam"], cam: ["do", "vang"], vang: ["cam"], tim: ["hong"] };
 
     function solveSilk(poseFilter, occ, skill, guMode, wantTone) {
-      const reqTone = (guMode === "order_tone" && wantTone && wantTone !== "any") ? wantTone : null;
+      const goal = silkGoalInfo(guMode);
+      const invOn = silkInvActive();
+      const cmpOpt = { isProfit: goal.isProfit, sellCap: goal.sellCap, invOn };
+      const reqTone = (goal.evalGu === "order_tone" && wantTone && wantTone !== "any") ? wantTone : null;
+      const pickedTones = invOn ? [...new Set([...silkInvStems].map(id => stemMap[id] && stemMap[id].tone).filter(t => t && t !== "xanh" && t !== "nau"))] : [];
       const poses = poseFilter === "all" ? GAME.poses : [poseMap[poseFilter]];
       const results = [];
       for (let pi = 0; pi < poses.length; pi++) {
         const pose = poses[pi], order = pose._order, targetLens = pose._targetLens;
         const matchV = GAME.vases.filter(v => pose._vaseSet.has(v.id));
-        const candVases = [...new Set([matchV.find(v => v.tone !== "hong"), [...matchV].sort((a, b) => a.price - b.price)[0], matchV[0]].filter(Boolean))];
+        if (!matchV.length) continue;
+        const sortedV = [...matchV].sort((a, b) => a.price - b.price);
+        const ownedV = invOn ? matchV.filter(v => silkInvVases.has(v.id)) : [];
+        const candVases = [...new Set([
+          ...ownedV,
+          matchV.find(v => v.tone !== "hong"),
+          sortedV[0],
+          ...(goal.isProfit ? [sortedV[sortedV.length - 1], sortedV[Math.max(0, sortedV.length - 2)]] : []),
+          matchV[0]
+        ].filter(Boolean))];
         const focalPool = GAME.stems.filter(s => slotAccepts(pose.id, "nhan", s));
         if (!focalPool.length || !candVases.length) continue;
 
@@ -3713,15 +4162,21 @@
           if (pose.id === "sen" && sl.startsWith("la") && cands.some(s => s.id === "la_sen")) cands = cands.filter(s => s.id === "la_sen");
           if (pose.id === "sen" && sl.startsWith("bup") && cands.some(s => s.id.startsWith("bup_sen"))) cands = cands.filter(s => s.id.startsWith("bup_sen"));
           const nSt = slotStemsOf(pose.id, sl);
-          slotCands[sl] = cands.map(x => ({
-            id: x.id, tone: x.tone, pop: x._pop, viv: x._viv, home: x._home.has(pose.id), neu: x._neu,
-            occB: occ === "phu_nu" ? ((x.tone === "hong" || x.tone === "do") && x.weight >= 2 ? 16 : 0)
-              : occ === "tet" ? (x._tet ? 24 : 0) : occ === "noel" ? (x._noel ? 24 : 0) : occ === "vu_lan" ? (x._lotus ? 24 : 0) : 0,
-            pCost: (x.price * nSt) / 3500
-          }));
+          slotCands[sl] = cands.map(x => {
+            const owned = invOn && silkInvStems.has(x.id);
+            const effUnitP = owned ? 0 : x.price;
+            return {
+              id: x.id, tone: x.tone, pop: x._pop, viv: x._viv, home: x._home.has(pose.id), neu: x._neu, owned,
+              occB: occ === "phu_nu" ? ((x.tone === "hong" || x.tone === "do") && x.weight >= 2 ? 16 : 0)
+                : occ === "tet" ? (x._tet ? 24 : 0) : occ === "noel" ? (x._noel ? 24 : 0) : occ === "vu_lan" ? (x._lotus ? 24 : 0) : 0,
+              pCost: (effUnitP * nSt) / 3500,
+              rawCost: (x.price * nSt) / 3500
+            };
+          });
         }
 
         const fMap = new Map();
+        if (invOn) focalPool.filter(s => silkInvStems.has(s.id)).forEach(s => fMap.set(s.id, s));
         focalPool.filter(s => s._home.has(pose.id)).sort((a, b) => a.price - b.price).slice(0, 3).forEach(s => fMap.set(s.id, s));
         for (const t of ["hong", "do", "cam", "vang", "tim", "trang"]) {
           const hit = focalPool.filter(s => s.tone === t).sort((a, b) => a.price - b.price)[0];
@@ -3730,22 +4185,26 @@
         if (reqTone) focalPool.filter(s => s.tone === reqTone).sort((a, b) => a.price - b.price).slice(0, 4).forEach(s => fMap.set(s.id, s));
         [...focalPool].sort((a, b) => b._pop - a._pop || a.price - b.price).slice(0, 3).forEach(s => fMap.set(s.id, s));
         [...focalPool].sort((a, b) => a.price - b.price).slice(0, 2).forEach(s => fMap.set(s.id, s));
+        if (goal.isProfit) [...focalPool].sort((a, b) => b.price - a.price).slice(0, 4).forEach(s => fMap.set(s.id, s));
         if (pose.id === "sen") focalPool.filter(s => s.id.includes("sen")).forEach(s => fMap.set(s.id, s));
         const focalCands = [...fMap.values()];
 
+        const cwList = goal.isProfit ? [-1.5, 0, 0.7, 2.0] : (invOn ? [0, 1.2, 3.0] : [0, 0.7, 2.0]);
         let bestForPose = null;
         for (const vase of candVases) {
           const vHong = vase.tone === "hong";
           for (const fSt of focalCands) {
             const fBoost = fSt._pop * 1.3 + 0.15, fTone = fSt.tone, fViv = fSt._viv, fHome = fSt._home.has(pose.id);
-            const mainTones = [...new Set([...(reqTone ? [reqTone] : []), ...(ADJ_TONES[fTone] || []), fTone, "trang", "xanh"])].slice(0, 6);
+            const mainTones = [...new Set([...(reqTone ? [reqTone] : []), ...pickedTones, ...(ADJ_TONES[fTone] || []), fTone, "trang", "xanh"])].slice(0, 7);
             for (const mainT of mainTones) {
               const wantAccent = fSt._cw && GAME.colorWheel[mainT] !== undefined && mainT !== fTone;
               for (let li = 0; li < targetLens.length; li++) {
                 const tLen = targetLens[li];
-                for (const cw of [0, 0.7, 2.0]) {
+                for (let cwi = 0; cwi < cwList.length; cwi++) {
+                  const cw = cwList[cwi];
                   const slotsObj = { nhan: fSt.id };
                   const usedHome = new Set(fHome ? [fSt.id] : []);
+                  const usedPicked = new Set(invOn && silkInvStems.has(fSt.id) ? [fSt.id] : []);
                   let ok = true;
                   for (let ti = 0; ti < tLen; ti++) {
                     const sl = order[ti];
@@ -3755,7 +4214,9 @@
                     let bestS = null, bestR = -1e9;
                     for (let ci = 0; ci < cands.length; ci++) {
                       const c = cands[ci], t = c.tone;
-                      let r = c.occB - c.pCost * cw;
+                      const costTerm = (goal.isProfit && cw < 0) ? (c.rawCost * cw) : (c.pCost * cw);
+                      const pickBoost = c.owned ? (usedPicked.has(c.id) ? 14 : 68) : 0;
+                      let r = c.occB - costTerm + pickBoost;
                       if (c.pop > fBoost) r -= 95;
                       if ((fTone === "tim" && (t === "cam" || t === "do")) || ((fTone === "cam" || fTone === "do") && t === "tim")) r -= 95;
                       if ((mainT === "tim" && (t === "cam" || t === "do")) || ((mainT === "cam" || mainT === "do") && t === "tim")) r -= 95;
@@ -3773,10 +4234,11 @@
                     }
                     slotsObj[sl] = bestS.id;
                     if (bestS.home) usedHome.add(bestS.id);
+                    if (bestS.owned) usedPicked.add(bestS.id);
                   }
                   if (!ok) continue;
                   const ev = evaluate(pose.id, vase.id, slotsObj, occ, skill, guMode, wantTone);
-                  if (!bestForPose || isBetter(ev, bestForPose)) bestForPose = ev;
+                  if (!bestForPose || isBetter(ev, bestForPose, cmpOpt)) bestForPose = ev;
                 }
               }
             }
@@ -3789,23 +4251,24 @@
             for (const v of matchV) {
               if (v.id === bestForPose.vaseId) continue;
               const ev = evaluate(pose.id, v.id, bestForPose.slots, occ, skill, guMode, wantTone);
-              if (isBetter(ev, bestForPose)) { bestForPose = ev; improved = true; }
+              if (isBetter(ev, bestForPose, cmpOpt)) { bestForPose = ev; improved = true; }
             }
             for (const sl of Object.keys(bestForPose.slots)) {
               const cur = bestForPose.slots[sl];
               const pool = sl === "nhan" ? focalPool : slotCands[sl];
+              if (!pool) continue;
               for (let ci = 0; ci < pool.length; ci++) {
                 const sid = pool[ci].id;
                 if (sid === cur) continue;
                 const ev = evaluate(pose.id, bestForPose.vaseId, { ...bestForPose.slots, [sl]: sid }, occ, skill, guMode, wantTone);
-                if (isBetter(ev, bestForPose)) { bestForPose = ev; improved = true; }
+                if (isBetter(ev, bestForPose, cmpOpt)) { bestForPose = ev; improved = true; }
               }
             }
           }
           results.push(bestForPose);
         }
       }
-      results.sort((a, b) => isBetter(a, b) ? -1 : 1);
+      results.sort((a, b) => isBetter(a, b, cmpOpt) ? -1 : 1);
       return results;
     }
 
@@ -3824,27 +4287,42 @@
 
     function getValidSubs(r, slotKey, occ, sk, gu, wantTone) {
       const want5 = r.stars === 5, out = [];
+      const invOn = silkInvActive();
+      const goal = silkGoalInfo(gu);
       if (slotKey === "_vase") {
         for (const v of GAME.vases) {
           if (v.id === r.vaseId) continue;
           const ev = evaluate(r.poseId, v.id, r.slots, occ, sk, gu, wantTone);
-          if (want5 ? ev.stars === 5 : ev.total >= r.total) out.push({ id: v.id, name: v.name, tone: v.tone, price: v.price, total: ev.total });
+          if (want5 ? ev.stars === 5 : ev.total >= r.total) {
+            out.push({ id: v.id, name: v.name, tone: v.tone, price: v.price, total: ev.total, sellEst: ev.sellEst, profit: ev.profit, owned: invOn && silkInvVases.has(v.id) });
+          }
         }
       } else {
         const nSt = slotStemsOf(r.poseId, slotKey);
         for (const s of GAME.stems) {
           if (s.id === r.slots[slotKey] || !slotAccepts(r.poseId, slotKey, s)) continue;
           const ev = evaluate(r.poseId, r.vaseId, { ...r.slots, [slotKey]: s.id }, occ, sk, gu, wantTone);
-          if (want5 ? ev.stars === 5 : ev.total >= r.total) out.push({ id: s.id, name: s.name, tone: s.tone, price: s.price * nSt, total: ev.total });
+          if (want5 ? ev.stars === 5 : ev.total >= r.total) {
+            out.push({ id: s.id, name: s.name, tone: s.tone, price: s.price * nSt, total: ev.total, sellEst: ev.sellEst, profit: ev.profit, owned: invOn && silkInvStems.has(s.id) });
+          }
         }
       }
-      out.sort((a, b) => a.price - b.price || b.total - a.total);
+      out.sort((a, b) => {
+        if (invOn && a.owned !== b.owned) return a.owned ? -1 : 1;
+        if (goal.isProfit) {
+          const aOk = a.sellEst <= goal.sellCap ? 1 : 0, bOk = b.sellEst <= goal.sellCap ? 1 : 0;
+          if (aOk !== bOk) return bOk - aOk;
+          return b.profit - a.profit || a.price - b.price;
+        }
+        return a.price - b.price || b.total - a.total;
+      });
       return out;
     }
 
     function onSkillSlide() {
-      const sk = +$("skillRange").value || 0;
+      const sk = +$("skillRange").value || 0, pts = Math.min(5, Math.floor(sk / 20));
       $("skillLbl").textContent = String(sk);
+      if (pts !== lastSkillPts) solveAndRender();
     }
     function onSkillCommit() {
       const sk = +$("skillRange").value || 0, pts = Math.min(5, Math.floor(sk / 20));
@@ -3862,19 +4340,24 @@
       const guHintEl = $("guHint");
       if (guHintEl) {
         guHintEl.innerHTML = gu === "order"
-          ? '📋 <b>Đơn dặn dáng:</b> Thanh vàng ghi <i>"Cắm cho ...: bình dáng ..."</i> (không dặn màu). <b>Lưu ý:</b> trên Bàn cắm &amp; lúc bấm <i>Cắm xong</i> game chưa cộng thưởng hợp đơn nên có thể chỉ hiện <b>4★</b> — tới màn hình <b>xác nhận giao cho khách</b> sẽ tự nhảy lên <b>5★</b>!'
+          ? '📋 <b>Đơn dặn dáng (rẻ vốn nhất):</b> Tiền khách trả cố định theo đơn nên chọn công thức ít vốn nhất. <b>Lưu ý:</b> lúc bấm <i>Cắm xong</i> game chưa cộng thưởng hợp đơn nên có thể hiện <b>4★</b> — sang màn hình giao khách sẽ tự nhảy lên <b>5★</b>!'
           : gu === "order_tone"
-            ? `🎨 <b>Đơn dặn dáng + tông màu${wantTone !== "any" ? ` (${TONE_VI[wantTone]})` : ""}:</b> Thanh vàng ghi cả màu <i>"Cắm cho ...: bình dáng ..., tông ..."</i>${wantTone === "any" ? " — chọn đúng màu ở ô <b>Tông khách dặn</b> phía trên để lọc công thức chuẩn màu." : ` — đã lọc sẵn công thức chuẩn <b>tông ${TONE_VI[wantTone]}</b>.`} <b>Lưu ý:</b> trên Bàn cắm &amp; lúc bấm <i>Cắm xong</i> game chưa cộng thưởng hợp đơn nên có thể chỉ hiện <b>3–4★</b> — tới màn hình <b>xác nhận giao cho khách</b> sẽ tự nhảy lên <b>5★</b>!`
-            : '🪴 <b>Bày kệ (không có đơn khách):</b> Lúc cắm chưa tính gu khách (nên ở tay nghề thấp chỉ dáng <b>Tối giản</b> hiện sẵn 5★), nhưng bày lên kệ gặp khách hợp dáng sẽ tự tăng lên <b>5★</b> lúc bán! Ưu tiên <b>Lệch / Tròn dày</b> (không khách nào kỵ) hoặc <b>Tối giản</b> (rẻ vốn, 5★ sẵn).';
+            ? `🎨 <b>Đơn dặn dáng + tông màu${wantTone !== "any" ? ` (${TONE_VI[wantTone]})` : ""}:</b> ${wantTone === "any" ? "Chọn đúng màu ở ô <b>Tông khách dặn</b> phía trên để lọc công thức chuẩn màu." : `Đã lọc sẵn công thức rẻ nhất chuẩn <b>tông ${TONE_VI[wantTone]}</b>.`} <b>Lưu ý:</b> sang màn hình xác nhận giao cho khách sẽ tự nhảy lên <b>5★</b>!`
+            : gu === "shelf_fast"
+              ? '💰 <b>Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,6tr):</b> Tối ưu <b>tiền lãi mỗi bình</b> mà giá bán vẫn nằm gọn trong túi tiền đa số khách (Quán cà phê, Văn phòng, Quà Tết · 20/10) giúp vừa lời đậm vừa xoay vòng nhanh!'
+              : gu === "shelf_vip"
+                ? '💎 <b>Bày kệ — Lãi cao nhất (Khách VIP / Tân gia ≤ 3,5tr):</b> Đẩy giá bán lên sát ngưỡng <b>3,5tr</b> để ăn lãi tối đa (~1,8–2,2tr/bình) từ nhóm khách chịu chi nhất (Quà tân gia, Văn phòng giàu). Nên bày kèm với bình tầm 2,2–2,6tr!'
+                : '🪴 <b>Bày kệ — Rẻ vốn nhất:</b> Dành cho lúc ít vốn hoặc muốn quay vòng vốn thật nhẹ (ở tay nghề thấp chỉ dáng <b>Tối giản</b> hiện sẵn 5★ lúc cắm; bày lên kệ gặp khách hợp dáng vẫn lên 5★ lúc bán).';
       }
       lastSkillPts = Math.min(5, Math.floor(sk / 20));
       $("skillLbl").textContent = String(sk);
+      updateSilkInvSummary();
       saveSkill();
-      const cacheKey = `${pf}|${occ}|${lastSkillPts}|${gu}|${wantTone}`;
+      const cacheKey = `${pf}|${occ}|${lastSkillPts}|${gu}|${wantTone}|${silkInvKey()}`;
       let res = solveCache.get(cacheKey);
       if (!res) {
         res = solveSilk(pf, occ, sk, gu, wantTone);
-        if (solveCache.size > 40) solveCache.clear();
+        if (solveCache.size > 60) solveCache.clear();
         solveCache.set(cacheKey, res);
       }
       currentResults = res;
@@ -3888,53 +4371,67 @@
       gu = gu || ($("guSel") || {}).value || "order";
       wantTone = wantTone !== undefined ? wantTone : (gu === "order_tone" && $("toneSel") ? ($("toneSel").value || "any") : "any");
       const box = $("resultArea");
-      if (!currentResults.length) return;
+      const goal = silkGoalInfo(gu);
+      const invOn = silkInvActive();
+      if (!currentResults.length) { box.innerHTML = ""; return; }
       const baseR = currentResults[activeIdx] || currentResults[0];
       const r = (customSwap && customSwap.poseId === baseR.poseId)
         ? evaluate(customSwap.poseId, customSwap.vaseId, customSwap.slots, occ, sk, gu, wantTone)
         : baseR;
       const pose = poseMap[r.poseId], vase = vaseMap[r.vaseId], is5 = r.stars === 5;
-      const SHELF_PRICE = [0, 0.4, 0.55, 0.75, 0.9, 1];
-      const sellEst = Math.round(((r.totalCost + r.count * 15000) * 2.25 * (gu === "shelf" ? 1 : 1.2) * SHELF_PRICE[r.stars]) / 10000) * 10000;
+      const sellEst = r.sellEst, profitEst = r.profit;
 
-      // Lazy substitute calculation: ONLY compute substitutes for the 1 currently open drawer!
-      const renderRowWithSwap = (slotKey, slotLabel, dotColor, name, price) => {
+      const renderRowWithSwap = (slotKey, slotLabel, dotColor, name, price, isOwned) => {
         const isOpen = openSubSlot === slotKey;
         let drawer = "";
         if (isOpen) {
           const subs = getValidSubs(r, slotKey, occ, sk, gu, wantTone);
           drawer = `<div class="sub-drawer"><div class="sub-head"><span>Thay <b>${slotLabel}</b> (${is5 ? "vẫn đạt 5★" : `giữ ${r.stars}★`} · ${subs.length} món)</span></div>` +
-            (subs.length ? `<div class="sub-grid">${subs.map(x => `<button class="sub-chip" onclick="swapSilkSlot('${slotKey}','${x.id}')"><span class="dot" style="background:${TONE_HEX[x.tone] || "#bbb"}"></span><span>${x.name}</span><small>${kPrice(x.price)}</small></button>`).join("")}</div>`
+            (subs.length ? `<div class="sub-grid">${subs.map(x => `<button class="sub-chip" onclick="swapSilkSlot('${slotKey}','${x.id}')"><span class="dot" style="background:${TONE_HEX[x.tone] || "#bbb"}"></span><span>${x.name}${x.owned ? " ✓" : ""}</span><small>${goal.isProfit ? `lãi ${kPrice(x.profit)}` : kPrice(x.price)}</small></button>`).join("")}</div>`
               : `<div class="muted">Không có món khác giữ nguyên ${r.stars}★.</div>`) + `</div>`;
         }
+        const ownBadge = (invOn && isOwned) ? '<span class="own-tag ok">✓ Có sẵn</span>' : "";
         const rowCls = `r-row${slotKey === "_vase" ? " is-vase" : ""}${isOpen ? " has-sub" : ""}`;
         const slotCls = `r-slot${slotKey === "_vase" ? " is-vase" : slotKey === "nhan" ? " is-focal" : ""}`;
-        return `<div class="${rowCls}"><span class="${slotCls}">${slotLabel}</span><span class="r-stem"><span class="dot" style="background:${dotColor}"></span>${name}</span><span class="r-price">${kPrice(price)}</span><button class="swap-btn${isOpen ? " on" : ""}" onclick="toggleSubSlot('${slotKey}')">${isOpen ? "✕" : "⇄ Đổi"}</button></div>${drawer}`;
+        return `<div class="${rowCls}"><span class="${slotCls}">${slotLabel}</span><span class="r-stem"><span class="dot" style="background:${dotColor}"></span>${name}${ownBadge}</span><span class="r-price">${kPrice(price)}</span><button class="swap-btn${isOpen ? " on" : ""}" onclick="toggleSubSlot('${slotKey}')">${isOpen ? "✕" : "⇄ Đổi"}</button></div>${drawer}`;
       };
 
-      const rows = renderRowWithSwap("_vase", "🏺 Bình cắm", TONE_HEX[vase.tone] || "#bbb", vase.name, vase.price) +
+      const rows = renderRowWithSwap("_vase", "🏺 Bình cắm", TONE_HEX[vase.tone] || "#bbb", vase.name, vase.price, silkInvVases.has(vase.id)) +
         pose._railOrder.filter(sl => stemMap[r.slots[sl]]).map(sl => {
           const st = stemMap[r.slots[sl]], nSt = slotStemsOf(pose.id, sl);
           const nm = nSt > 1 ? `${st.name} <small style="color:var(--muted);font-weight:500">×${nSt}</small>` : st.name;
-          return renderRowWithSwap(sl, SLOT_VI[sl] || sl, TONE_HEX[st.tone], nm, st.price * nSt);
+          return renderRowWithSwap(sl, SLOT_VI[sl] || sl, TONE_HEX[st.tone], nm, st.price * nSt, silkInvStems.has(st.id));
         }).join("");
 
       const reqSk = pose.id === "lech" ? 80 : 60;
-      const upgradeHtml = (!is5 && gu === "shelf" && occ === "none" && sk < reqSk && pose.id !== "toigian")
+      const upgradeHtml = (!is5 && goal.evalGu === "shelf" && occ === "none" && sk < reqSk && pose.id !== "toigian")
         ? `<div class="tip-box">💡 <b>Lưu ý cơ chế game:</b> Khi <b>bày kệ ngày thường</b> (không đơn khách, không mùa lễ), dáng <b>${pose.name}</b> ở tay nghề ${sk} trên bàn cắm chỉ lên tối đa <b>4★</b> (nhưng bày lên kệ gặp khách hợp dáng vẫn bán ra <b>5★</b>). Để hiện sẵn <b>5★</b> ngay lúc cắm: nhận <b>Đơn khách dặn dáng</b>, nâng <b>Tay nghề từ ${reqSk} trở lên</b>, chọn <b>dáng Tối giản</b>, hoặc cắm dịp <b>Mùa lễ</b>!</div>`
         : "";
 
       const altList = currentResults.length > 1 ? `<div class="alt-head">Các dáng khác (bấm để xem chi tiết):</div>` +
-        currentResults.map((x, i) => `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right"><b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★</b><span class="alt-sep"> · </span><span class="alt-price">${vnd(x.totalCost)}</span></div></div>`).join("") : "";
+        currentResults.map((x, i) => {
+          const pickTag = invOn ? `<span class="own-tag ${x.matchedPicked ? "ok" : "buy"}" style="margin-right:4px">dùng ${x.matchedPicked}/${x.maxPickedPossible}</span>` : "";
+          const rTxt = goal.isProfit
+            ? `Lãi <b style="color:var(--green)">+${vnd(x.profit)}</b> <small class="muted">(bán ${vnd(x.sellEst)})</small>`
+            : (invOn ? `Mua thêm <b>${vnd(x.buyCost)}</b> <small class="muted">(vốn ${vnd(x.totalCost)})</small>` : `<span class="alt-price">${vnd(x.totalCost)}</span>`);
+          return `<div class="alt-item ${i === activeIdx ? "selected" : ""}" onclick="pickAlt(${i})"><div class="alt-left"><b>${poseMap[x.poseId].name}</b><span class="alt-sep"> · </span><span class="alt-vase">${vaseMap[x.vaseId].name}</span></div><div class="alt-right">${pickTag}<b style="color:${x.stars === 5 ? "var(--green)" : "var(--accent)"}">${x.stars}★</b><span class="alt-sep"> · </span>${rTxt}</div></div>`;
+        }).join("") : "";
       const resetBtn = customSwap ? ` <button class="sub-more" onclick="resetSilkSwap()" style="vertical-align:middle;margin-left:4px">↺ Về gốc</button>` : "";
       const tonePill = (gu === "order_tone" && wantTone === "any") ? `<span class="pill blue">🎨 Tông chủ đạo: ${TONE_VI[r.mainTone] || "Trắng"}</span>` : "";
+      const invPill = invOn ? `<span class="pill ${r.matchedPicked >= r.maxPickedPossible ? "ok" : "gold"}">📦 Dùng ${r.matchedPicked}/${r.maxPickedPossible} món bạn chọn</span>` : "";
+      const costBlock = goal.isProfit
+        ? `<span>Lãi dự kiến (${r.count} cành · vốn ${vnd(r.totalCost)})</span><strong style="color:var(--green)">+${vnd(profitEst)}</strong><span>Bán dự kiến ~${vnd(sellEst)}${invOn ? ` · Cần mua thêm ${vnd(r.buyCost)}` : ""}</span>`
+        : (invOn
+          ? `<span>Cần mua thêm (đã gồm tiền lấp)</span><strong style="color:${r.buyCost <= 28000 ? "var(--green)" : "var(--accent)"}">${vnd(r.buyCost)}</strong><span>Tổng vốn ${vnd(r.totalCost)} · Bán ~${vnd(sellEst)} (Lãi +${vnd(profitEst)})</span>`
+          : `<span>Tổng vốn (bình + ${r.count} cành + lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Bán ~${vnd(sellEst)} · <b style="color:var(--green)">Lãi +${vnd(profitEst)}</b></span>`);
 
       box.innerHTML = `<div class="winner ${is5 ? "" : "not5"}">
         <div class="winner-top">
           <div><div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div><div class="w-title">Dáng ${pose.name} · ${is5 ? "Đạt chuẩn 5★" : `${r.stars}★`}${resetBtn}</div></div>
-          <div class="w-cost"><span>Tổng vốn (bình + ${r.count} cành + lấp)</span><strong>${vnd(r.totalCost)}</strong><span>Bán dự kiến ~${vnd(sellEst)}</span></div>
+          <div class="w-cost">${costBlock}</div>
         </div>
         <div class="meta-pills">
+          ${invPill}
           ${tonePill}
           ${r.goods.map(x => `<span class="pill ok">✓ ${GOOD_VI[x]}</span>`).join("")}
           ${r.bads.map(x => `<span class="pill bad">⚠ ${x}</span>`).join("")}
@@ -4464,25 +4961,40 @@
       sap: { label: "Sạp rau", unit: "ô", tip: "Rau lá hạn dùng 2–3 ngày được giữ vừa đủ chống hết kệ (như Rau muống ≥2 ô) mà không hư; ô dư dồn cho củ quả để được lâu hơn." }
     };
 
+    // Reusable scratch buffers for evalMartReach (zero GC churn across hundreds of BFS checks)
+    let _mBufN = 0, _mBufPsN = 0, _mObs, _mPs, _mVis, _mR3, _mR2, _mQ;
     // 1:1 exact in-game reachOf(3) & reachOf(2) + martReach (#33542/#33543/#78507/#110759) + martLayoutStats (#33551)
     function evalMartReach(cols, rows, kho, door, items, builtInQuays) {
-      const obs = new Uint8Array(cols * rows);
+      const N = cols * rows, stride = cols + 1, psN = (rows + 1) * stride;
+      if (N > _mBufN) {
+        _mBufN = N;
+        _mObs = new Uint8Array(N); _mVis = new Uint8Array(N);
+        _mR3 = new Uint8Array(N); _mR2 = new Uint8Array(N); _mQ = new Int32Array(N);
+      }
+      if (psN > _mBufPsN) { _mBufPsN = psN; _mPs = new Int32Array(psN); }
+      const obs = _mObs, ps = _mPs, vis = _mVis, q = _mQ;
+      obs.fill(0, 0, N);
       const mark = (r) => {
-        for (let y = Math.max(0, r.y); y < Math.min(rows, r.y + r.h); y++)
-          for (let x = Math.max(0, r.x); x < Math.min(cols, r.x + r.w); x++) obs[y * cols + x] = 1;
+        const y0 = Math.max(0, r.y), y1 = Math.min(rows, r.y + r.h);
+        const x0 = Math.max(0, r.x), x1 = Math.min(cols, r.x + r.w);
+        for (let y = y0; y < y1; y++) {
+          const rowOff = y * cols;
+          for (let x = x0; x < x1; x++) obs[rowOff + x] = 1;
+        }
       };
       mark(kho);
-      for (const it of items) mark(it);
-      const stride = cols + 1;
-      const ps = new Int32Array((rows + 1) * stride);
-      for (let y = 0; y < rows; y++)
+      for (let i = 0; i < items.length; i++) mark(items[i]);
+      ps.fill(0, 0, stride);
+      for (let y = 0; y < rows; y++) {
+        const pCur = (y + 1) * stride, pPrev = y * stride, oRow = y * cols;
+        ps[pCur] = 0;
         for (let x = 0; x < cols; x++)
-          ps[(y + 1) * stride + (x + 1)] = obs[y * cols + x] + ps[y * stride + (x + 1)] + ps[(y + 1) * stride + x] - ps[y * stride + x];
+          ps[pCur + x + 1] = obs[oRow + x] + ps[pPrev + x + 1] + ps[pCur + x] - ps[pPrev + x];
+      }
       const boxSum = (x, y, k) => ps[(y + k) * stride + (x + k)] - ps[y * stride + (x + k)] - ps[(y + k) * stride + x] + ps[y * stride + x];
 
-      const reachOf = (k) => {
-        const N = cols * rows;
-        const vis = new Uint8Array(N), reach = new Uint8Array(N), q = new Int32Array(N);
+      const reachOf = (k, reach) => {
+        vis.fill(0, 0, N); reach.fill(0, 0, N);
         let qh = 0, qt = 0;
         const y0 = rows - k;
         for (let x = door.x; x + k <= door.x + door.w; x++) {
@@ -4505,7 +5017,7 @@
         }
         return reach;
       };
-      const reach3 = reachOf(3), reach2 = reachOf(2);
+      const reach3 = reachOf(3, _mR3), reach2 = reachOf(2, _mR2);
 
       let overlap = 0;
       for (let i = 0; i < items.length; i++) {
@@ -4600,20 +5112,17 @@
         if (kho.x >= 4 * counters + 4) addPlan(bands, b2b, hasBot, "top");
       };
       addModes(bandsStd, null, hasBotStd);
-      if (slack > 0) {
-        for (let idx = 1; idx < bandsStd.length; idx++) {
-          const y = bandsStd[idx];
-          if (y < kho.h && kho.h - y <= slack) {
-            const shift = kho.h - y;
-            addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
-          }
-          if (y >= kho.h && y < kho.h + 3 && (kho.h + 3) - y <= slack) {
-            const shift = (kho.h + 3) - y;
-            addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
-          }
-          if (y >= kho.h && y < kho.h + 4 && (kho.h + 4) - y <= slack) {
-            const shift = (kho.h + 4) - y;
-            addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hasBotStd);
+      for (const hb of (hasBotStd ? [true, false] : [false])) {
+        const slk = (hb ? rows - 5 : rows - 3) - (lastB + 2);
+        if (slk > 0) {
+          for (let idx = 1; idx < bandsStd.length; idx++) {
+            const y = bandsStd[idx];
+            for (const tgt of [kho.h, kho.h + 3, kho.h + 4]) {
+              if (y < tgt && tgt - y <= slk) {
+                const shift = tgt - y;
+                addModes(bandsStd.map((b, i) => (i >= idx ? b + shift : b)), null, hb);
+              }
+            }
           }
         }
       }
@@ -4623,9 +5132,39 @@
         if (penB >= 5 && (rows - 2) - (penB + 4) >= 3) addModes(bandsStd.slice(0, -1), penB, true);
       }
 
-      const sapOpts = sh.sap > 0 ? uniq([targetSap, capSap, Math.min(capSap + 1, 20)]) : [0];
-      const matOpts = uniq(area >= 150 ? [Math.max(1, targetMat - 1), targetMat, capMat] : [targetMat, capMat]);
-      const dongOpts = uniq(area >= 150 ? [targetDong, capDong, Math.min(capDong + 1, 10)] : [targetDong, capDong]);
+      // Compute exact spoilage-safe Tủ mát requirement so large stores cut wasted soda-filled Tủ mát
+      let effMatUnits = targetMat;
+      if (scored && scored.length) {
+        const floorArea0 = Math.max(25, area - 15);
+        const focus0 = area < 100 ? 1 + 0.45 * (100 - Math.max(50, area)) / 50 : 1;
+        const rawW0 = scored.map(x => Math.pow(Math.max(0.01, x.score), focus0));
+        const wSum0 = rawW0.reduce((a, b) => a + b, 0) || 1;
+        let effMatSlots = 0;
+        for (let i = 0; i < scored.length; i++) {
+          const s = scored[i].s;
+          if (!s.pl.includes("Tủ mát") || s.pl.includes("Kệ đôi")) continue;
+          const want = rawW0[i] / wSum0, need = Math.max(0.015, needM2 * want), estDay = 4.2 * floorArea0 * want;
+          const [fr, cp] = martFitOf(s.n, "mat");
+          const minAO = Math.max(1, Math.min(14, Math.ceil((1.65 * estDay) / Math.max(1, cp))));
+          let mSafe = 999;
+          if (s.life <= 3) {
+            const safeByLife = Math.max(1, Math.floor((2 * (s.life === 2 ? 0.60 : 0.55) * estDay) / Math.max(1, fr)));
+            mSafe = s.c >= 30000 ? safeByLife : Math.max(minAO, safeByLife);
+          } else if (s.life <= 5) {
+            mSafe = Math.max(minAO, Math.floor((2 * Math.max(0.6, s.life - 2.75) * estDay) / Math.max(1, fr)));
+          }
+          effMatSlots += Math.min(Math.max(1, Math.ceil((1.1011 * need) / MART_SLOT_AREA.mat)), mSafe);
+        }
+        effMatUnits = Math.max(1, Math.ceil(effMatSlots / 12));
+      }
+
+      const sapOpts = sh.sap > 0 ? uniq([
+        area <= 140 ? Math.max(1, targetSap - 2) : Math.max(1, targetSap - 1),
+        area <= 140 ? Math.max(1, targetSap - 1) : targetSap,
+        targetSap, capSap, capSap + 1
+      ]) : [0];
+      const matOpts = uniq([Math.max(1, effMatUnits - 1), effMatUnits, Math.min(capMat, effMatUnits + 1), Math.max(1, targetMat - 1), targetMat, capMat]);
+      const dongOpts = uniq([Math.max(1, targetDong - 1), targetDong, capDong, capDong + 1]);
       const pdCache = new Map(), puCache = new Map(), midCache = new Map(), seenItems = new Set();
       const packDown = (W, rS, rM, rD) => {
         if (W < 3) return [];
@@ -4817,10 +5356,22 @@
                       }
                     }
 
-                    let iSig = "";
-                    for (let i = 0; i < items.length; i++) { const it = items[i]; iSig += `${it.k[0]}${it.x},${it.y};`; }
+                    let iSig = "", cKe = 0, cKeOpenMaxSl = 0;
+                    for (let i = 0; i < items.length; i++) {
+                      const it = items[i];
+                      iSig += `${it.k[0]}${it.x},${it.y};`;
+                      if (it.k === "ke") {
+                        cKe++;
+                        cKeOpenMaxSl += (it.y === 0 || it.y === rows - 2) ? 18 : 36;
+                      }
+                    }
                     if (seenItems.has(iSig)) continue;
                     seenItems.add(iSig);
+
+                    // Sound branch-and-bound skip: skip BFS if optimistic upper bound cannot beat existing legal candidate for same (mat,dong,sap)
+                    const preKey = `${pMat}|${pDong}|${pSap}`;
+                    const preBest = byTuple.get(preKey);
+                    if (preBest && cKeOpenMaxSl <= preBest.st.keSlots && cKe >= preBest.st.ke) continue;
 
                     let ev = evalMartReach(cols, rows, kho, door, items, counters);
                     if (ev.overlap === 0 && ev.khoOk && ev.blocked === 0) {
@@ -4876,11 +5427,10 @@
       }
       if (best && scored && byTuple.size > 1) {
         const rs = redSet || new Set();
-        const topCands = [...byTuple.values()].sort((a, b) => b.obj - a.obj).slice(0, 8);
         let bestReal = best, bestNet = -1e18;
-        for (const c of topCands) {
+        for (const c of byTuple.values()) {
           const sp = buildMartStockPlan(c, scored, rs, true);
-          const realNet = grossScale * sp.realTrafficMult - c.st.totalMo - 0.12 * grossScale * (1 - sp.covWant);
+          const realNet = grossScale * sp.realTrafficMult - c.st.totalMo - sp.near50LossMo - 0.12 * grossScale * (1 - sp.covWant);
           if (realNet > bestNet) { bestNet = realNet; bestReal = c; }
         }
         best = bestReal;
@@ -5053,11 +5603,20 @@
       if (rem > 0) rem = boostAntiOut(keAll, "ke", rem);
       if (rem > 0) allocate(keAll, "ke", rem, false);
 
-      let covCnt = 0, covWant = 0;
-      for (const r of recs) if (r.shown > 0) { covCnt++; covWant += r.want; }
+      let covCnt = 0, covWant = 0, near50LossMo = 0;
+      for (const r of recs) {
+        if (r.shown > 0) { covCnt++; covWant += r.want; }
+        if (r.s.life <= 7 && r.frontSum > 0) {
+          const coverDays = Math.min(2, Math.max(1, r.s.life - 1));
+          const effTarget = r.estDay * coverDays + 0.5 * r.frontSum + 0.35 * (r.s.pk || 1);
+          const excess = Math.max(0, effTarget - 0.72 * r.s.life * r.estDay);
+          const discLoss = Math.max(0, r.s.c - 0.5 * r.effP);
+          near50LossMo += (excess / r.s.life) * (0.85 * discLoss + 0.15 * r.s.c) * 30;
+        }
+      }
       const realAppeal = recs.reduce((s, r) => s + r.want * r.curApp, 0);
       const realTrafficMult = Math.pow(realAppeal, 1.75);
-      if (lightOnly) return { covCnt, covWant, realAppeal, realTrafficMult };
+      if (lightOnly) return { covCnt, covWant, realAppeal, realTrafficMult, near50LossMo };
 
       const fixLists = numberMartFixtures(fp);
       const byKind = {}, byFixture = new Map();
@@ -5562,6 +6121,335 @@
         <td data-lbl="Tác động thực tế"><div>${t.eff}${t.w !== 1 ? ` <small class="muted">(Lương ×${t.w})</small>` : ""}</div></td>
       </tr>`).join("");
     }
+
+    // =========================================================================
+    // TAB 6: TIỆM ÁO CƯỚI (Exact OTA 2.3.0 formulas: m1901, m1908, m1910, m1913, m1915, m2358)
+    // =========================================================================
+    const BRIDAL = {"gowns":{"satin_nga":{"name":"Satin ngà","buy":12000000,"rent":1600000,"tone":"trang","cover":"ru","taste":{"cong_chua":0.2,"thanh_lich":1,"lang_man":0.5,"truyen_thong":0.3,"noi_bat":0.2},"venue":{"nha_hang":0.7,"khach_san":1,"san_vuon":0.6,"bien":0.6,"tai_nha":0.5},"nang":1,"noi":1,"toc":["bui_thap","nua_bui"],"pk":["voan_dai","vm_bac"],"td":["nau_tay","hong_dao"],"cr":["tuxedo_den","vest_nga"]},"ren_trang":{"name":"Ren trắng","buy":14000000,"rent":1900000,"tone":"trang","cover":"kin","taste":{"cong_chua":0.4,"thanh_lich":0.8,"lang_man":0.7,"truyen_thong":0.8,"noi_bat":0.1},"venue":{"nha_hang":0.9,"khach_san":0.8,"san_vuon":0.7,"bien":0.4,"tai_nha":0.9},"nang":2,"noi":1,"hoa":true,"toc":["bui_thap","tet_vong"],"pk":["voan_dai","hoa_cai","voan_ngan"],"td":["hong_dao","nau_tay"],"cr":["vest_nga","tuxedo_den"]},"ao_dai_do":{"name":"Áo dài đỏ thêu","buy":12000000,"rent":1500000,"tone":"do","cover":"kin","taste":{"cong_chua":0.2,"thanh_lich":0.4,"lang_man":0.3,"truyen_thong":1,"noi_bat":0.8},"venue":{"nha_hang":0.8,"khach_san":0.5,"san_vuon":0.6,"bien":0.3,"tai_nha":1},"nang":1,"noi":2,"do":true,"hoa":true,"dai":true,"toc":["bui_thap","tet_vong"],"pk":["khan_vanh"],"td":["do_ruby","nau_tay"],"cr":["ao_dai_gam"]},"voan_hong":{"name":"Voan hồng bay","buy":15000000,"rent":2000000,"tone":"hong","cover":"vua","taste":{"cong_chua":0.5,"thanh_lich":0.5,"lang_man":1,"truyen_thong":0.1,"noi_bat":0.3},"venue":{"nha_hang":0.5,"khach_san":0.5,"san_vuon":1,"bien":1,"tai_nha":0.5},"nang":1,"noi":2,"toc":["xoan_lech","nua_bui"],"pk":["vm_hoa","hoa_cai"],"td":["hong_dao","nau_tay"],"cr":["vest_nga"]},"do_trang":{"name":"Đỏ trắng hoa ren","buy":18000000,"rent":2400000,"tone":"do","cover":"vua","taste":{"cong_chua":0.7,"thanh_lich":0.2,"lang_man":0.4,"truyen_thong":0.8,"noi_bat":0.9},"venue":{"nha_hang":1,"khach_san":0.7,"san_vuon":0.6,"bien":0.2,"tai_nha":0.9},"nang":3,"noi":3,"do":true,"hoa":true,"toc":["bui_cao","bui_thap"],"pk":["vm_la_vang","voan_dai"],"td":["do_ruby","nau_tay"],"cr":["tuxedo_den","vest_nga"]},"sao_xanh":{"name":"Trời sao xanh","buy":22000000,"rent":2900000,"tone":"xanh","cover":"ru","taste":{"cong_chua":1,"thanh_lich":0.3,"lang_man":0.6,"truyen_thong":0,"noi_bat":0.8},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.5,"bien":0.4,"tai_nha":0.4},"nang":3,"noi":3,"toc":["bui_cao","xoan_lech"],"pk":["vm_bac","voan_ngan"],"td":["khoi_xanh","hong_dao"],"cr":["tuxedo_den"]},"tien_hong":{"name":"Tiên hồng","buy":34000000,"rent":4600000,"tone":"hong","cover":"vua","taste":{"cong_chua":1,"thanh_lich":0.4,"lang_man":1,"truyen_thong":0.1,"noi_bat":0.5},"venue":{"nha_hang":0.8,"khach_san":0.9,"san_vuon":1,"bien":0.7,"tai_nha":0.4},"nang":2,"noi":3,"vip":true,"toc":["xoan_lech","nua_bui"],"pk":["vm_bac","vm_hoa"],"td":["hong_dao","khoi_xanh"],"cr":["vest_nga","tuxedo_den"]},"hoa_dao":{"name":"Hoa đào","buy":32000000,"rent":4300000,"tone":"hong","cover":"vua","taste":{"cong_chua":0.9,"thanh_lich":0.3,"lang_man":1,"truyen_thong":0.5,"noi_bat":0.5},"venue":{"nha_hang":0.9,"khach_san":0.8,"san_vuon":1,"bien":0.4,"tai_nha":0.7},"nang":3,"noi":3,"hoa":true,"vip":true,"toc":["nua_bui","tet_vong"],"pk":["vm_hoa","hoa_cai"],"td":["hong_dao","nau_tay"],"cr":["vest_nga","tuxedo_den"]},"ruou_vang":{"name":"Rượu vang","buy":38000000,"rent":5100000,"tone":"do","cover":"vua","taste":{"cong_chua":0.9,"thanh_lich":0.5,"lang_man":0.3,"truyen_thong":0.8,"noi_bat":1},"venue":{"nha_hang":1,"khach_san":1,"san_vuon":0.5,"bien":0.2,"tai_nha":0.8},"nang":3,"noi":3,"do":true,"vip":true,"toc":["nua_bui","bui_cao","bui_thap"],"pk":["vm_ruby","vm_la_vang"],"td":["do_ruby","nau_tay"],"cr":["tuxedo_den"]},"hong_nhung":{"name":"Hồng nhung","buy":45000000,"rent":6000000,"tone":"do","cover":"vua","taste":{"cong_chua":0.8,"thanh_lich":0.7,"lang_man":0.6,"truyen_thong":0.4,"noi_bat":1},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.7,"bien":0.4,"tai_nha":0.5},"nang":2,"noi":3,"do":true,"hoa":true,"vip":true,"toc":["xoan_lech","bui_thap"],"pk":["vm_ruby","hoa_cai"],"td":["do_ruby","nau_tay"],"cr":["tuxedo_den"]},"no_lon":{"name":"Satin nơ lớn","buy":40000000,"rent":5300000,"tone":"trang","cover":"ru","taste":{"cong_chua":0.7,"thanh_lich":1,"lang_man":0.6,"truyen_thong":0.3,"noi_bat":0.7},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.6,"bien":0.4,"tai_nha":0.6},"nang":3,"noi":3,"vip":true,"toc":["bui_thap","bui_cao"],"pk":["vm_bac","voan_ngan"],"td":["nau_tay","hong_dao"],"cr":["tuxedo_den","vest_nga"]},"pha_le":{"name":"Công chúa pha lê","buy":88000000,"rent":9900000,"tone":"trang","cover":"vua","taste":{"cong_chua":1,"thanh_lich":0.7,"lang_man":0.8,"truyen_thong":0.3,"noi_bat":0.9},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.7,"bien":0.3,"tai_nha":0.4},"nang":3,"noi":3,"hoa":true,"vip":true,"toc":["nua_bui","bui_cao"],"pk":["vm_pha_le","vm_bac"],"td":["hong_dao","nau_tay"],"cr":["tuxedo_den","vest_nga"]},"nang_tho":{"name":"Nàng thơ hồng","buy":58000000,"rent":7200000,"tone":"hong","cover":"ru","taste":{"cong_chua":1,"thanh_lich":0.2,"lang_man":0.9,"truyen_thong":0,"noi_bat":1},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.9,"bien":0.6,"tai_nha":0.3},"nang":2,"noi":3,"vip":true,"toc":["xoan_lech","nua_bui"],"pk":["vm_hong","vm_hoa"],"td":["hong_dao","khoi_xanh"],"cr":["vest_nga","tuxedo_den"]},"hoa_tuyet":{"name":"Hoa tuyết","buy":46000000,"rent":5900000,"tone":"trang","cover":"ru","taste":{"cong_chua":0.9,"thanh_lich":0.7,"lang_man":1,"truyen_thong":0.1,"noi_bat":0.6},"venue":{"nha_hang":0.8,"khach_san":0.9,"san_vuon":1,"bien":0.8,"tai_nha":0.4},"nang":2,"noi":2,"hoa":true,"vip":true,"toc":["nua_bui","xoan_lech"],"pk":["vm_ngoc_trai","vm_hoa"],"td":["hong_dao","nau_tay"],"cr":["vest_nga","tuxedo_den"]},"nu_than":{"name":"Nữ thần ánh trăng","buy":40000000,"rent":5200000,"tone":"trang","cover":"ru","taste":{"cong_chua":0.3,"thanh_lich":1,"lang_man":0.8,"truyen_thong":0.1,"noi_bat":0.8},"venue":{"nha_hang":0.7,"khach_san":0.8,"san_vuon":1,"bien":1,"tai_nha":0.4},"nang":1,"noi":2,"vip":true,"toc":["bui_cao","bui_thap"],"pk":["tram_hoa","hoa_cai"],"td":["nau_tay","hong_dao"],"cr":["vest_nga","tuxedo_den"]},"may_tang":{"name":"Mây ngàn tầng","buy":52000000,"rent":6600000,"tone":"trang","cover":"ru","taste":{"cong_chua":1,"thanh_lich":0.6,"lang_man":1,"truyen_thong":0.3,"noi_bat":0.6},"venue":{"nha_hang":0.9,"khach_san":1,"san_vuon":0.9,"bien":0.5,"tai_nha":0.4},"nang":3,"noi":3,"vip":true,"toc":["xoan_lech","nua_bui"],"pk":["no_ngoc","vm_bac"],"td":["hong_dao","nau_tay"],"cr":["vest_nga","tuxedo_den"]},"cong_chua_nhung":{"name":"Công chúa nhung","buy":64000000,"rent":7900000,"tone":"hong","cover":"vua","taste":{"cong_chua":1,"thanh_lich":0.5,"lang_man":0.8,"truyen_thong":0.5,"noi_bat":1},"venue":{"nha_hang":1,"khach_san":1,"san_vuon":0.7,"bien":0.2,"tai_nha":0.6},"nang":3,"noi":3,"vip":true,"toc":["nua_bui","xoan_lech"],"pk":["vm_hong_ngoc","vm_ruby"],"td":["hong_dao","do_ruby"],"cr":["tuxedo_den","vest_nga"]},"lam_ngoc":{"name":"Lam ngọc hoàng gia","buy":128000000,"rent":13500000,"tone":"xanh","cover":"vua","taste":{"cong_chua":1,"thanh_lich":0.8,"lang_man":0.8,"truyen_thong":0.2,"noi_bat":1},"venue":{"nha_hang":1,"khach_san":1,"san_vuon":0.6,"bien":0.4,"tai_nha":0.3},"nang":3,"noi":3,"hoa":true,"vip":true,"toc":["nua_bui","bui_cao"],"pk":["vm_lam_ngoc","vm_pha_le"],"td":["khoi_xanh","hong_dao"],"cr":["tuxedo_den","vest_nga"]}},"suits":{"tuxedo_den":{"name":"Tuxedo đen","buy":6000000,"rent":700000,"venue":{"nha_hang":1,"khach_san":1,"san_vuon":0.6,"bien":0.3,"tai_nha":0.7}},"vest_nga":{"name":"Vest ngà","buy":5500000,"rent":650000,"venue":{"nha_hang":0.8,"khach_san":0.8,"san_vuon":1,"bien":1,"tai_nha":0.8}},"ao_dai_gam":{"name":"Áo dài gấm","buy":5000000,"rent":600000,"venue":{"nha_hang":0.8,"khach_san":0.6,"san_vuon":0.7,"bien":0.4,"tai_nha":1}}},"accs":{"voan_ngan":{"name":"Voan ngắn","buy":800000,"rent":100000},"voan_dai":{"name":"Voan dài","buy":1600000,"rent":200000},"hoa_cai":{"name":"Hoa cài","buy":600000,"rent":100000},"khan_vanh":{"name":"Khăn vành","buy":900000,"rent":100000},"vm_hoa":{"name":"Vương miện hoa","buy":1200000,"rent":150000},"vm_bac":{"name":"Vương miện bạc","buy":2500000,"rent":250000},"vm_la_vang":{"name":"Vương miện lá vàng","buy":3000000,"rent":300000},"vm_ruby":{"name":"Vương miện hồng ngọc","buy":6000000,"rent":500000},"vm_pha_le":{"name":"Vương miện pha lê","buy":12000000,"rent":900000},"vm_hong":{"name":"Vương miện pha lê hồng","buy":8000000,"rent":650000},"vm_ngoc_trai":{"name":"Vương miện ngọc trai","buy":6500000,"rent":550000},"tram_hoa":{"name":"Trâm hoa ngọc rủ","buy":3800000,"rent":350000},"no_ngoc":{"name":"Nơ lụa ngọc rủ","buy":4500000,"rent":400000},"vm_hong_ngoc":{"name":"Vương miện vàng hồng","buy":9000000,"rent":700000},"vm_lam_ngoc":{"name":"Vương miện lam ngọc","buy":18000000,"rent":1200000}},"veils":["voan_dai","voan_ngan"],"hairs":{"bui_thap":"Búi thấp","bui_cao":"Búi cao","xoan_lech":"Xoăn lệch vai","nua_bui":"Nửa búi","tet_vong":"Tết vòng"},"makeups":{"hong_dao":"Hồng đào","nau_tay":"Nâu tây","do_ruby":"Đỏ ruby","khoi_xanh":"Khói xanh"},"tones":{"trang":"Trắng","do":"Đỏ","hong":"Hồng","xanh":"Xanh"},"covers":{"kin":"Kín đáo","vua":"Hở nhẹ","ru":"Quyến rũ"},"spotFit":{"mat_tien":0.2,"nga_tu":0.1,"hem":-0.25,"gan_cho":0.05,"gan_truong":0,"khu_tro":-0.05,"khu_van_phong":0.2,"gan_benh_vien":-0.1,"khu_dan_cu":0.15,"gan_chua":0.05,"pho_di_bo":0.25,"cho_dau_xe":0.15},"decors":{"binh":{"name":"Gọn gàng","price":0,"traffic":1,"pay":1,"rich":0},"dep":{"name":"Gương lớn, đèn chùm","price":25000000.0,"traffic":1.08,"pay":1.04,"rich":0.05},"sang":{"name":"Studio sang trọng","price":70000000.0,"traffic":1.16,"pay":1.09,"rich":0.11}},"showrooms":{"sr1":{"name":"Showroom 1 (7×10 m · 2 tầng)","area":70,"price":120000000.0,"buildPerM2":{"1":11500000.0,"2":9500000.0,"3":8000000.0},"deck":1.8,"rack":84,"hands":5,"pull":1.25,"pay":1.04,"decor":"dep"},"sr2":{"name":"Showroom 2 (10×15 m · 2 tầng)","area":150,"price":250000000.0,"buildPerM2":{"1":12000000.0,"2":10000000.0,"3":8400000.0},"deck":1.7,"rack":150,"hands":7,"pull":1.35,"pay":1.08,"decor":"sang"}}};
+    const BRIDAL_VEIL_SET = new Set(BRIDAL.veils);
+    let brCatFilter = "all";
+
+    function bridalSecretFit(secret, g) {
+      if (!secret || secret === "none") return 0.75;
+      if (secret === "kin_vai") return g.cover === "kin" ? 1 : g.cover === "vua" ? 0.3 : 0;
+      if (secret === "khoe_dang") return g.cover === "ru" ? 1 : g.cover === "vua" ? 0.3 : 0;
+      if (secret === "me_kin") return g.cover === "vua" ? 1 : g.cover === "kin" ? 0.5 : 0;
+      if (secret === "noi_nhat") return g.noi === 3 ? 1 : g.noi === 2 ? 0.55 : 0.05;
+      if (secret === "nhe_nhang") return g.nang === 1 ? 1 : g.nang === 2 ? 0.6 : 0.05;
+      if (secret === "me_thich_do") return g.do ? 1 : 0.15;
+      if (secret === "me_hoa") return g.hoa ? 1 : 0.2;
+      if (secret === "ngai_den") return 0.75;
+      return 0.75;
+    }
+
+    function bridalGownLike(g, guest) {
+      let s = 0.44 * (g.taste[guest.taste] || 0) + 0.23 * (g.venue[guest.venue] || 0) + 0.33 * bridalSecretFit(guest.secret, g);
+      if (guest.tone && guest.tone !== "none") {
+        s += (g.tone === guest.tone) ? 0.07 : -0.08;
+      }
+      if (guest.cover && guest.cover !== "none") {
+        if (g.cover === guest.cover) s += 0.07;
+        else if (g.cover === "vua") s += (guest.cover === "kin" ? -0.05 : 0);
+        else s -= 0.20;
+      }
+      return Math.max(0, Math.min(1, s));
+    }
+
+    function bridalSuitFit(g, suitId, guest) {
+      if (!suitId) return 0.25;
+      const isDai = !!g.dai;
+      if (isDai !== (suitId === "ao_dai_gam")) return 0.05;
+      const idx = g.cr.indexOf(suitId);
+      const pair = idx === 0 ? 1 : idx === 1 ? 0.78 : idx > 1 ? 0.65 : 0.35;
+      let sc = 0.65 * Math.max(pair, 0.35) + 0.35 * ((BRIDAL.suits[suitId] && BRIDAL.suits[suitId].venue[guest.venue]) || 0.5);
+      if (guest.secret === "ngai_den") {
+        sc = (suitId === "tuxedo_den") ? (sc / 4) : Math.max(0, Math.min(1, sc + 0.15));
+      }
+      return sc;
+    }
+
+    function bridalBestSuit(g, guest) {
+      let bestId = g.cr[0] || "vest_nga", bestSc = -1;
+      for (const sid of Object.keys(BRIDAL.suits)) {
+        const sc = bridalSuitFit(g, sid, guest);
+        if (sc > bestSc) { bestSc = sc; bestId = sid; }
+      }
+      return { id: bestId, score: bestSc };
+    }
+
+    function bridalBestAcc(g) {
+      const pks = g.pk || [];
+      const veils = pks.filter(x => BRIDAL_VEIL_SET.has(x));
+      const crowns = pks.filter(x => !BRIDAL_VEIL_SET.has(x));
+      if (veils.length && crowns.length) {
+        return { veil: veils[0], crown: crowns[0], score: 1.0, combo: true };
+      }
+      if (crowns.length) return { veil: null, crown: crowns[0], score: 1.0, combo: false };
+      if (veils.length) return { veil: veils[0], crown: null, score: 1.0, combo: false };
+      return { veil: null, crown: null, score: 0.2, combo: false };
+    }
+
+    function bridalYesRate(score, temper, price, budget, cut) {
+      const tAdj = temper === "kho" ? 7 : temper === "de" ? -6 : 0;
+      const base = Math.max(0, Math.min(1, (score - 54 - tAdj) / 32));
+      let pMult = 1;
+      if (budget > 0) {
+        const ratio = price / budget;
+        if (ratio <= 0.92) pMult = 1;
+        else if (ratio <= 1.0) pMult = 1 - (ratio - 0.92) * 1.5;
+        else pMult = Math.max(0, Math.min(1, 0.88 - (ratio - 1) / 2.6));
+      }
+      return Math.max(0, Math.min(0.98, base * pMult * 1.02 + (cut ? 0.08 : 0)));
+    }
+
+    function renderBridalTool() {
+      const orderType = ($("brOrderType") || {}).value || "rent";
+      const guest = {
+        taste: ($("brTaste") || {}).value || "cong_chua",
+        venue: ($("brVenue") || {}).value || "nha_hang",
+        secret: ($("brSecret") || {}).value || "none",
+        tone: ($("brTone") || {}).value || "none",
+        cover: ($("brCover") || {}).value || "none",
+        temper: ($("brTemper") || {}).value || "vua"
+      };
+      const budgetTr = Math.max(0, parseFloat(($("brBudget") || {}).value) || 0);
+      const budget = budgetTr * 1e6;
+      const isBuy = orderType === "buy";
+      const decorKey = ($("brDecor") || {}).value || "sang";
+      const payMult = (BRIDAL.decors[decorKey] || BRIDAL.decors.binh).pay;
+      const outdoor = guest.venue === "san_vuon" || guest.venue === "bien" || guest.venue === "tai_nha";
+
+      const rows = Object.entries(BRIDAL.gowns).map(([gid, g]) => {
+        const gLike = bridalGownLike(g, guest);
+        const gNorm = Math.max(0, Math.min(1, (gLike - 0.25) / 0.65));
+        const suit = bridalBestSuit(g, guest);
+        const acc = bridalBestAcc(g);
+        const hairId = (acc.crown === "khan_vanh") ? "bui_thap" : g.toc[0];
+        const mkId = g.td[0];
+        const rawRent = 45 * gNorm + 15 * suit.score + 12 * 1.0 + 13 * acc.score + 15 * 1.0;
+        const rawBuy = ((45 * gNorm + 15 * suit.score + 13 * acc.score) * 100) / 73;
+        const score = Math.round(isBuy ? rawBuy : rawRent);
+
+        const sObj = BRIDAL.suits[suit.id];
+        const vObj = acc.veil ? BRIDAL.accs[acc.veil] : null;
+        const cObj = acc.crown ? BRIDAL.accs[acc.crown] : null;
+        let price, gzCost = 0, stdCost = 0;
+        if (isBuy) {
+          stdCost = g.buy + sObj.buy + (vObj ? vObj.buy : 0) + (cObj ? cObj.buy : 0);
+          gzCost = Math.round(stdCost * 0.8);
+          price = roundTo(stdCost * (1 + 0.16 * Math.max(0.72, payMult)), 10000);
+        } else {
+          const baseRent = g.rent + sObj.rent + (vObj ? vObj.rent : 0) + (cObj ? cObj.rent : 0) + 600000;
+          price = roundTo(baseRent * payMult, 10000);
+        }
+        const cutPrice = roundTo(price * 0.9, 10000);
+        const yesRate = bridalYesRate(score, guest.temper, price, budget, false);
+        const yesCut = bridalYesRate(score, guest.temper, cutPrice, budget, true);
+        const tStarAdj = guest.temper === "kho" ? -5 : guest.temper === "de" ? 4 : 0;
+        const expStarScore = score + tStarAdj;
+        const expStars = expStarScore > 83 ? 5 : expStarScore > 69 ? 4 : expStarScore > 54 ? 3 : expStarScore > 40 ? 2 : 1;
+        return { gid, g, gLike, score, expStars, suit, acc, hairId, mkId, price, cutPrice, stdCost, gzCost, yesRate, yesCut };
+      });
+
+      rows.sort((a, b) => {
+        if (budget > 0) {
+          const aOk = a.price <= budget ? 1 : 0, bOk = b.price <= budget ? 1 : 0;
+          if (aOk !== bOk) return bOk - aOk;
+        }
+        if (b.score !== a.score) return b.score - a.score;
+        return b.price - a.price;
+      });
+
+      const top5 = rows.slice(0, 5);
+      const best = top5[0];
+      const pill = $("brTopPill");
+      if (pill && best) {
+        pill.className = best.expStars >= 5 ? "pill ok" : best.expStars === 4 ? "pill gold" : "pill bad";
+        pill.textContent = `${best.score}đ · ${best.expStars}★${!isBuy && best.score >= 86 ? " · Có cơ hội ăn tip" : ""}`;
+      }
+
+      const secretNote = guest.secret === "me_kin"
+        ? `<div class="mb-row" style="margin-bottom:8px"><span class="mb-ico">💡</span><div><b>Mẹo bí mật "Mẹ chồng ngại váy hở":</b> Code game chấm váy <b>Hở nhẹ (100%)</b> cao gấp đôi váy <b>Kín đáo (50%)</b>!</div></div>`
+        : guest.secret === "ngai_den"
+          ? `<div class="mb-row" style="margin-bottom:8px"><span class="mb-ico">💡</span><div><b>Mẹo bí mật "Chú rể ngại đồ đen":</b> Đã tự động tránh <b>Tuxedo đen</b> (bị chia 4 điểm vest) và chọn <b>Vest ngà / Áo dài gấm</b> (+15% điểm vest).</div></div>`
+          : "";
+
+      $("brRecOut").innerHTML = secretNote + top5.map((r, i) => {
+        const accTxt = [r.acc.veil ? BRIDAL.accs[r.acc.veil].name : "", r.acc.crown ? BRIDAL.accs[r.acc.crown].name : ""].filter(Boolean).join(" + ");
+        const veilWarn = !r.acc.combo && !r.g.dai ? `<span class="pill gold" style="font-size:.72rem">✕ Không đeo thêm Voan</span>` : (r.acc.combo ? `<span class="pill ok" style="font-size:.72rem">✓ Đeo đủ 2 món (+15%)</span>` : "");
+        const riskTxt = (!isBuy && outdoor && r.g.nang === 3) ? `<span class="pill bad" style="font-size:.72rem">⚠ Ngoài trời + Váy nặng: 14% rách</span>`
+          : (!isBuy && outdoor) ? `<span class="pill gold" style="font-size:.72rem">⚠ Ngoài trời ×1,6 dơ/rách</span>` : "";
+        const tipBadge = !isBuy && r.score >= 86 ? `<span class="pill ok" style="font-size:.72rem">💰 45% ăn Tip</span>` : "";
+        const dep = roundTo(r.price * 0.3, 10000);
+        const budgetLine = budget > 0
+          ? ` · Chốt đơn: <b>${Math.round(r.yesRate * 100)}%</b>${r.yesCut - r.yesRate >= 0.06 ? ` <small class="muted">(bấm Giảm 10% còn ${fmtMoney(r.cutPrice)} → lên <b>${Math.round(r.yesCut * 100)}%</b>)</small>` : ""}`
+          : "";
+        const priceHtml = isBuy
+          ? `Giá bán đứt: <b>${fmtMoney(r.price)}</b> · Lãi nhập thường: <b>+${fmtMoney(r.price - r.stdCost)}</b> · <b class="c-green">Lãi nhập Quảng Châu (−20%): +${fmtMoney(r.price - r.gzCost)}</b>${budgetLine}`
+          : `Giá thuê (gồm làm đẹp 600k): <b>${fmtMoney(r.price)}</b> <small class="muted">(cọc 30%: ${fmtMoney(dep)})</small>${budgetLine}`;
+        const beautyHtml = isBuy
+          ? `<small class="muted">Đơn Bán đứt chỉ tính Váy + Vest + Phụ kiện (không cần Tóc &amp; Makeup)</small>`
+          : `<span>💇 Tóc: <b>${BRIDAL.hairs[r.hairId]}</b></span> · <span>💄 Makeup: <b>${BRIDAL.makeups[r.mkId]}</b></span>`;
+        return `<div class="mart-brief" style="margin-bottom:8px;border-left:4px solid ${i === 0 ? "var(--sage)" : "var(--border)"}">
+          <div class="mb-row" style="align-items:flex-start">
+            <span class="mb-ico">${i === 0 ? "🏆" : `#${i + 1}`}</span>
+            <div style="width:100%">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px">
+                <b style="font-size:1rem">${r.g.name}</b>
+                <span class="pill ${r.expStars >= 5 ? "ok" : r.expStars === 4 ? "gold" : "bad"}">${r.score}đ · ${r.expStars}★</span>
+                <span class="pill">${BRIDAL.tones[r.g.tone]} · ${BRIDAL.covers[r.g.cover]} · Nặng ${r.g.nang}/3</span>
+                ${tipBadge} ${veilWarn} ${riskTxt}
+              </div>
+              <div style="margin-bottom:4px">🤵 Vest: <b>${BRIDAL.suits[r.suit.id].name}</b> · 👑 Phụ kiện: <b>${accTxt}</b> · ${beautyHtml}</div>
+              <div style="font-size:.86rem">${priceHtml}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderBridalCost(clampEl) {
+      const mode = ($("brMode") || {}).value || "rent";
+      const areaEl = $("brArea");
+      const wrapEl = $("brAreaWrap");
+      let area = parseInt(areaEl && areaEl.value, 10) || 60;
+      if (mode === "sr1") area = 70;
+      else if (mode === "sr2") area = 150;
+      else {
+        area = Math.max(18, Math.min(100, area));
+        if (clampEl && areaEl) areaEl.value = String(area);
+      }
+      if (areaEl) areaEl.disabled = mode !== "rent";
+      if (wrapEl) wrapEl.style.opacity = mode !== "rent" ? "0.65" : "1";
+
+      const city = parseInt((($("brCity") || {}).value || "1:hcm"), 10) || 1;
+      const decorKey = mode === "sr1" ? "dep" : mode === "sr2" ? "sang" : (($("brDecor") || {}).value || "sang");
+      const decorEl = $("brDecor");
+      if (decorEl) decorEl.disabled = mode !== "rent";
+
+      const fm = renderSpotChips("bridal", "brFeatChips", "brMultLbl");
+      const feats = spotFeatsState.bridal || [];
+      const spotSum = feats.reduce((a, fid) => a + (BRIDAL.spotFit[fid] || 0), 0);
+      const dec = BRIDAL.decors[decorKey] || BRIDAL.decors.binh;
+
+      let racks, hands, spaceDelta = 0, spaceNote = "", pillCls = "ok", pillTxt = "";
+      let capMin, capMax, monthlyRentMin = 0, monthlyRentMax = 0, upfrontHtml, setupHtml, pullMult = dec.traffic, payMult = dec.pay;
+      if (mode === "rent") {
+        racks = Math.max(8, Math.min(45, Math.floor(area * 0.45)));
+        hands = Math.max(1, Math.min(3, Math.floor(area / 18)));
+        spaceDelta = area < 18 ? -0.2 : area < 26 ? -0.05 : area <= 80 ? 0.05 : -0.05;
+        const rent = calcWeeklyRentRange(area, fm, city);
+        const land = calcLandPriceRange(area, fm, city);
+        const setupCost = 50e6 + area * 300000;
+        const setupDays = Math.max(3, Math.ceil(area / 20));
+        monthlyRentMin = rent.mMin; monthlyRentMax = rent.mMax;
+        capMin = rent.depMin + rent.wMin + setupCost + dec.price;
+        capMax = rent.depMax + rent.wMax + setupCost + dec.price;
+        upfrontHtml = `<div class="fp-stat"><b>🏠 Tiền thuê &amp; Cọc (4 tuần)</b><br/><b>${fmtRange(rent.wMin, rent.wMax)}/tuần</b> <small style="color:var(--muted)">(${fmtRange(rent.mMin, rent.mMax)} / 4 tuần)</small><br/><small style="color:var(--muted)">Lúc ký cần sẵn <b>${fmtRange(rent.depMin + rent.wMin, rent.depMax + rent.wMax)}</b> (cọc + tuần đầu).</small></div>`;
+        const landHtml = `<div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small style="color:var(--muted)">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)} · Môi giới thật thà giảm thêm 8–15%.</small></div>`;
+        setupHtml = landHtml + `<div class="fp-stat"><b>🛠️ Dựng tiệm &amp; Trang trí</b><br/><b>${fmtMoney(setupCost + dec.price)}</b> <small style="color:var(--muted)">(${setupDays} ngày)</small><br/><small style="color:var(--muted)">Dựng tiệm ${fmtMoney(setupCost)} + ${dec.name} (${fmtMoney(dec.price)}) · Điện ~${fmtMoney((45000 + area * 700) * 30)}/tháng.</small></div>`;
+        if (area >= 54 && area <= 80) {
+          pillCls = "ok"; pillTxt = `${area} m² · Điểm vàng (đủ 3 NV)`;
+          spaceNote = `<b>Chuẩn điểm vàng mặt bằng thuê!</b> Thuê đủ tối đa <b>3 nhân viên</b>, treo <b>${racks} váy</b> (đủ hết 18 mẫu váy + 3 vest + dự phòng) và được khách đánh giá tiệm rộng rãi vừa đẹp.`;
+        } else if (area > 80) {
+          pillCls = "gold"; pillTxt = `${area} m² · Hơi rộng, phí tiền thuê`;
+          spaceNote = `<b class="c-red">Hơi phí tiền thuê!</b> Thuê trên <b>80 m²</b> bị khách thấy trống trải (vắng khách hơn tiệm 80 m²), vẫn không thuê thêm được nhân viên mà tiền thuê lại đội lên nhiều — muốn mở lớn hãy xây <b>Showroom 1 / 2</b>!`;
+        } else {
+          pillCls = area < 26 ? "bad" : "gold"; pillTxt = `${area} m² · ${hands} NV · ${racks} váy`;
+          spaceNote = area < 26
+            ? `<b class="c-red">Hơi chật, ít khách!</b> Nên tìm mặt bằng <b>54–80 m²</b> để đủ 3 nhân viên và đông khách hơn.`
+            : `Không gian vừa đẹp, nhưng dưới 54 m² chỉ thuê được <b>${hands}/3 nhân viên</b>.`;
+        }
+      } else {
+        const sr = BRIDAL.showrooms[mode];
+        racks = sr.rack; hands = sr.hands;
+        pullMult = sr.pull * dec.traffic; payMult = sr.pay * dec.pay;
+        const land = calcLandPriceRange(sr.area, fm, city);
+        const buildRaw = Math.round(sr.area * sr.deck * sr.buildPerM2[city]);
+        const buildTotal = roundTo(buildRaw * 1.06 + sr.price, 1e6);
+        capMin = land.min + buildTotal; capMax = land.max + buildTotal;
+        upfrontHtml = `<div class="fp-stat"><b>📜 Giá mua đất (${sr.area} m²)</b><br/><b>${fmtRange(land.min, land.max)}</b><br/><small style="color:var(--muted)">Giá năm đầu · Môi giới thật thà giảm thêm 8–15%.</small></div>`;
+        setupHtml = `<div class="fp-stat"><b>🏛️ Bản vẽ &amp; Xây Showroom</b><br/><b>${fmtMoney(buildTotal)}</b><br/><small style="color:var(--muted)">Bản vẽ ${fmtMoney(sr.price)} + xây 2 tầng &amp; giấy phép 6% · Tổng vốn ${fmtRange(capMin, capMax)}.</small></div>` +
+          `<div class="fp-stat"><b>✨ Ưu đãi Showroom</b><br/><b>+${Math.round((sr.pull - 1) * 100)}% khách · +${Math.round((sr.pay - 1) * 100)}% chi</b><br/><small style="color:var(--muted)">Sẵn trang trí ${dec.name} · Không tốn tiền thuê · Điện ~${fmtMoney((45000 + sr.area * 700) * 30)}/tháng.</small></div>`;
+        pillCls = "ok"; pillTxt = `${sr.name} · ${racks} váy · ${hands} NV`;
+        spaceNote = `<b>Showroom tự xây (${sr.area} m² · 2 tầng):</b> Vượt sạch giới hạn tiệm thuê — treo <b>${racks} váy</b>, thuê <b>${hands} nhân viên</b> và kéo thêm <b>+${Math.round((sr.pull - 1) * 100)}% khách</b>!`;
+      }
+
+      const fitScore = Math.max(0, Math.min(1, 0.30 + spotSum + spaceDelta));
+      const cityDem = (CITY_COST[city] || CITY_COST[2]).dem;
+      const dailyGuestsBase = 0.85 * (0.4 + 1.2 * fitScore) * pullMult * cityDem;
+      // Average rent order value ~4.8M..7.5M depending on decor & city pay
+      const avgOrder = (decorKey === "sang" ? 6.8e6 : decorKey === "dep" ? 5.2e6 : 4.1e6) * payMult;
+      const wagePerHand = (city === 1 ? 10.5e6 : city === 2 ? 8.5e6 : 7.0e6);
+      const powerMo = (45000 + area * 700) * 30;
+      const fixedMoMin = monthlyRentMin + hands * wagePerHand + powerMo;
+      const fixedMoMax = monthlyRentMax + hands * wagePerHand + powerMo;
+      // Close rate ~65%..80%, net margin after beauty cost/washing/mend ~82%
+      const revOffLo = dailyGuestsBase * 30 * 0.65 * avgOrder * 0.82;
+      const revPeakHi = dailyGuestsBase * 30 * 1.65 * 0.80 * avgOrder * 0.82;
+      const netLo = revOffLo - fixedMoMax;
+      const netHi = revPeakHi - fixedMoMin;
+
+      if ($("brCostPill")) { $("brCostPill").className = `pill ${pillCls}`; $("brCostPill").textContent = pillTxt; }
+      $("brCostOut").innerHTML = upfrontHtml + setupHtml +
+        `<div class="fp-stat"><b>👗 Quy mô &amp; Sức hút</b><br/><b>${racks} váy · ${hands} nhân viên</b><br/><small style="color:var(--muted)">Ước ~<b>${dailyGuestsBase.toFixed(1).replace(".", ",")}</b> cặp/ngày thường (mùa cưới đông hơn gấp đôi).</small></div>` +
+        `<div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời ước tính:</b> ${fmtProfitRange(netLo, netHi)} · <small style="color:var(--muted)">Thấp = tháng thường · Cao = mùa cưới Tháng 10–12 (chưa tính lãi bán đứt Quảng Châu).</small><br/><small style="color:var(--muted)">📐 ${spaceNote}<br/>💡 <b>Lưu ý giá thuê &amp; đất:</b> Giá trên tính cho <b>năm đầu tiên</b>; từ năm 2 trở đi giá thuê &amp; giá đất có thể tăng hoặc giảm thêm khoảng ±10% tùy tình hình nhà đất trong game.</small></div>`;
+
+      $("brCostBrief").innerHTML = "";
+      if (tabReady.bridal) renderBridalTool();
+    }
+
+    function setBrFilter(f, btn) {
+      brCatFilter = f;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      renderBridalCatalog();
+    }
+
+    const brNorm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    function renderBridalCatalog() {
+      const q = brNorm(($("brSearch") || {}).value || "");
+      const list = Object.entries(BRIDAL.gowns).filter(([gid, g]) => {
+        const hasVeil = (g.pk || []).some(x => BRIDAL_VEIL_SET.has(x));
+        if (brCatFilter === "light" && g.nang !== 1) return false;
+        if (brCatFilter === "hoa" && !g.hoa) return false;
+        if (brCatFilter === "do" && !g.do) return false;
+        if (brCatFilter === "veil" && !hasVeil) return false;
+        if (brCatFilter === "vip" && !g.vip) return false;
+        if (q) {
+          const hay = brNorm([g.name, BRIDAL.tones[g.tone], BRIDAL.covers[g.cover], ...g.pk.map(x => BRIDAL.accs[x].name), ...g.cr.map(x => BRIDAL.suits[x].name)].join(" "));
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if ($("brCatPill")) $("brCatPill").textContent = `${list.length} / 18 mẫu`;
+      $("brCatBody").innerHTML = list.map(([gid, g]) => {
+        const gz = Math.round(g.buy * 0.8);
+        const roiStd = Math.ceil(g.buy / g.rent);
+        const roiGz = Math.ceil(gz / g.rent);
+        const acc = bridalBestAcc(g);
+        const accStr = [acc.veil ? BRIDAL.accs[acc.veil].name : "", acc.crown ? BRIDAL.accs[acc.crown].name : ""].filter(Boolean).join(" + ");
+        const tags = [
+          BRIDAL.tones[g.tone],
+          BRIDAL.covers[g.cover],
+          `Nặng ${g.nang}`,
+          `Nổi ${g.noi}`,
+          g.hoa ? "🌸 Hoa" : "",
+          g.do ? "❤️ Đỏ" : "",
+          g.vip ? "💎 VIP" : ""
+        ].filter(Boolean).join(" · ");
+        return `<tr>
+          <td><b>${g.name}</b>${acc.combo ? ' <span class="pill ok" style="font-size:.68rem">+Voan</span>' : ""}</td>
+          <td data-lbl="Thuộc tính"><small>${tags}</small></td>
+          <td class="num" data-lbl="Nhập thường / QC"><b>${fmtMoney(g.buy)}</b><br/><small class="c-green">QC: ${fmtMoney(gz)}</small></td>
+          <td class="num" data-lbl="Giá thuê"><b>${fmtMoney(g.rent)}</b><br/><small class="muted">${roiStd} lần (QC: ${roiGz} lần)</small></td>
+          <td data-lbl="Bộ phối #1">🤵 ${BRIDAL.suits[g.cr[0]].name} · 💇 ${BRIDAL.hairs[g.toc[0]]} · 👑 ${accStr} · 💄 ${BRIDAL.makeups[g.td[0]]}</td>
+        </tr>`;
+      }).join("");
+    }
+    const debBridalCat = debounce(renderBridalCatalog, 160);
 
     // =========================================================================
     // INIT (Fast startup: only active Tab 1 renders immediately; others lazy-init)
