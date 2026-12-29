@@ -2692,6 +2692,97 @@
       }
     }
 
+    .btn.btn-az {
+      background: #e8f5ec;
+      color: var(--green);
+      border-color: #a4d4b4;
+      font-weight: 700;
+    }
+    .btn.btn-az:hover { background: #d6eedd; }
+    .az-modal {
+      max-width: 780px;
+      max-height: 88vh;
+    }
+    .az-modal .fx-modal-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #ecf8f0 0%, #ddf1e4 100%);
+      border-bottom: 1px solid #b5dec2;
+    }
+    .az-hd-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .az-sel {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 340px;
+      font-weight: 700;
+      border-color: #8cc7a2;
+      background: #fff;
+    }
+    .az-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .az-intro {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #fff9ec;
+      border: 1px solid #e6cf9f;
+      font-size: var(--fs-sm);
+      margin-bottom: 10px;
+      line-height: 1.48;
+    }
+    .az-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .az-step {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .az-step.warn {
+      background: #fff8f8;
+      border-color: #f0c2c7;
+      border-left-color: var(--red);
+    }
+    .az-step-hd {
+      font-weight: 800;
+      font-size: var(--fs-body);
+      color: var(--ink);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .az-step.warn .az-step-hd { color: var(--red); }
+    .az-step ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+    }
+    .az-step li { margin-bottom: 3px; }
+    .az-step li:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .az-modal { max-height: 92vh; }
+      .az-body { padding: 10px; }
+      .az-sel { max-width: 100%; font-size: var(--fs-sm); }
+    }
+
     .back-top-btn {
       position: fixed;
       left: 14px;
@@ -2727,67 +2818,756 @@
         height: 22px;
       }
     }
+
+    /* =========================================================================
+       PRO APP SHELL (V2 REDESIGN): SIDEBAR + MOBILE DRAWER + HOME + SUB-TABS
+       ========================================================================= */
+    :root {
+      --bg: #f5efe7;
+      --card: #ffffff;
+      --soft: #f8f2e9;
+      --ink: #2f1f14;
+      --muted: #6f5a4a;
+      --accent: #9e422c;
+      --green: #1f6b42;
+      --green-bg: #e7f6ed;
+      --red: #b5252e;
+      --red-bg: #fdecef;
+      --blue: #1e5788;
+      --blue-bg: #eaf3fc;
+      --border: #e7dac8;
+      --sb-w: 236px;
+    }
+
+    body.pro-shell {
+      background: var(--bg);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide legacy sticky header when pro-shell is active */
+    body.pro-shell > header { display: none !important; }
+
+    /* Mobile-only slim 52px Top Bar */
+    .mob-topbar {
+      display: none;
+    }
+
+    /* Desktop Left Sidebar */
+    .app-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sb-w);
+      background: #fbf7f1;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 45;
+      box-shadow: 2px 0 12px rgba(47, 31, 20, 0.04);
+    }
+
+    .sb-brand {
+      padding: 15px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #4a2c1c 0%, #663a26 100%);
+      color: #fff9f0;
+    }
+
+    .sb-brand-t {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .sb-brand-sub {
+      font-size: 0.71rem;
+      color: rgba(255, 242, 224, 0.8);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .sb-close-btn {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sb-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sb-grp {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8f7764;
+      padding: 10px 9px 4px;
+    }
+
+    .sb-grp:first-child { padding-top: 2px; }
+
+    .sb-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 2px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sb-item:hover {
+      background: #efe5d8;
+    }
+
+    .sb-item.active {
+      background: #422618;
+      color: #fff9f0;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(66, 38, 24, 0.18);
+    }
+
+    .sb-ic {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sb-tag {
+      margin-left: auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #efe5d7;
+      color: #785f4c;
+    }
+
+    .sb-item.active .sb-tag {
+      background: rgba(255, 255, 255, 0.18);
+      color: #f9e8d2;
+    }
+
+    .sb-foot {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      background: #f6efe6;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .sb-foot-btn {
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid #dccab2;
+      background: #fff;
+      color: #553520;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .sb-foot-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sb-foot-btn.wide { grid-column: 1 / -1; background: #e8f5ec; border-color: #a4d4b4; color: var(--green); }
+    .sb-foot-btn.wide:hover { background: #d8efdf; }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 21, 12, 0.48);
+      z-index: 44;
+      backdrop-filter: blur(1px);
+    }
+
+    .sb-backdrop.open { display: block; }
+
+    /* Main Content Area offset for Desktop Sidebar */
+    body.pro-shell .wrap {
+      margin: 0 0 0 var(--sb-w);
+      max-width: none;
+      padding: 20px 26px 46px;
+    }
+
+    body.pro-shell .wrap > .tab-pane {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    body.pro-shell .back-top-btn {
+      left: calc(var(--sb-w) + 16px);
+    }
+
+    /* Refined Clean Cards & KPI Stats */
+    body.pro-shell .card {
+      background: #ffffff;
+      border: 1px solid #e8dccb;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(47, 31, 20, 0.04);
+      margin-bottom: 14px;
+    }
+
+    body.pro-shell .tips-card {
+      background: #ffffff;
+      border-color: #e8dccb;
+    }
+
+    body.pro-shell .tip-card {
+      background: #fbf8f3;
+      border: 1px solid #ece1d1;
+    }
+
+    body.pro-shell .fp-stat {
+      background: #fbf9f5;
+      border: 1px solid #e9dece;
+      border-radius: 11px;
+      padding: 11px 13px;
+      line-height: 1.52;
+    }
+
+    body.pro-shell .opt-pick-bar {
+      background: #f1faf4;
+      border: 1px solid #b5dfc3;
+      border-left: 4px solid var(--green);
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+
+    body.pro-shell .opt-pick-bar.warn {
+      background: #fdf2f3;
+      border-color: #f0bcc2;
+      border-left: 4px solid var(--red);
+    }
+
+    body.pro-shell table.data th {
+      background: #f7f1e8;
+      color: #665141;
+      font-weight: 700;
+    }
+
+    body.pro-shell table.data tbody tr:hover {
+      background: #fcf9f4;
+    }
+
+    /* Unified Shop Header + 4-Sub-Tab Bar */
+    .shop-hd {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shop-hd-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-hd-ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 2px 6px rgba(47, 31, 20, 0.05);
+      flex-shrink: 0;
+    }
+
+    .shop-hd h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .shop-hd-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .shop-subtabs {
+      display: flex;
+      gap: 6px;
+      background: #ebe2d5;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .shop-subtabs::-webkit-scrollbar { display: none; }
+
+    .shop-subtab {
+      flex: 1 1 0;
+      min-width: max-content;
+      border: 0;
+      background: transparent;
+      color: #5b4636;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
+      white-space: nowrap;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .shop-subtab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.45); }
+
+    .shop-subtab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(47, 31, 20, 0.09);
+    }
+
+    /* Hide non-active cards inside unified sub-tabbed shops */
+    .st-hide { display: none !important; }
+
+    /* Inside unified view, eliminate legacy collapse/duplicate buttons cleanly */
+    body.pro-shell .has-subtabs .js-tips-col,
+    body.pro-shell .has-subtabs .js-box-col,
+    body.pro-shell .has-subtabs .btn-az {
+      display: none !important;
+    }
+
+    body.pro-shell .has-subtabs .tips-card .tip-body,
+    body.pro-shell .has-subtabs .tips-card .tip-tabs,
+    body.pro-shell .has-subtabs .box-card .box-body {
+      display: block !important;
+    }
+
+    body.pro-shell .has-subtabs .tips-card .tip-tabs {
+      display: flex !important;
+    }
+
+    body.pro-shell .has-subtabs .tips-card .js-tips-all {
+      display: inline-flex !important;
+    }
+
+    /* Home / Overview Tab */
+    .home-hero {
+      background: linear-gradient(135deg, #4a2c1c 0%, #6d3f29 100%);
+      color: #fffaf3;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(74, 44, 28, 0.14);
+    }
+
+    .home-hero h2 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: #fffaf3;
+    }
+
+    .home-hero p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: rgba(255, 245, 232, 0.88);
+      max-width: 680px;
+    }
+
+    .home-quick {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .home-qbtn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 240, 215, 0.25);
+      background: rgba(255, 250, 242, 0.13);
+      color: #fffaf3;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.12s;
+    }
+
+    .home-qbtn:hover { background: rgba(255, 250, 242, 0.22); transform: translateY(-1px); }
+    .home-qbtn .hq-ic { font-size: 1.35rem; flex-shrink: 0; }
+    .home-qbtn b { display: block; font-size: 0.86rem; }
+    .home-qbtn small { display: block; font-size: 0.74rem; color: rgba(255, 240, 215, 0.82); margin-top: 1px; }
+
+    .home-sec-hd {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7c624e;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .home-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.14s, box-shadow 0.14s, transform 0.12s;
+      box-shadow: 0 2px 8px rgba(47, 31, 20, 0.03);
+    }
+
+    .home-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(158, 66, 44, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .home-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .home-card-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .home-card-area {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .home-card-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* Mobile Responsive Breakpoint (< 960px): Slim 52px Top Bar + Slide Drawer */
+    @media (max-width: 959px) {
+      .mob-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: calc(52px + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) 12px 0;
+        background: linear-gradient(135deg, #4a2c1c, #693c28);
+        color: #fff9f0;
+        box-shadow: 0 2px 10px rgba(47, 31, 20, 0.18);
+      }
+
+      .mob-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 240, 215, 0.28);
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff9f0;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mob-cur-title {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.92rem;
+        font-weight: 800;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      .mob-top-acts {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      .mob-icon-btn {
+        height: 34px;
+        padding: 0 9px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 224, 168, 0.36);
+        background: rgba(255, 244, 218, 0.14);
+        color: #fff6e5;
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .app-sidebar {
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        width: min(286px, 84vw);
+        box-shadow: 6px 0 28px rgba(34, 21, 12, 0.28);
+      }
+
+      .app-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sb-close-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+      body.pro-shell .wrap {
+        margin: 0;
+        padding: 12px 12px 44px;
+      }
+
+      body.pro-shell .back-top-btn {
+        left: 12px;
+      }
+
+      body.pro-shell .card {
+        padding: 13px 12px;
+      }
+
+      .home-hero { padding: 16px 14px; }
+      .home-hero h2 { font-size: 1.12rem; }
+      .home-quick { grid-template-columns: 1fr; gap: 7px; }
+      .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .shop-hd h2 { font-size: 1.06rem; }
+      .shop-hd-ic { width: 36px; height: 36px; font-size: 1.15rem; }
+      .shop-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .shop-subtab { padding: 7px 6px; font-size: 0.77rem; }
+    }
+
+    @media (max-width: 480px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .mob-icon-btn span { display: none; }
+    }
+
   </style>
 </head>
 
-<body>
+<body class="pro-shell">
 
-  <header>
-    <div class="head-in">
-      <div class="brand-row">
-        <h1>📘 <span class="brand-full">Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</span><span class="brand-short">Cẩm Nang
-            Dì Út</span></h1>
-        <div class="hdr-quick">
-          <button type="button" class="hdr-pill" id="btnRoadmap" onclick="toggleTopPanel('roadmap')">🧭 Lộ trình<span
-              class="hp-full"> &amp; Lãi</span></button>
-          <button type="button" class="hdr-pill" id="btnCommon" onclick="toggleTopPanel('common')">📌 Mẹo<span
-              class="hp-full"> chung</span></button>
-        </div>
-      </div>
-      <button type="button" class="mob-tab-toggle" id="mobTabToggle" onclick="toggleMobNav()" aria-expanded="false">
-        <span id="mobTabCur">🌺 Build Hoa Lụa 5★</span>
-        <span class="mob-tab-hint" id="mobTabHint">Đổi nghề (13) ▾</span>
-      </button>
-      <nav class="nav-tabs" id="mainNavTabs">
-        <button class="nav-btn active" onclick="openTab('silk', this)"><span class="nav-ic">🌺</span><span
-            class="nav-full">Build Hoa Lụa 5★</span><span class="nav-short">Hoa Lụa</span></button>
-        <button class="nav-btn" onclick="openTab('flower', this)"><span class="nav-ic">💐</span><span
-            class="nav-full">Tiệm Hoa Tươi</span><span class="nav-short">Hoa Tươi</span></button>
-        <button class="nav-btn" onclick="openTab('orchid', this)"><span class="nav-ic">🪴</span><span
-            class="nav-full">Tiệm Lan &amp; Cây Cảnh</span><span class="nav-short">Lan &amp; Cây</span></button>
-        <button class="nav-btn" onclick="openTab('mart', this)"><span class="nav-ic">🛒</span><span
-            class="nav-full">Siêu Thị</span><span class="nav-short">Siêu Thị</span></button>
-        <button class="nav-btn" onclick="openTab('hotel', this)"><span class="nav-ic">🏨</span><span
-            class="nav-full">Khách Sạn</span><span class="nav-short">Khách Sạn</span></button>
-        <button class="nav-btn" onclick="openTab('bridal', this)"><span class="nav-ic">👰</span><span
-            class="nav-full">Tiệm Áo Cưới</span><span class="nav-short">Áo Cưới</span></button>
-        <button class="nav-btn" onclick="openTab('drink', this)"><span class="nav-ic">🥤</span><span
-            class="nav-full">Tiệm Nước</span><span class="nav-short">Tiệm Nước</span></button>
-        <button class="nav-btn" onclick="openTab('com', this)"><span class="nav-ic">🍛</span><span class="nav-full">Tiệm
-            Cơm</span><span class="nav-short">Tiệm Cơm</span></button>
-        <button class="nav-btn" onclick="openTab('gelato', this)"><span class="nav-ic">🍨</span><span
-            class="nav-full">Tiệm Kem</span><span class="nav-short">Tiệm Kem</span></button>
-        <button class="nav-btn" onclick="openTab('cake', this)"><span class="nav-ic">🎂</span><span
-            class="nav-full">Tiệm Bánh Kem</span><span class="nav-short">Bánh Kem</span></button>
-        <button class="nav-btn" onclick="openTab('tra', this)"><span class="nav-ic">🧋</span><span class="nav-full">Tiệm
-            Trà Sữa</span><span class="nav-short">Trà Sữa</span></button>
-        <button class="nav-btn" onclick="openTab('tailor', this)"><span class="nav-ic">🧵</span><span
-            class="nav-full">Tiệm May</span><span class="nav-short">Tiệm May</span></button>
-        <button class="nav-btn" onclick="openTab('xoi', this)"><span class="nav-ic">🍚</span><span class="nav-full">Tiệm
-            Xôi</span><span class="nav-short">Tiệm Xôi</span></button>
-      </nav>
+  <!-- MOBILE SLIM TOP BAR (<960px, only 52px tall) -->
+  <div class="mob-topbar">
+    <button type="button" class="mob-menu-btn" onclick="openDrawer()" aria-label="Mở danh sách nghề">☰ Nghề</button>
+    <div class="mob-cur-title" id="mobBarTitle">🏠 Trang chủ</div>
+    <div class="mob-top-acts">
+      <button type="button" class="mob-icon-btn" onclick="toggleTopPanel('roadmap')" title="Lộ trình & Xếp hạng">🧭<span> Lộ trình</span></button>
+      <button type="button" class="mob-icon-btn" onclick="toggleTopPanel('common')" title="Mẹo chung mọi tiệm">📌<span> Mẹo</span></button>
     </div>
-  </header>
+  </div>
+
+  <!-- SIDEBAR BACKDROP (Mobile Drawer) -->
+  <div class="sb-backdrop" id="sbBackdrop" onclick="closeDrawer()"></div>
+
+  <!-- LEFT SIDEBAR (Fixed on PC, Slide-over Drawer on Mobile) -->
+  <aside class="app-sidebar" id="appSidebar" aria-label="Danh mục nghề">
+    <div class="sb-brand">
+      <div>
+        <div class="sb-brand-t">📘 Cẩm Nang Dì Út</div>
+        <div class="sb-brand-sub">Đủ 12 nghề · Build Hoa Lụa 5★</div>
+      </div>
+      <button type="button" class="sb-close-btn" onclick="closeDrawer()" aria-label="Đóng menu">✕</button>
+    </div>
+    <div class="sb-scroll">
+      <div class="sb-grp">Tổng quan</div>
+      <button type="button" class="sb-item active" data-tab="home" onclick="openTab('home')"><span class="sb-ic">🏠</span><span>Trang chủ</span></button>
+      <button type="button" class="sb-item" data-tab="silk" onclick="openTab('silk')"><span class="sb-ic">🌺</span><span>Build Hoa Lụa 5★</span></button>
+
+      <div class="sb-grp">Ăn uống &amp; Giải khát</div>
+      <button type="button" class="sb-item" data-tab="xoi" onclick="openTab('xoi')"><span class="sb-ic">🍚</span><span>Tiệm Xôi</span><span class="sb-tag">56 m²</span></button>
+      <button type="button" class="sb-item" data-tab="com" onclick="openTab('com')"><span class="sb-ic">🍛</span><span>Tiệm Cơm Tấm</span><span class="sb-tag">56 m²</span></button>
+      <button type="button" class="sb-item" data-tab="drink" onclick="openTab('drink')"><span class="sb-ic">🥤</span><span>Tiệm Nước</span><span class="sb-tag">25 m²</span></button>
+      <button type="button" class="sb-item" data-tab="tra" onclick="openTab('tra')"><span class="sb-ic">🧋</span><span>Tiệm Trà Sữa</span><span class="sb-tag">40 m²</span></button>
+      <button type="button" class="sb-item" data-tab="gelato" onclick="openTab('gelato')"><span class="sb-ic">🍨</span><span>Tiệm Kem Ý</span><span class="sb-tag">40 m²</span></button>
+      <button type="button" class="sb-item" data-tab="cake" onclick="openTab('cake')"><span class="sb-ic">🎂</span><span>Tiệm Bánh Kem</span><span class="sb-tag">70 m²</span></button>
+
+      <div class="sb-grp">Hoa, May &amp; Cưới</div>
+      <button type="button" class="sb-item" data-tab="flower" onclick="openTab('flower')"><span class="sb-ic">💐</span><span>Tiệm Hoa Tươi</span><span class="sb-tag">15 m²</span></button>
+      <button type="button" class="sb-item" data-tab="orchid" onclick="openTab('orchid')"><span class="sb-ic">🪴</span><span>Tiệm Lan &amp; Cây</span><span class="sb-tag">90 m²</span></button>
+      <button type="button" class="sb-item" data-tab="tailor" onclick="openTab('tailor')"><span class="sb-ic">🧵</span><span>Tiệm May</span><span class="sb-tag">36 m²</span></button>
+      <button type="button" class="sb-item" data-tab="bridal" onclick="openTab('bridal')"><span class="sb-ic">👰</span><span>Tiệm Áo Cưới</span><span class="sb-tag">54 m²</span></button>
+
+      <div class="sb-grp">Quy mô lớn</div>
+      <button type="button" class="sb-item" data-tab="mart" onclick="openTab('mart')"><span class="sb-ic">🛒</span><span>Siêu Thị</span><span class="sb-tag">500 m²</span></button>
+      <button type="button" class="sb-item" data-tab="hotel" onclick="openTab('hotel')"><span class="sb-ic">🏨</span><span>Khách Sạn</span><span class="sb-tag">74 m²</span></button>
+    </div>
+    <div class="sb-foot">
+      <button type="button" class="sb-foot-btn wide" onclick="closeDrawer();openNewbieGuide('start')">🎓 Hướng dẫn người mới</button>
+      <button type="button" class="sb-foot-btn" onclick="closeDrawer();toggleTopPanel('roadmap')">🧭 Lộ trình</button>
+      <button type="button" class="sb-foot-btn" onclick="closeDrawer();toggleTopPanel('common')">📌 Mẹo chung</button>
+    </div>
+  </aside>
+
 
   <div class="wrap">
+    <!-- ================= TAB 0: TRANG CHỦ TỔNG QUAN ================= -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="home-hero">
+        <h2>Cẩm Nang Thực Chiến — Cơ Ngơi của Dì Út</h2>
+        <p>Chọn nhanh nghề bạn đang chơi để tính diện tích lãi nhất, xem bảng tra cứu công thức 5★ và hướng dẫn từ A–Z cho người mới.</p>
+        <div class="home-quick">
+          <button type="button" class="home-qbtn" onclick="openNewbieGuide('start')">
+            <span class="hq-ic">🌱</span>
+            <div><b>Lần đầu chơi game?</b><small>Hướng dẫn từ Ngày 1, mượn Dì Út 0% lãi</small></div>
+          </button>
+          <button type="button" class="home-qbtn" onclick="toggleTopPanel('roadmap')">
+            <span class="hq-ic">🧭</span>
+            <div><b>Nên mở nghề nào?</b><small>Lộ trình làm giàu &amp; bảng xếp hạng lãi 12 nghề</small></div>
+          </button>
+          <button type="button" class="home-qbtn" onclick="openTab('silk')">
+            <span class="hq-ic">🌺</span>
+            <div><b>Build Hoa Lụa 5★</b><small>Tìm công thức rẻ vốn / lãi nhất từ kho có sẵn</small></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-sec-hd">🍜 Ăn uống &amp; Giải khát</div>
+      <div class="home-grid">
+        <button type="button" class="home-card" onclick="openTab('xoi')">
+          <div class="home-card-top"><span class="home-card-name">🍚 Tiệm Xôi</span><span class="home-card-area">56 m² · Hẻm 0%</span></div>
+          <div class="home-card-desc">Vốn dựng rẻ nhất game (từ 1,5tr), dễ khởi nghiệp, có đơn Công ty +30%.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('com')">
+          <div class="home-card-top"><span class="home-card-name">🍛 Tiệm Cơm Tấm</span><span class="home-card-area">56 m² · Hẻm 0%</span></div>
+          <div class="home-card-desc">Tự ướp sườn Bếp tối lãi dày, Trong hẻm không trừ khách, có đơn Công ty.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('drink')">
+          <div class="home-card-top"><span class="home-card-name">🥤 Tiệm Nước</span><span class="home-card-area">25 m²</span></div>
+          <div class="home-card-desc">Chọn chỗ đỗ xe không bị phạt &amp; gợi ý món theo thời tiết nóng/lạnh.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('tra')">
+          <div class="home-card-top"><span class="home-card-name">🧋 Tiệm Trà Sữa</span><span class="home-card-area">40 m² · 8 bàn</span></div>
+          <div class="home-card-desc">Doanh thu gấp đôi Quán nước, bảng pha 8 món 5★, mở đơn lớp/công ty từ 4,5★.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('gelato')">
+          <div class="home-card-top"><span class="home-card-name">🍨 Tiệm Kem Ý</span><span class="home-card-area">40 m² · Giàu</span></div>
+          <div class="home-card-desc">Bảng tốc độ đông 12 vị kem &amp; 9 tính cách nhân viên săn tuyển.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('cake')">
+          <div class="home-card-top"><span class="home-card-name">🎂 Tiệm Bánh Kem</span><span class="home-card-area">70 m² · 4 tủ</span></div>
+          <div class="home-card-desc">Lãi rất dày, bí quyết bỏ bước phụ đạt 5★, cấp bánh cho Khách sạn.</div>
+        </button>
+      </div>
+
+      <div class="home-sec-hd">🌸 Hoa, May &amp; Cưới</div>
+      <div class="home-grid">
+        <button type="button" class="home-card" onclick="openTab('flower')">
+          <div class="home-card-top"><span class="home-card-name">💐 Tiệm Hoa Tươi</span><span class="home-card-area">15 m²</span></div>
+          <div class="home-card-desc">Tra nhanh 48 loài hoa &amp; hoa kỵ theo dịp, mở cửa cắm Hoa Lụa 5★.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('orchid')">
+          <div class="home-card-top"><span class="home-card-name">🪴 Tiệm Lan &amp; Cây</span><span class="home-card-area">90 m²</span></div>
+          <div class="home-card-desc">Bội thu gấp đôi tháng Chạp, bảng chậu Quảng Châu &amp; cho thuê cây.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('tailor')">
+          <div class="home-card-top"><span class="home-card-name">🧵 Tiệm May</span><span class="home-card-area">36 m² · Hẻm 0%</span></div>
+          <div class="home-card-desc">Trong hẻm 0% trừ khách, mẹo nhận tip +10%, đơn gấp +30% &amp; đồng phục.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('bridal')">
+          <div class="home-card-top"><span class="home-card-name">👰 Tiệm Áo Cưới</span><span class="home-card-area">54 m²</span></div>
+          <div class="home-card-desc">Công cụ phối bộ váy cưới 100đ · 5★ &amp; bảng 18 váy giá Quảng Châu.</div>
+        </button>
+      </div>
+
+      <div class="home-sec-hd">🏢 Quy mô lớn (Lãi cao nhất game)</div>
+      <div class="home-grid">
+        <button type="button" class="home-card" onclick="openTab('mart')">
+          <div class="home-card-top"><span class="home-card-name">🛒 Siêu Thị</span><span class="home-card-area">175 – 500 m²</span></div>
+          <div class="home-card-desc">Sơ đồ xếp kệ tối ưu mọi diện tích, tra cứu 132 món &amp; xử lý nợ NCC.</div>
+        </button>
+        <button type="button" class="home-card" onclick="openTab('hotel')">
+          <div class="home-card-top"><span class="home-card-name">🏨 Khách Sạn</span><span class="home-card-area">74 m² · 20 phòng</span></div>
+          <div class="home-card-desc">Tính vốn đất + xây 4 mẫu, đội hình nhân sự &amp; thu nhập thụ động bền.</div>
+        </button>
+      </div>
+    </section>
+
     <!-- ================= TAB 1: BUILD HOA LỤA 5 SAO ================= -->
-    <section id="tab-silk" class="tab-pane active">
+    <section id="tab-silk" class="tab-pane">
       <div class="silk-wrap">
         <div class="card tips-card tips-collapsed" id="silkTipsCard">
           <h2>
             <span>🌺 Cẩm nang &amp; Mẹo Cắm Hoa Lụa 5★</span>
             <span class="hd-acts">
               <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('silkTipsCard')">Mở mẹo ▾</button>
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('start')">🎓 Hướng dẫn người mới</button>
             </span>
           </h2>
           <div class="tip-body">
@@ -2814,10 +3594,10 @@
                       cam)</i> sẽ bị chấm kỵ màu tụt sao — công cụ bên dưới đã tự lọc bỏ sẵn các cặp kỵ giúp bạn.</li>
                   <li><b>Bão hoà quanh tiệm:</b> Bán hoa lụa dồn dập liên tục khách sẽ thưa dần, nghỉ bán vài hôm rồi
                     bán lại sẽ đông trở lại.</li>
-                  <li><b>Mẹo ăn lời đậm nhất khi bày kệ:</b> Khách mua hoa lụa bày kệ chỉ xem <b>bình đủ 5★</b> và
+                  <li><b>Mẹo bán lời cao nhất khi bày kệ:</b> Khách mua hoa lụa bày kệ chỉ xem <b>bình đủ 5★</b> và
                     <b>giá bán nằm trong túi tiền</b> — không quan tâm vốn gốc cao hay thấp! Bạn hoàn toàn có thể cắm
                     bình <b>5★ rẻ vốn</b> rồi bấm vào bình trên kệ, nhấn dấu <b>+</b> nâng thẳng giá bán lên mức khách
-                    chịu chi (<b>2,4–2,8tr</b> bán nhanh; <b>3,3–3,8tr</b> đợi khách sộp Văn phòng / Nhà mới; kịch trần
+                    chịu chi (<b>2,4–2,8tr</b> bán nhanh; <b>3,3–3,8tr</b> đợi khách chịu chi Văn phòng / Nhà mới; mức cao nhất
                     khách VIP hiếm tới <b>5,7tr</b> ở tỉnh hoặc <b>6,56tr</b> ở TP lớn). Lưu ý giá gợi ý mặc định của
                     game tự lấy chung theo mức giá <i>Bình dân / Vừa / Sang</i> đang bật bên Tiệm Hoa Tươi và giá mua
                     nguyên liệu thực tế (Chợ Hoa đắt hơn Quảng Châu 1,6 lần).</li>
@@ -2844,7 +3624,7 @@
                 <option value="order_tone">Đơn dặn dáng + tông màu</option>
                 <option value="shelf">Bày kệ — Rẻ vốn nhất (tự bấm + nâng giá)</option>
                 <option value="shelf_fast">Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,8tr)</option>
-                <option value="shelf_vip">Bày kệ — Lãi cao nhất (Khách sộp ≤ 3,8tr)</option>
+                <option value="shelf_vip">Bày kệ — Lãi cao nhất (Khách chịu chi ≤ 3,8tr)</option>
               </select>
             </div>
             <div id="toneBox" style="display:none">
@@ -2897,6 +3677,7 @@
         <h2>
           <span>💐 Cẩm nang &amp; Mẹo Tiệm Hoa Tươi</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('flower')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('flowerTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('flowerTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -3068,7 +3849,7 @@
 
       <div class="card box-card box-collapsed" id="flCostCard">
         <h2>
-          <span>🧮 Dự tính Chi phí, Setup &amp; Lãi Tiệm Hoa Tươi</span>
+          <span>🧮 Dự tính Chi phí, Dựng tiệm &amp; Lãi Tiệm Hoa Tươi</span>
           <span class="hd-acts">
             <span class="pill ok" id="flCostPill">15 m² · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('flCostCard')">Mở tính ▾</button>
@@ -3115,7 +3896,7 @@
       <div class="card">
         <h2>
           <span>🎯 Tra nhanh theo DỊP KHÁCH ĐẶT (tránh dính hoa kỵ 1 sao)</span>
-          <span class="pill gold">Đạt 5★ khách bo +10% · Dính 1 cành kỵ = 1★ bỏ về</span>
+          <span class="pill gold">Đạt 5★ khách thưởng thêm (tip) +10% · Dính 1 cành kỵ = 1★ bỏ về</span>
         </h2>
         <div class="toolbar">
           <select id="flOccSel" class="occ-select" onchange="renderFlowerOcc()"></select>
@@ -3163,6 +3944,7 @@
         <h2>
           <span>🪴 Cẩm nang &amp; Mẹo Tiệm Lan &amp; Cây Cảnh</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('orchid')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('orchidTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('orchidTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -3181,7 +3963,7 @@
               <strong>📍 Mặt bằng, Điểm vàng 90 m² &amp; Công ty</strong>
               <ul class="tip-list">
                 <li><b>Vị trí ngon nhất:</b> Văn phòng, Mặt tiền, Có chỗ đậu xe (khách vừa đông vừa chịu chi).</li>
-                <li><b>Diện tích lãi nhất — 90 m²:</b> Chạm trần cả lượng khách, <b>36 chỗ kệ</b> lẫn <b>18 đơn chờ</b>
+                <li><b>Diện tích lãi nhất — 90 m²:</b> Đạt tối đa cả lượng khách, <b>36 chỗ kệ</b> lẫn <b>18 đơn chờ</b>
                   (tháng Chạp lên <b>24 đơn</b>). Thuê 95–100 m² chỉ thêm kho. Vốn nhỏ chọn 45–60 m².</li>
                 <li><b>Lên Công ty (Hành chính công):</b> Mở <b>hợp đồng Lan / Thuê cây văn phòng</b> (tối đa 6 hợp
                   đồng) và <b>Lan Tết Doanh nghiệp</b>. Ghép tiệm Lan chung Công ty với ít nhất 1 tiệm khác trong nhóm 6
@@ -3196,9 +3978,10 @@
                   <b>20/10, 8/3, 20/11</b> lan mini bán chạy gấp <b>3,5 lần</b>. Tháng 7 âm vắng hẳn.</li>
                 <li><b>Ngày trộm vía &amp; ngày ế ngẫu nhiên:</b> Mỗi nửa tháng có 1 ngày khách đông bất ngờ và 1 ngày ế
                   không báo trước (tính riêng với tiệm hoa; riêng Tháng Chạp và tuần 20/10, 8/3 không có ngày ế).</li>
+                <li><b>Bảng mặt hàng chọn bật/tắt theo từng cỡ Lan:</b> Có thể bật riêng <i>mini, 3 cành, 5 cành, vòm 20, vòm 30</i> + Cây cảnh + Hoa lụa. Muốn nhận <b>Hợp đồng lớn</b> phải bật đủ <b>3 cành, 5 cành và vòm 30</b>; mở nhiều tiệm Lan nên chia mỗi tiệm vài cỡ để đỡ giành khách nhau!</li>
                 <li><b>Cây xanh rất nhàn:</b> Kim tiền, Lưỡi hổ, Phát tài không cần canh độ nở như lan hồ điệp.</li>
                 <li><b>Tránh huỷ đơn &amp; mất lãi:</b> Có đơn lớn bên tiệm hoa mà về không kịp sẽ bị huỷ; nhớ ghé tiệm
-                  đều <i>(đừng bỏ vắng quá 12 ngày/tháng)</i> và có thể ghé làm quen tiệm lan đối thủ từ sáng giống tiệm
+                  đều <i>(đừng bỏ vắng quá 12 ngày/tháng — lưu ý đi Đà Lạt bằng xe hoặc sang tỉnh khác về muộn / vắng quá nửa ngày cũng tính là 1 ngày vắng chủ, tối đa 3 chuyến đường xa / 7 ngày)</i> và có thể ghé làm quen tiệm lan đối thủ từ sáng giống tiệm
                   hoa.</li>
               </ul>
             </div>
@@ -3277,7 +4060,7 @@
 
       <div class="card box-card box-collapsed" id="orCostCard">
         <h2>
-          <span>🧮 Dự tính Chi phí, Setup &amp; Lãi Tiệm Lan</span>
+          <span>🧮 Dự tính Chi phí, Dựng tiệm &amp; Lãi Tiệm Lan</span>
           <span class="hd-acts">
             <span class="pill ok" id="orCostPill">90 m² · Điểm vàng</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('orCostCard')">Mở tính ▾</button>
@@ -3351,6 +4134,7 @@
         <h2>
           <span>🛒 Cẩm nang &amp; Mẹo Siêu Thị</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('mart')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('martTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('martTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -3359,7 +4143,7 @@
           <button class="btn active" onclick="setCardTipTab('martTipsCard',0,this)">📐 Mặt bằng, Giá &amp; Thẻ
             đỏ</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',1,this)">👷 Nhân sự &amp; Tính cách</button>
-          <button class="btn" onclick="setCardTipTab('martTipsCard',2,this)">📦 Kho, Nhà cung cấp &amp; Ôm hàng</button>
+          <button class="btn" onclick="setCardTipTab('martTipsCard',2,this)">📦 Kho, Nhà cung cấp &amp; Nhập trữ hàng</button>
           <button class="btn" onclick="setCardTipTab('martTipsCard',3,this)">🚀 Quảng bá, Thẻ &amp; Khách quen</button>
         </div>
         <div class="tip-body">
@@ -3367,25 +4151,25 @@
             <div class="tip-card">
               <strong>📏 Chọn diện tích siêu thị &amp; Xếp kệ</strong>
               <ul class="tip-list">
-                <li><b>Lãi cao nhất — 500 m²:</b> Siêu thị càng rộng lãi càng cao, <b>500 m²</b> là mốc kịch trần lãi
+                <li><b>Lãi cao nhất — 500 m²:</b> Siêu thị càng rộng lãi càng cao, <b>500 m²</b> là mốc cho tiền lãi cao
                   lớn nhất game <i>(nên chọn chỗ có từ <b>2 đặc điểm đẹp trở lên</b> như Khu dân cư, Văn phòng, Mặt
                     tiền, Gần chợ, Chỗ đậu xe)</i>. Nếu vốn chưa đủ thì chọn <b>175 m²</b> (phủ sạch đủ 132 món, chưa
                   bắt buộc Bảo vệ) hoặc <b>98 m²</b> (vốn nhẹ ~300–320tr, chỉ 1 quầy, chưa cần Châm hàng/Bảo vệ).</li>
                 <li><b>Mẹo xếp kệ:</b> Mọi ô bán như nhau. Đẩy đồ uống ra <b>Kệ đôi</b> (không tốn điện), ép <b>Tủ đông
                     sát tường</b> vẫn đủ 8/8 rổ.</li>
                 <li><b>Vị trí cần né &amp; gỡ vốn:</b> Tuyệt đối né <b>Trong hẻm</b> (giảm 35% khách). Nếu lỡ thuê mặt
-                  bằng to chưa kịp gom tiền setup, có thể đăng <b>Cho thuê tạm</b> vài tuần để đỡ tiền nhà.</li>
+                  bằng to chưa kịp gom tiền dựng tiệm, có thể đăng <b>Cho thuê tạm</b> vài tuần để đỡ tiền nhà.</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🔴 Mồi thẻ đỏ &amp; 🟡 Xả cận date 17:00</strong>
+              <strong>🔴 Thẻ đỏ kéo khách &amp; 🟡 Xả hàng cận date (sắp hết hạn) 17:00</strong>
               <ul class="tip-list">
                 <li><b>Thẻ đỏ (tối đa 8 món):</b> Chạm kệ › chạm ô có hàng › bấm <b>Khuyến mãi</b>. Giữ giá gốc rồi giảm
-                  <b>10%</b> cho <b>3–4 món thiết yếu bán chạy</b> là ăn trọn trần <b>+10% khách vãng lai</b> mà vẫn có
+                  <b>10%</b> cho <b>3–4 món thiết yếu bán chạy</b> là nhận trọn mức thưởng tối đa <b>+10% khách vãng lai</b> mà vẫn có
                   lời.</li>
                 <li><b>Xả hàng sắp hết hạn lúc 17:00 (khuyên chọn giảm 50%):</b> Vào <b>Nhập hàng › tab Chung › Hàng cận
                     date</b> chọn sẵn 1 lần (áp dụng từ sáng mai, tự chạy mỗi ngày kể cả chưa có Quản lý): chọn <b>giảm
-                    giá 50%</b> để vét kịch trần <b>95%</b> <i>(mức 30% chỉ bán bớt ~72%; chỉ xả hàng bày trên kệ, không
+                    giá 50%</b> để bán sạch tới <b>95%</b> <i>(mức 30% chỉ bán bớt ~72%; chỉ xả hàng bày trên kệ, không
                     xả trong kho)</i>.</li>
               </ul>
             </div>
@@ -3427,7 +4211,7 @@
               <ul class="tip-list">
                 <li><b>Hợp đồng Bên lớn (3–6 tháng):</b> Chiết khấu <b>2–6%</b>, nợ 15 ngày, đặc biệt <b>hoàn 50% giá
                     vốn</b> hàng hết hạn. Nhớ trả nợ đúng hạn và nhập đủ từ <b>90% trở lên</b> trước ngày 20.</li>
-                <li><b>Hàng lạnh &amp; Rau:</b> Né <i>Bảo Ngân</i> (30% lô cận date), thay bằng ký <b>hợp đồng Tuyết
+                <li><b>Hàng lạnh &amp; Rau:</b> Né <i>Bảo Ngân</i> (30% lô cận date — sắp hết hạn), thay bằng ký <b>hợp đồng Tuyết
                     Sơn</b>; sạp rau lớn nên ký <b>hợp đồng HTX Đồng Xanh</b> (+1 ngày tươi).</li>
                 <li><b>Tránh hư thịt/gà &amp; rau:</b> Không bày quá nhiều ô đồ hạn 2–3 ngày; trong màn hình <b>Nhập
                     hàng</b> luôn giữ cố định <b>Số ngày bán = 1–2 ngày</b> <i>(đẹp nhất 2 ngày để vừa đủ hàng khô/nước
@@ -3438,7 +4222,7 @@
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🌦️ Mốc ôm hàng mùa vụ &amp; Thời tiết</strong>
+              <strong>🌦️ Mốc nhập trữ hàng mùa vụ &amp; Thời tiết</strong>
               <ul class="tip-list">
                 <li><b>Nắng nóng (Tháng 4–5):</b> Giá nhập Nước tăng 10%, Đồ đông tăng 8% và dễ khan hàng — từ
                   <b>10/3</b> nên đặt ôm sớm 14 món giải nhiệt.</li>
@@ -3459,9 +4243,9 @@
                 <li><b>Bước 1 — Chặn nhập thêm:</b> Vào màn <b>Nhà cung cấp</b> hủy/giảm các <b>Đơn định kỳ</b> đang
                   giao thừa; vào <b>thẻ Quản lý → tắt <i>Đặt hàng mỗi tối</i></b> tạm <b>2–3 ngày</b> cho vơi kho
                   <i>(Quản lý vẫn trông tiệm, xếp người và dán giảm giá bình thường)</i>.</li>
-                <li><b>Bước 2 — Chỉnh màn Nhập hàng (tab Chung):</b> Đặt <b>mức giảm cận date lên 50%</b> (từ 17h nhân
+                <li><b>Bước 2 — Chỉnh màn Nhập hàng (tab Chung):</b> Đặt <b>mức giảm Hàng cận date (sắp hết hạn) lên 50%</b> (từ 17h nhân
                   viên tự xả hàng sắp hết hạn để vớt vốn) và giữ <b>Số ngày đủ bán = 2 ngày</b> để sau bật lại không bị
-                  ôm hàng dài ngày.</li>
+                  nhập trữ hàng dài ngày.</li>
                 <li><b>Bước 3 — Xả nhanh món tồn lâu:</b> Xem <b>Số liệu / Báo cáo tuần</b> tìm món báo <i>ế / tồn
                     nhiều</i> → chạm thẳng vào ô kệ món đó → bấm <b>Khuyến mãi</b> giảm <b>20–30%</b> (3–7 ngày, tắt lúc
                   nào cũng được). Hàng cũ không còn trên kệ thì tạm cho ra 1 ô + giảm 30% vài hôm cho bán sạch.</li>
@@ -3497,7 +4281,7 @@
                     đôi</b>, giỏ hàng tăng 15% và +8% tiếng vang.</li>
                 <li><b>Thẻ thành viên:</b> Mở 5tr + 500k/tháng. Chọn mức hoàn <b>2% là hời nhất</b> (giảm 22% rụng
                   khách, +10% lên khách quen). Quét thẻ tốn thêm 8 giây/khách ở quầy và <b>đã bật thì đừng tắt</b> (tắt
-                  sẽ rụng thẳng 12% khách quen).</li>
+                  sẽ mất ngay 12% khách quen).</li>
               </ul>
             </div>
             <div class="tip-card">
@@ -3666,6 +4450,7 @@
         <h2>
           <span>🏨 Cẩm nang &amp; Mẹo Khách Sạn</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('hotel')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('hotelTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('hotelTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -3691,7 +4476,7 @@
                 <li><b>Mua đứt tiệm đang thuê:</b> Chơi đủ <b>2 năm</b> (không nợ tiền nhà) chủ nhà tự gọi chào bán;
                   hoặc thuê đủ <b>180 ngày</b> chủ động gọi hỏi mua (50% đồng ý).</li>
                 <li><b>Gọi xây &amp; Bán khách sạn:</b> Có sổ đỏ rồi thì buổi tối gọi <b>anh Tư › Xây dựng</b> <i>(khách
-                    sạn xây trên Đất xây dựng vẫn tính vào <b>trần 10 cơ sở</b>)</i>. Mở đủ 14 ngày có thể rao bán (giá
+                    sạn xây trên Đất xây dựng vẫn tính vào <b>giới hạn tối đa 10 cơ sở</b>)</i>. Mở đủ 14 ngày có thể rao bán (giá
                   đất + 6 tháng lãi; phí 1%, thuế 2%).</li>
                 <li><b>Môi giới gọi hỏi mua (từ chương 4 — tròn 5 năm):</b> Chỉ chịu <b>2% thuế thu nhập cá nhân</b>
                   <i>(khỏi tốn 1% phí rao bán)</i>; bấm đòi thêm giá có <b>45%</b> chốt được giá cao hơn.</li>
@@ -3700,7 +4485,7 @@
             <div class="tip-card">
               <strong>📐 Diện tích lãi nhất: đúng 74 m² (Tối đa 20 phòng)</strong>
               <ul class="tip-list">
-                <li><b>Đúng 74 m²</b> là chạm trần tối đa <b>20 phòng</b> (4 phòng/tầng × 5 tầng) với tiền đất + tiền
+                <li><b>Đúng 74 m²</b> là đủ tối đa <b>20 phòng</b> (4 phòng/tầng × 5 tầng) với tiền đất + tiền
                   xây tiết kiệm nhất <i>(Mini / Cao cấp cần tối thiểu 36 m²)</i>.</li>
                 <li><b>Tránh lô 70–73 m²</b> (thiếu vài m² tụt còn <b>15 phòng</b>, mất 25% doanh thu) và tránh lô
                   <b>lớn hơn 74 m²</b> nếu không cần sân rộng (không thêm phòng mà đội tiền mua đất và tiền xây).</li>
@@ -3714,7 +4499,7 @@
                 <li><b>Cao cấp (Tân cổ điển):</b> Tổng lãi ròng cao nhất nếu đúng Phường Giàu + Du lịch hoặc Văn phòng,
                   nhưng chi phí nặng (9 nhân viên, lương cao hơn 15%, không có khách giờ).</li>
                 <li><b>⭐ Mini Hiện đại (món hời ẩn):</b> Tiền xây chỉ hơn Mini thường <b>3%</b> mà giá phòng cao hơn tới
-                  <b>20%</b>, chỉ cần 6 nhân viên và vẫn ăn khách giờ (35%) — <b>chơi Mini luôn chọn Hiện đại</b>.</li>
+                  <b>20%</b>, chỉ cần 6 nhân viên và vẫn nhận khách thuê theo giờ (35%) — <b>chơi Mini luôn chọn Hiện đại</b>.</li>
                 <li><b>Nhà nghỉ:</b> Vốn xây rẻ hơn ~3 tỷ (không thang máy), không cần Bảo vệ, mạnh khách giờ (80%) —
                   hợp Phường bình dân, Hẻm hoặc Gần bệnh viện, chợ.</li>
               </ul>
@@ -3769,6 +4554,7 @@
                   Đặt đắt hơn giá gợi ý bị trừ sao nặng. <b>Thứ 7 &amp; Chủ nhật</b> khách tự tăng <b>30%</b>.</li>
                 <li><b>Khách đặt không tới (bùng phòng):</b> Khách đặt App không tới thì hôm sau nhớ vào tab <i>Đặt</i>
                   bấm <b>báo App</b> để khỏi mất oan hoa hồng <i>(có lễ tân tự báo giúp)</i>.</li>
+                <li><b>Dịp Tết (Mùng 1 – Mùng 4):</b> Các nghề khác được dời đơn Công ty sang sau Tết, nhưng riêng <b>Khách Sạn vẫn có khách đặt phòng qua trang web</b> — nhớ chừa phòng trống!</li>
               </ul>
             </div>
           </div>
@@ -3893,6 +4679,7 @@
         <h2>
           <span>👰 Cẩm nang &amp; Mẹo Tiệm Áo Cưới</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('bridal')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('bridalTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('bridalTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -3911,7 +4698,7 @@
               <strong>📐 Thuê mặt bằng: lãi nhất là đúng 54 m²</strong>
               <ul class="tip-list">
                 <li><b>Lãi ròng cao nhất khi thuê: đúng 54 m²</b> — vừa đủ thuê tối đa <b>3 nhân viên</b>, treo được
-                  <b>24 chiếc</b> (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng trọn điểm rộng rãi y hệt 80 m²,
+                  <b>24 chiếc</b> (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng trọn mức thưởng không gian rộng (+5%) y hệt 80 m²,
                   nhưng tiền thuê rẻ hơn 80 m² gần một nửa!</li>
                 <li><b>Khi nào mới cần thuê lên 80 m²?</b> Chỉ khi bạn muốn treo thật nhiều bản dự phòng mùa cưới (tối
                   đa 36 chiếc ở 80 m²). Tuyệt đối <b>không thuê dưới 26 m²</b> (chật, vắng khách) và <b>không thuê trên
@@ -3919,7 +4706,7 @@
                 <li><b>Vị trí đông khách &amp; chịu chi nhất:</b> Nên chọn khu <b>Văn phòng</b> hoặc <b>Du lịch</b>; ưu
                   tiên chỗ có <b>Phố đi bộ, Mặt tiền, Khu văn phòng, Khu dân cư, Chỗ đậu xe</b>. <b>Tránh xa Hẻm</b> và
                   <b>Gần bệnh viện</b> vì cực ít khách cưới.</li>
-                <li><b>Đừng mở nhiều Tiệm Áo Cưới sát nhau cùng phường (bản 2.3.10):</b> Mở thêm tiệm áo cưới <b>cùng
+                <li><b>Đừng mở nhiều Tiệm Áo Cưới sát nhau cùng phường:</b> Mở thêm tiệm áo cưới <b>cùng
                     phường</b> sẽ bị chia giảm lượng khách rất mạnh (mất khoảng nửa sức hút), mở <b>khác phường cùng
                     thành phố</b> vẫn bị chia nhẹ (~20%). Nên dồn vốn nuôi 1 tiệm chuẩn đẹp hoặc xây Showroom thay vì mở
                   chồng cùng phường.</li>
@@ -3928,14 +4715,13 @@
             <div class="tip-card">
               <strong>🏛️ Muốn mở tiệm lớn thì mua đất xây Showroom</strong>
               <ul class="tip-list">
-                <li><b>Showroom 1 (70 m² · 2 tầng · bản vẽ 120tr):</b> Treo tới <b>84 váy</b>, thuê được <b>5 nhân
+                <li><b>Showroom Cẩm Thạch (70 m² · 2 tầng · bản vẽ ~80tr mức Bạn):</b> Hỏi mua kiến trúc sư từ <b>Thiện
+                    cảm 40</b> (chưa thân đắt hơn, càng thân càng rẻ). Treo tới <b>84 váy</b>, thuê được <b>5 nhân
                     viên</b>, đông khách hơn hẳn tiệm thuê và sẵn trang trí đẹp.</li>
-                <li><b>Showroom 2 (150 m² · 2 tầng · bản vẽ 250tr):</b> Treo tới <b>150 váy</b>, thuê <b>7 nhân
-                    viên</b>, khách cực đông và toàn khách chi mạnh (tích hợp sẵn Studio sang trọng, không bị phạt vì
-                  rộng như tiệm thuê).</li>
-                <li><b>2 kiểu bán &amp; Khóa "Chỉ cho thuê" (bản 2.3.10):</b> Tiệm hỗ trợ cả <b>Cho thuê</b> và <b>Bán
-                    đứt</b>. Khi mở song song 2 kiểu, nhớ bấm khóa <b>Chỉ cho thuê</b> cho các mẫu váy đẹp đang giữ lịch
-                  — tránh để nhân viên bán hàng lỡ bán đứt mất váy đang cho thuê!</li>
+                <li><b>Showroom Đại Cảnh (150 m² · 2 tầng · bản vẽ ~160tr mức Bạn):</b> Treo tới <b>150 váy</b>, thuê
+                  <b>7 nhân viên</b>, khách cực đông và chi mạnh (tích hợp sẵn Studio sang trọng, không bị chê trống
+                  trải như tiệm thuê quá rộng).</li>
+                <li><b>Chia số váy để Bán &amp; Cho thuê:</b> Buổi tối vào <b>tab Tiệm váy cưới › mục Kinh doanh gì</b>; khi bật cả Bán lẫn Cho thuê, kéo xuống mục <b>Chia số để bán, cho thuê</b> rồi bấm dấu <b>+ / −</b> dưới từng mẫu để đặt riêng <b>mấy chiếc để bán, mấy chiếc giữ lại cho thuê</b> (đặt bán = 0 để nhân viên không bán nhầm váy đang cho thuê; nhập thêm váy mới tự cộng vào phần bán; chạm <i>Dùng chung</i> để tắt chia).</li>
               </ul>
             </div>
           </div>
@@ -3960,11 +4746,11 @@
                     kiện</b> — đừng mất công chọn tóc hay trang điểm.</li>
                 <li><b>Cẩn thận khi đeo thêm Voan:</b> Chỉ có đúng <b>5 mẫu váy</b> hợp đeo Voan kèm Vương miện
                   (<i>Satin ngà, Ren trắng, Đỏ trắng hoa ren, Trời sao xanh, Satin nơ lớn</i>). Đeo Voan cho <b>13 mẫu
-                    còn lại sẽ bị trừ điểm ngược</b>!</li>
+                    còn lại sẽ bị trừ điểm</b>!</li>
                 <li><b>Luật Áo dài:</b> Cô dâu mặc <i>Áo dài đỏ thêu</i> <b>bắt buộc</b> đi cùng <b>Áo dài gấm</b> và
                   <b>Khăn vành</b> (hoặc Hoa cài). Váy cưới Tây tuyệt đối không ghép Áo dài gấm hay Khăn vành kẻo mất
                   sạch điểm.</li>
-                <li><b>Đơn Thuê luôn chọn kèm Makeup:</b> Chọn đủ Tóc + Makeup vừa ăn trọn điểm vừa thu đủ <b>600k</b>
+                <li><b>Đơn Thuê luôn chọn kèm Makeup:</b> Chọn đủ Tóc + Makeup vừa lấy trọn điểm vừa thu đủ <b>600k</b>
                   (vốn chỉ 220k, lời ngay 380k); bỏ Makeup bị cắt nửa tiền làm đẹp và mất gần hết điểm phần này.</li>
               </ul>
             </div>
@@ -3983,7 +4769,7 @@
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🚢 Mẹo hốt bạc: Nhập Quảng Châu về Bán Đứt</strong>
+              <strong>🚢 Mẹo kiếm lời cao: Nhập Quảng Châu về Bán Đứt</strong>
               <ul class="tip-list">
                 <li><b>Nhập thường để Bán đứt lời khá mỏng:</b> Chỉ lãi khoảng 12–20% trên giá nhập, không lời bằng cho
                   thuê lâu dài.</li>
@@ -4057,7 +4843,7 @@
 
       <div class="card box-card box-collapsed" id="bridalCostCard">
         <h2>
-          <span>🧮 Dự tính Tiền Thuê / Xây Showroom, Setup &amp; Lãi Tiệm Áo Cưới</span>
+          <span>🧮 Dự tính Tiền Thuê / Xây Showroom, Dựng tiệm &amp; Lãi Tiệm Áo Cưới</span>
           <span class="hd-acts">
             <span class="pill ok" id="brCostPill">54 m² · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('bridalCostCard')">Mở tính ▾</button>
@@ -4079,8 +4865,8 @@
             </label>
             <select id="brMode" onchange="renderBridalCost()">
               <option value="rent" selected>Hình thức: Thuê mặt bằng</option>
-              <option value="sr1">Xây Showroom 1 (70 m² · 84 váy · 5 NV)</option>
-              <option value="sr2">Xây Showroom 2 (150 m² · 150 váy · 7 NV)</option>
+              <option value="sr1">Xây Showroom Cẩm Thạch (70 m² · 84 váy · 5 NV)</option>
+              <option value="sr2">Xây Showroom Đại Cảnh (150 m² · 150 váy · 7 NV)</option>
             </select>
             <select id="brCity" onchange="renderBridalCost()">
               <optgroup label="Thành phố lớn">
@@ -4115,7 +4901,7 @@
       <div class="card">
         <h2>
           <span>👰 Công cụ Chọn Váy &amp; Phối Bộ 100đ Tiệm Áo Cưới</span>
-          <span class="pill ok" id="brTopPill">Đạt chuẩn 5★ · Có cơ hội ăn tip</span>
+          <span class="pill ok" id="brTopPill">Đạt chuẩn 5★ · Có cơ hội nhận tip</span>
         </h2>
         <div class="mp-setup-grid g4" style="margin-bottom:10px">
           <select id="brOrderType" onchange="renderBridalTool()">
@@ -4214,6 +5000,7 @@
         <h2>
           <span>🥤 Cẩm nang &amp; Mẹo Tiệm Nước (Xe nước &amp; Quán cà phê)</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('drink')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('drinkTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('drinkTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -4315,7 +5102,7 @@
 
       <div class="card box-card box-collapsed" id="drinkCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Mua, Setup &amp; Lãi Quán Nước</span>
+          <span>💵 Dự tính Tiền Thuê / Mua, Dựng tiệm &amp; Lãi Quán Nước</span>
           <span class="hd-acts">
             <span class="pill ok" id="drCostPill">Vị trí +55%</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('drinkCostCard')">Mở tính ▾</button>
@@ -4416,6 +5203,7 @@
         <h2>
           <span>🍛 Cẩm nang &amp; Mẹo Tiệm Cơm (Cơm Tấm)</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('com')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('comTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('comTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -4449,7 +5237,8 @@
                 <li><b>Tận dụng giờ vắng 14h00 – 16h00:</b> Giữa chiều rất ít khách — hãy tranh thủ ướp sườn, hấp chả,
                   pha mắm và cắm nồi cơm mới cho kịp ca tối!</li>
                 <li><b>Tự làm để giữ 5★:</b> Nhân viên nấu/ướp khi bạn vắng dễ mắc lỗi nhẹ hơn bạn làm tay — nếu muốn
-                  giữ sao kịch trần nên ưu tiên tự tay ướp sườn, hấp chả và dùng Nồi cơm đại.</li>
+                  giữ trọn 5★ nên ưu tiên tự tay ướp sườn, hấp chả và dùng Nồi cơm đại.</li>
+                <li><b>Hết món giữa buổi:</b> Trong lúc đang bán vẫn mở được thực đơn để xem thành phần món và <b>tắt tạm món vừa hết</b> (như hết sườn) để khỏi bị khách gọi rồi chấm điểm thấp.</li>
               </ul>
             </div>
           </div>
@@ -4460,16 +5249,16 @@
                 <li><b>Mua Nồi cơm đại (3tr) càng sớm càng tốt:</b> Nấu tới <b>12 kg</b> (nồi thường 1tr chỉ 5 kg), tự
                   cộng sẵn <b>+5 điểm chất lượng cơm</b> và <b>giảm 40% tỷ lệ nhân viên nấu hỏng</b> — tiền điện chỉ
                   nhỉnh hơn 3k/ngày (9k so với 6k).</li>
-                <li><b>Vùng mực nước chuẩn rất hẹp:</b> Hơi thiếu nước ra cơm khô, hơi dư nước ra cơm nhão, lố tay thành
+                <li><b>Vùng mực nước chuẩn rất hẹp:</b> Hơi thiếu nước ra cơm khô, hơi dư nước ra cơm nhão, quá tay thành
                   cháo — nhớ canh thật sát vạch theo số phần gạo!</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🥩 Tự làm rẻ hơn 30% &amp; Vượt trần sao mua sẵn</strong>
+              <strong>🥩 Tự làm rẻ hơn 30% &amp; Ngon hơn đồ mua sẵn</strong>
               <ul class="tip-list">
-                <li><b>Sườn ướp sẵn bị khóa trần chỉ 78% chất lượng</b> mà lại đắt (13k/miếng). <b>Sườn tự ướp</b> từ
+                <li><b>Sườn ướp sẵn chỉ đạt tối đa 78% chất lượng</b> mà lại đắt (13k/miếng). <b>Sườn tự ướp</b> từ
                   Sườn tươi chỉ khoảng <b>9,1k/miếng</b> mà đạt <b>100% chất lượng</b>!</li>
-                <li><b>Dần thịt sườn đúng 3–5 nhát:</b> Đừng gõ quá tay — tới <b>8 nhát bị nát thịt</b>, 10 nhát tụt về
+                <li><b>Dần thịt sườn (đập mềm thịt) đúng 3–5 nhát:</b> Đừng gõ quá tay — tới <b>8 nhát bị nát thịt</b>, 10 nhát tụt về
                   0 điểm! Ủ lạnh ngon nhất trong <b>4–30 tiếng</b>.</li>
                 <li><b>Nước mắm tự pha cực lời:</b> Chỉ tốn 20k và 10 phút làm được <b>40 chén</b> (500đ/chén), cộng
                   điểm mạnh cho cả đĩa cơm.</li>
@@ -4507,7 +5296,7 @@
 
       <div class="card box-card box-collapsed" id="comCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Mua, Setup &amp; Lãi Tiệm Cơm</span>
+          <span>💵 Dự tính Tiền Thuê / Mua, Dựng tiệm &amp; Lãi Tiệm Cơm</span>
           <span class="hd-acts">
             <span class="pill ok" id="comCostPill">Vị trí +45% · Thuê rẻ</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('comCostCard')">Mở tính ▾</button>
@@ -4603,6 +5392,7 @@
         <h2>
           <span>🍨 Cẩm nang &amp; Mẹo Tiệm Kem (Gelato / Kem Ý)</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('gelato')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('gelatoTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('gelatoTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -4624,14 +5414,14 @@
                 <li><b>Vị trí vàng:</b> <b>Phố đi bộ (+35%)</b>, <b>Gần trường (+30%)</b>, <b>Ngã tư (+20%)</b>, Khu dân
                   cư &amp; Mặt tiền (+15%).</li>
                 <li><b>Diện tích lãi nhất:</b> Phường <b>Giàu</b> (hoặc TP lớn + Phố đi bộ/Gần trường) chọn đúng <b>40
-                    m²</b> (chạm trần 8 khu ngồi + 14 khay tủ gốc); Phường <b>Khá giả / Trung bình</b> chọn đúng <b>30
+                    m²</b> (đủ tối đa 8 khu ngồi + 14 khay tủ có sẵn); Phường <b>Khá giả / Trung bình</b> chọn đúng <b>30
                     m²</b> (vừa khít 12 khay đủ 12 vị, tiết kiệm 25% tiền thuê).</li>
                 <li><b>Vị trí phải né:</b> <b>Trong hẻm (-15%)</b>, <b>Gần bệnh viện (-10%)</b>, <b>Gần chùa (-5%)</b>.
                 </li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🌦️ Mùa nóng hốt bạc · Mùa lạnh bán món nóng</strong>
+              <strong>🌦️ Mùa nóng đắt khách · Mùa lạnh bán món nóng</strong>
               <ul class="tip-list">
                 <li><b>Trời nóng khách tăng +40%</b>, trời lạnh tụt 30% khách — nhưng trời lạnh có tới <b>35% khách gọi
                     Waffle nóng hoặc Kem cà phê nóng (Affogato)</b> (trời nóng chỉ 2%), nên luôn trữ sẵn bột Waffle và
@@ -4695,7 +5485,7 @@
 
       <div class="card box-card box-collapsed" id="gelatoCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Setup &amp; Lãi Tiệm Kem</span>
+          <span>💵 Dự tính Tiền Thuê / Dựng tiệm &amp; Lãi Tiệm Kem</span>
           <span class="hd-acts">
             <span class="pill ok" id="glCostPill">Phường Giàu · Chuẩn đẹp</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('gelatoCostCard')">Mở tính ▾</button>
@@ -4736,9 +5526,9 @@
               <option value="ngheo">🚫 Phường Nghèo (×0,3 — lỗ chắc!)</option>
             </select>
             <select id="glExtraTrays" onchange="renderGelatoCost()">
-              <option value="0" selected>❄️ Chưa mua tủ phụ (chỉ tủ gốc theo m²)</option>
-              <option value="1">❄️ +1 tủ phụ (+6 khay · +4,5tr)</option>
-              <option value="2">❄️ +2 tủ phụ (+12 khay · +9tr)</option>
+              <option value="0" selected>❄️ Chưa mua thêm tủ (chỉ tủ có sẵn theo m²)</option>
+              <option value="1">❄️ Mua thêm +1 tủ kem (+6 khay · +4,5tr)</option>
+              <option value="2">❄️ Mua thêm +2 tủ kem (+12 khay · +9tr)</option>
             </select>
           </div>
           <div class="mp-subhd">
@@ -4806,6 +5596,7 @@
         <h2>
           <span>🎂 Cẩm nang &amp; Mẹo Tiệm Bánh Kem</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('cake')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('cakeTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('cakeTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -4830,11 +5621,10 @@
               </ul>
             </div>
             <div class="tip-card">
-              <strong>📐 Mốc diện tích chuẩn (Chạm trần ở 70 m²)</strong>
+              <strong>📐 Mốc diện tích chuẩn (Đủ tối đa ở 70 m²)</strong>
               <ul class="tip-list">
-                <li>Số <b>tủ trưng bày bánh</b> và <b>bàn làm bánh</b> tăng theo đúng 3 mốc diện tích: dưới 25 m² (1 tủ
-                  · 8 bánh), <b>25 m²</b> (2 tủ · 16 bánh), <b>45 m²</b> (3 tủ · 24 bánh), và <b>70 m² chạm trần 4 tủ
-                    (32 bánh) + 4 bàn làm bánh</b>.</li>
+                <li>Số <b>tủ bánh &amp; bàn làm bánh</b> tăng theo 3 mốc: dưới 25 m² (1 tủ · 8 bánh), <b>25 m²</b> (2 tủ · 16 bánh), <b>45 m²</b> (3 tủ · 24 bánh).</li>
+                <li>Đạt <b>70 m²</b> là đủ tối đa <b>4 tủ (32 bánh) + 4 bàn làm bánh</b> — đẹp nhất game!</li>
                 <li><b>Không cần thuê quá 70 m²:</b> Vượt 70 m² chỉ tăng thêm sức chứa kho nguyên liệu (15 gói/m²) chứ
                   không mở thêm tủ hay bàn làm bánh, tốn tiền nhà oan!</li>
                 <li>Vốn vừa hoặc thuê phố đắt TP lớn có thể bắt đầu ở <b>45 m²</b> (3 tủ), khi dư tiền nâng lên đúng
@@ -4888,7 +5678,7 @@
 
       <div class="card box-card box-collapsed" id="cakeCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Setup &amp; Lãi Tiệm Bánh Kem</span>
+          <span>💵 Dự tính Tiền Thuê / Dựng tiệm &amp; Lãi Tiệm Bánh Kem</span>
           <span class="hd-acts">
             <span class="pill ok" id="cakeCostPill">70 m² · 4 tủ · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('cakeCostCard')">Mở tính ▾</button>
@@ -4939,7 +5729,7 @@
       <div class="card">
         <h2>
           <span>📊 Bảng 4 Mốc Quy Mô Tiệm Bánh Kem &amp; Thứ Tự Ưu Tiên Làm Bánh</span>
-          <span class="pill">Trần 4 tủ (32 bánh) ở 70 m²</span>
+          <span class="pill">Tối đa 4 tủ (32 bánh) ở 70 m²</span>
         </h2>
         <div class="mart-brief" style="border-left:4px solid var(--green);margin-bottom:10px">
           <div class="mb-row"><span class="mb-ico">🎂</span>
@@ -4972,6 +5762,7 @@
         <h2>
           <span>🧋 Cẩm nang &amp; Mẹo Tiệm Trà Sữa</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('tra')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('traTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('traTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -4997,9 +5788,9 @@
               </ul>
             </div>
             <div class="tip-card">
-              <strong>📐 Mốc diện tích chuẩn (Chạm trần 8 bộ bàn ở 40 m²)</strong>
+              <strong>📐 Mốc diện tích chuẩn (Đủ tối đa 8 bộ bàn ở 40 m²)</strong>
               <ul class="tip-list">
-                <li>Cứ <b>5 m² mở thêm 1 bộ bàn ghế</b>, chạm trần tối đa <b>8 bộ bàn ghế tại đúng 40 m²</b>.</li>
+                <li>Cứ <b>5 m² mở thêm 1 bộ bàn ghế</b>, đạt tối đa <b>8 bộ bàn ghế tại đúng 40 m²</b>.</li>
                 <li><b>Không nên thuê quá 40 m²:</b> Vượt 40 m² không có thêm chỗ ngồi cho khách mà tiền thuê mặt bằng
                   đội lên mỗi tuần.</li>
                 <li>Nếu mới mở ở mặt phố TP lớn muốn nhẹ tiền thuê thì có thể dùng <b>30 m²</b> (6 bộ bàn), còn lại cứ
@@ -5026,20 +5817,21 @@
             <div class="tip-card">
               <strong>⭐ Mẹo quan trọng: Chỉ chủ quán pha mới lên được 5★!</strong>
               <ul class="tip-list">
-                <li><b>Nhân viên tự pha bị khóa trần tối đa 4★</b> — nếu muốn kéo điểm sao quán lên <b>4,5★ trở lên</b>
+                <li><b>Nhân viên tự pha chỉ đạt tối đa 4★ (không lên 5★ được)</b> — nếu muốn kéo điểm sao quán lên <b>4,5★ trở lên</b>
                   (để mở khóa đơn lớp/công ty cực lớn), bạn hãy chịu khó tự đứng quầy pha chuẩn 5★ một thời gian!</li>
               </ul>
             </div>
           </div>
           <div class="tip-pane" data-t="2">
             <div class="tip-card">
-              <strong>⏰ Mở quán sớm từ 6h &amp; Nổ đơn lớn từ 4,5★</strong>
+              <strong>⏰ Mở quán sớm từ 6h &amp; Mở đơn lớn từ 4,5★</strong>
               <ul class="tip-list">
                 <li>Khung chuẩn bị buổi sáng là <b>6h–8h</b> (nấu 3 nền trà: <i>Trà sữa, Hồng trà, Trà đào</i> + trân
                   châu; còn 3 món <i>Matcha, Khoai môn, Sữa tươi</i> pha nhanh không cần ủ). Làm xong là bấm <b>Mở quán
                     sớm</b> bán luôn, không cần đợi đủ 8h!</li>
                 <li>Khi quán đạt <b>4,5★ trở lên</b> (và đủ lượt đánh giá) sẽ bắt đầu nhận được <b>đơn lớp học / đơn văn
                     phòng đặt hàng chục ly cùng lúc</b> — kiếm tiền cực nhanh!</li>
+                <li><b>Đơn Fakebuc hẹn sát giờ không lo mất đơn:</b> Nếu trùng giờ đơn đã nhận, quán sẽ tự hẹn lại khung giờ trống gần nhất trong ngày (chỉ từ chối khi tiệm tắt món hoặc kín giờ cả ngày).</li>
               </ul>
             </div>
             <div class="tip-card">
@@ -5057,7 +5849,7 @@
 
       <div class="card box-card box-collapsed" id="traCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Setup &amp; Lãi Tiệm Trà Sữa</span>
+          <span>💵 Dự tính Tiền Thuê / Dựng tiệm &amp; Lãi Tiệm Trà Sữa</span>
           <span class="hd-acts">
             <span class="pill ok" id="traCostPill">40 m² · 8 bộ bàn · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('traCostCard')">Mở tính ▾</button>
@@ -5151,6 +5943,7 @@
         <h2>
           <span>🧵 Cẩm nang &amp; Mẹo Tiệm May</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('tailor')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('tailorTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('tailorTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -5158,7 +5951,7 @@
         <div class="tip-tabs">
           <button class="btn active" onclick="setCardTipTab('tailorTipsCard',0,this)">📍 Mặt bằng &amp; Diện tích (Bí
             kíp Hẻm)</button>
-          <button class="btn" onclick="setCardTipTab('tailorTipsCard',1,this)">✂️ Mẹo ăn Tip +10% &amp; Đơn gấp
+          <button class="btn" onclick="setCardTipTab('tailorTipsCard',1,this)">✂️ Mẹo nhận Tip +10% &amp; Đơn gấp
             +30%</button>
           <button class="btn" onclick="setCardTipTab('tailorTipsCard',2,this)">⚙️ Sắm máy chuẩn &amp; Đơn đồng phục Công
             ty</button>
@@ -5176,10 +5969,10 @@
               </ul>
             </div>
             <div class="tip-card">
-              <strong>📐 Mốc diện tích chuẩn (Chạm trần 4 bàn may ở 36 m²)</strong>
+              <strong>📐 Mốc diện tích chuẩn (Đủ tối đa 4 bàn may ở 36 m²)</strong>
               <ul class="tip-list">
                 <li><b>Tối thiểu phải từ 10 m²:</b> Nhỏ hơn 10 m² không có phòng thử đồ riêng (chỉ treo rèm tạm).</li>
-                <li>Cứ <b>9 m² đặt thêm 1 bàn may</b>, kịch trần <b>4 bàn may ở đúng 36 m²</b>. Mỗi bàn tăng trần số đơn
+                <li>Cứ <b>9 m² đặt thêm 1 bàn may</b>, tối đa <b>4 bàn may ở đúng 36 m²</b>. Mỗi bàn tăng thêm số đơn
                   được nhận cùng lúc: 1 bàn = <b>14 đơn</b> · 2 bàn = <b>25 đơn</b> · 3 bàn = <b>28 đơn</b> · <b>4 bàn =
                     30 đơn</b>!</li>
                 <li><b>Không nên thuê quá 36 m²:</b> Vượt 36 m² chỉ tăng thêm sức chứa kệ vải (3 mét vải/m²) chứ không
@@ -5189,15 +5982,15 @@
           </div>
           <div class="tip-pane" data-t="1">
             <div class="tip-card">
-              <strong>💰 Giá công may, Đơn gấp (+30%) &amp; Mốc điểm ăn Tip (+10%)</strong>
+              <strong>💰 Giá công may, Đơn gấp (+30%) &amp; Mốc điểm nhận Tip (+10%)</strong>
               <ul class="tip-list">
                 <li><b>Giá công gợi ý:</b> Đồ nữ <b>420k/bộ</b> · Đồ nam <b>500k/bộ</b> · Khách cọc trước <b>30%</b>.
                 </li>
                 <li><b>Đơn may gấp (hẹn ≤ 2 ngày):</b> Được cộng thẳng <b>+30% tiền công</b> — nếu còn trống lịch thợ
                   thì cực kỳ nên nhận!</li>
-                <li><b>3 mốc điểm thử đồ sống còn:</b> Dưới <b>80 điểm</b> khách hủy đơn mất uy tín · Dưới <b>90
-                    điểm</b> (khách kỹ tính dưới <b>95 điểm</b>) bắt sửa lại · Đạt từ <b>97 điểm trở lên được khách
-                    thưởng thêm +10% tiền tip</b>!</li>
+                <li><b>Dưới 80 điểm:</b> Khách hủy đơn, mất uy tín.</li>
+                <li><b>Dưới 90 điểm</b> (khách kỹ tính dưới <b>95 điểm</b>): Phải sửa lại đồ.</li>
+                <li><b>Từ 97 điểm trở lên:</b> Được khách thưởng thêm <b>+10% tiền tip</b>!</li>
               </ul>
             </div>
             <div class="tip-card">
@@ -5205,8 +5998,7 @@
               <ul class="tip-list">
                 <li>Chất liệu vải có cộng/trừ sẵn điểm hoàn thiện: <b>Vải Gấm (+2đ)</b> · <b>Satin / Nhung / Tơ tằm
                     (+1đ)</b> · Vải Voan (0đ) · <b>Vải Hàn (-1đ)</b>.</li>
-                <li>Khi tiệm đông đơn nên đi <b>nhập vải Quảng Châu</b> để có giá vốn mềm và đủ màu đẹp cho khách chọn.
-                </li>
+                <li>Khi tiệm đông đơn nên <b>nhập vải Quảng Châu</b> cho giá vốn mềm và đủ màu đẹp. Nếu có <b>bạn thân nhà làm order hàng Taobao</b>, gọi điện chọn <b>Nhờ đặt hàng Quảng Châu › gian Vải</b> để đặt hộ mà <b>khỏi cần bay sang Quảng Châu</b>!</li>
               </ul>
             </div>
           </div>
@@ -5218,8 +6010,8 @@
                   Bàn 1; máy công nghiệp giúp may nhanh hơn <b>35%</b> và giảm <b>35% lỗi trượt đường chỉ</b>!</li>
                 <li><b>Bộ 3 đồ tăng thẳng +5% chất lượng cho mọi sản phẩm:</b> <b>Máy vắt sổ (+2%)</b> + <b>Bàn ủi hơi
                     nước (+2%, điện 15k/ngày)</b> + <b>Gương đứng (2,6tr, +1%)</b> — giúp kéo điểm thử đồ vượt mốc 97đ
-                  ăn tip cực dễ!</li>
-                <li><b>Bàn may phụ:</b> Giá chỉ <b>1,8tr/bàn</b> (+12k điện/ngày), mở rộng trần đơn nhận cùng lúc rất
+                  nhận tiền tip cực dễ!</li>
+                <li><b>Bàn may phụ:</b> Giá chỉ <b>1,8tr/bàn</b> (+12k điện/ngày), mở rộng số đơn nhận cùng lúc rất
                   nhanh.</li>
               </ul>
             </div>
@@ -5236,7 +6028,7 @@
 
       <div class="card box-card box-collapsed" id="tailorCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Setup &amp; Lãi Tiệm May</span>
+          <span>💵 Dự tính Tiền Thuê / Dựng tiệm &amp; Lãi Tiệm May</span>
           <span class="hd-acts">
             <span class="pill ok" id="tlCostPill">36 m² · 4 bàn · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('tailorCostCard')">Mở tính ▾</button>
@@ -5287,7 +6079,7 @@
       <div class="card">
         <h2>
           <span>✂️ Bảng Thiết Bị Nên Sắm &amp; Quy Mô Bàn May Theo Diện Tích</span>
-          <span class="pill">Kịch trần 4 bàn (30 đơn) ở 36 m²</span>
+          <span class="pill">Tối đa 4 bàn (30 đơn) ở 36 m²</span>
         </h2>
         <div class="tbl-wrap">
           <table class="data">
@@ -5311,6 +6103,7 @@
         <h2>
           <span>🍚 Cẩm nang &amp; Mẹo Tiệm Xôi</span>
           <span class="hd-acts">
+            <button type="button" class="btn btn-az" onclick="openNewbieGuide('xoi')">🎓 Hướng dẫn người mới</button>
             <button class="btn js-tips-all" onclick="toggleCardTipsAll('xoiTipsCard')">📖 Xem hết</button>
             <button class="btn js-tips-col" onclick="toggleCardTipsCollapse('xoiTipsCard')">Mở mẹo ▾</button>
           </span>
@@ -5339,11 +6132,11 @@
             <div class="tip-card">
               <strong>📐 Mốc diện tích lãi nhất (56 m² hoặc 35 m²)</strong>
               <ul class="tip-list">
-                <li>Cứ <b>8 m² thêm 1 bàn ngồi</b> (tối đa 8 bàn ở 64 m²). Quan trọng hơn là <b>Bậc đơn lớn</b> mở ở
-                  đúng 3 mốc: <b>20 m²</b> (Bậc 2) · <b>35 m²</b> (Bậc 3) · <b>55 m²</b> (Bậc cao nhất 4/4).</li>
-                <li><b>Thuê Trong hẻm hoặc Đô thị / Tỉnh:</b> Chọn đúng <b>56 m²</b> để mở <b>Bậc đơn 4/4 + 7/8 bàn</b>
+                <li>Cứ <b>8 m² thêm 1 bàn ngồi</b> (tối đa 8 bàn ở 64 m²).</li>
+                <li><b>Cỡ đơn đặt lớn</b> (diện tích càng rộng, khách càng đặt đơn nhiều phần hơn) mở ở 3 mốc: <b>20 m²</b> (Mức 2/4), <b>35 m²</b> (Mức 3/4) và <b>55 m²</b> (Mức cao nhất 4/4).</li>
+                <li><b>Thuê Trong hẻm hoặc Đô thị / Tỉnh:</b> Chọn đúng <b>56 m²</b> để mở <b>Mức đơn đặt lớn nhất 4/4 + 7/8 bàn</b>
                   là lãi nhất!</li>
-                <li><b>Thuê mặt phố TP lớn (không có Hẻm):</b> Chọn đúng <b>35 m²</b> (Bậc đơn 3/4 + 4 bàn) để nhẹ tiền
+                <li><b>Thuê mặt phố TP lớn (không có Hẻm):</b> Chọn đúng <b>35 m²</b> (Mức đơn đặt 3/4 + 4 bàn) để nhẹ tiền
                   thuê nhà. Không nên thuê quá 64 m².</li>
               </ul>
             </div>
@@ -5356,15 +6149,16 @@
                     TẮT</b>! Mới mở tiệm nhớ vào menu tắt bớt 1–2 món ít khách rồi <b>bật Pate &amp; Xá xíu lên
                     ngay</b>.</li>
                 <li>Khi có vốn lên <b>Xe xôi xịn (12tr)</b> để mở đủ hết khay không phải bỏ món nào.</li>
-                <li><b>Nồi đồ xôi ngon nhất là Inox 6 ngăn (4tr · 3,6 kg/ngăn):</b> Nấu đủ nhiều loại xôi mà mỗi ngăn
+                <li><b>Muốn nấu xôi 5★ phải dùng Nếp cái hoa vàng</b> (nếp thường nấu khéo mấy cũng chỉ đạt tối đa 4★). Lúc mới khởi nghiệp chưa nhiều vốn thì mua <b>Cặp chõ nhôm to 5 kg (nồi hấp to · 1,5tr)</b> ở Bếp đồ xôi, nhớ đun <b>nước sôi hẳn rồi mới rải gạo</b>!</li>
+                <li><b>Nồi đồ xôi (nồi hấp xôi) ngon nhất khi lên tiệm là Inox 6 ngăn (4tr · 3,6 kg/ngăn):</b> Nấu đủ nhiều loại xôi mà mỗi ngăn
                   vẫn đủ lớn; đừng mua Inox 8 ngăn (5tr) vì mỗi ngăn tụt xuống chỉ còn <b>2,4 kg</b>, cực nhanh hết xôi
                   giữa giờ sáng!</li>
               </ul>
             </div>
             <div class="tip-card">
-              <strong>🍳 Tự làm món ăn kèm vượt trần sao &amp; Cảnh báo Dừa nạo!</strong>
+              <strong>🍳 Tự làm món ăn kèm để lên 5★ &amp; Cảnh báo Dừa nạo!</strong>
               <ul class="tip-list">
-                <li>Đồ ăn kèm mua sẵn bị khóa trần sao; <b>tự nấu ở nhà</b> (Hành phi, Gà xé, Xíu mại, Xá xíu, Đỗ đánh,
+                <li>Đồ ăn kèm mua sẵn chỉ đạt tối đa 4★; <b>tự nấu ở nhà</b> (Hành phi, Gà xé, Xíu mại, Xá xíu, Đỗ đánh,
                   Pate, Thịt kho trứng) vừa rẻ vốn hơn vừa đẩy chất lượng hộp xôi lên 5★!</li>
                 <li><b>Pate tự làm</b> cần mua trước <b>Máy xay + Nhiệt kế</b>. Riêng <b>Dừa nạo chỉ giữ được đúng 1
                     ngày</b> — tuyệt đối không mua trữ nhiều kẻo sáng hôm sau phải đổ bỏ!</li>
@@ -5380,14 +6174,14 @@
                 <li>Thấy khách sắp hết kiên nhẫn nhớ bấm ngay <b>"Chờ chút ạ"</b> (dùng được 1 lần/khách) để giữ chân
                   khách khỏi bỏ đi đánh 1★.</li>
                 <li><b>Bật "Hết xôi tự đóng quán":</b> Nhân viên tiệm xôi trả lương theo giờ (18k/14k/11k mỗi giờ, làm
-                  5h–21h và không biết tự đồ xôi). Bật tự đóng giúp hết hàng là nhân viên nghỉ luôn, không tốn tiền
+                  5h–21h và không tự đồ (hấp) xôi hộ). Bật tự đóng giúp hết hàng là nhân viên nghỉ luôn, không tốn tiền
                   lương ngồi chơi!</li>
               </ul>
             </div>
             <div class="tip-card">
               <strong>🌕 Ngày Rằm / Mùng 1, Hộp Kraft, Tết &amp; Đơn Công ty</strong>
               <ul class="tip-list">
-                <li><b>Ngày Rằm &amp; Mùng 1 âm lịch:</b> Khách mua <b>Xôi gấc và Xôi đỗ xanh</b> tăng đột biến — nhớ đồ
+                <li><b>Ngày Rằm &amp; Mùng 1 âm lịch:</b> Khách mua <b>Xôi gấc và Xôi đỗ xanh</b> tăng đột biến — nhớ đồ (hấp)
                   nhiều hơn hẳn ngày thường!</li>
                 <li>Dùng <b>Hộp giấy Kraft</b> được cộng nhẹ <b>+3% hút khách</b> (còn lá chuối thì miễn phí). Nhớ
                   <b>thưởng Tết từ 23 Chạp đến Giao thừa</b> để nhân viên không xin nghỉ việc.</li>
@@ -5401,9 +6195,9 @@
 
       <div class="card box-card box-collapsed" id="xoiCostCard">
         <h2>
-          <span>💵 Dự tính Tiền Thuê / Setup &amp; Lãi Tiệm Xôi</span>
+          <span>💵 Dự tính Tiền Thuê / Dựng tiệm &amp; Lãi Tiệm Xôi</span>
           <span class="hd-acts">
-            <span class="pill ok" id="xoiCostPill">56 m² · Bậc 4 · Lãi nhất!</span>
+            <span class="pill ok" id="xoiCostPill">56 m² · Đơn lớn nhất · Lãi nhất!</span>
             <button class="btn js-box-col" onclick="toggleBoxCollapse('xoiCostCard')">Mở tính ▾</button>
           </span>
         </h2>
@@ -5459,28 +6253,7 @@
 
       <div class="card">
         <h2>
-          <span>🍲 Bảng So Sánh 6 Loại Nồi Đồ Xôi</span>
-          <span class="pill ok">Khuyên dùng: Inox 6 ngăn (4tr)</span>
-        </h2>
-        <div class="tbl-wrap">
-          <table class="data">
-            <thead>
-              <tr>
-                <th>Loại nồi</th>
-                <th class="num">Số ngăn</th>
-                <th class="num">Sức chứa / ngăn</th>
-                <th class="num">Giá mua</th>
-                <th>Đánh giá cho người chơi</th>
-              </tr>
-            </thead>
-            <tbody id="xoiPotBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>
-          <span>🍳 Bảng 7 Món Ăn Kèm Tự Làm (Vượt trần sao mua sẵn)</span>
+          <span>🍳 Bảng 7 Món Ăn Kèm Tự Làm (Ngon hơn đồ mua sẵn · Lên được 5★)</span>
           <span class="pill bad">⚠️ Dừa nạo chỉ giữ được 1 ngày!</span>
         </h2>
         <div class="tbl-wrap">
@@ -5509,6 +6282,7 @@
             Lộ trình &amp; 12 Nghề</button>
           <button type="button" class="guide-tab" id="gTabCommon" onclick="toggleTopPanel('common', true)">📌 Mẹo chung
             mọi tiệm</button>
+          <button type="button" class="guide-tab" onclick="closeTopPanel();openNewbieGuide('start')">🎓 Nhập môn A–Z</button>
         </div>
         <button type="button" class="btn" onclick="closeTopPanel()">Đóng ✕</button>
       </div>
@@ -5527,7 +6301,7 @@
             </div>
             <div class="road-step">
               <h4>3️⃣ Giàu bền (300tr – 1,5 tỷ)</h4>
-              Mở <b>Tiệm Áo Cưới 54 m²</b> (nhập váy Quảng Châu bán đứt ăn đậm, mùa cưới T10–T12 khách ×2) hoặc <b>Siêu
+              Mở <b>Tiệm Áo Cưới 54 m²</b> (nhập váy Quảng Châu bán đứt lời rất cao, mùa cưới T10–T12 khách ×2) hoặc <b>Siêu
                 Thị 175 m²</b> (phủ đủ 132 món, chưa bắt buộc Bảo vệ).
             </div>
             <div class="road-step">
@@ -5589,7 +6363,7 @@
                   </td>
                   <td data-lbl="Lãi / tháng"><b class="c-green">~70tr – 220tr+</b></td>
                   <td data-lbl="Điểm mạnh">
-                    <div>Bán đứt váy Quảng Châu + mùa cưới T10–T12 cực đậm</div>
+                    <div>Bán đứt váy Quảng Châu + mùa cưới T10–T12 lãi rất cao</div>
                   </td>
                   <td data-lbl="Chi tiết"><button class="mp-clear-btn" onclick="jumpToTab('bridal')">Mở tab →</button>
                   </td>
@@ -5619,7 +6393,7 @@
                   </td>
                   <td data-lbl="Lãi / tháng"><b class="c-green">~35tr – 85tr+</b></td>
                   <td data-lbl="Điểm mạnh">
-                    <div>Doanh thu gấp đôi Quán nước, đơn lớp/công ty nổ từ 4,5★</div>
+                    <div>Doanh thu gấp đôi Quán nước, đơn lớp/công ty mở từ 4,5★</div>
                   </td>
                   <td data-lbl="Chi tiết"><button class="mp-clear-btn" onclick="jumpToTab('tra')">Mở tab →</button></td>
                 </tr>
@@ -5648,7 +6422,7 @@
                   </td>
                   <td data-lbl="Lãi / tháng"><b class="c-green">~30tr – 70tr+</b></td>
                   <td data-lbl="Điểm mạnh">
-                    <div>Trong hẻm 0% phạt khách, ăn đơn gấp +30% &amp; đồng phục Công ty</div>
+                    <div>Trong hẻm 0% phạt khách, nhận đơn gấp +30% &amp; đồng phục Công ty</div>
                   </td>
                   <td data-lbl="Chi tiết"><button class="mp-clear-btn" onclick="jumpToTab('tailor')">Mở tab →</button>
                   </td>
@@ -5721,7 +6495,7 @@
                   </td>
                   <td data-lbl="Lãi / tháng"><b class="c-green">~12tr – 30tr</b></td>
                   <td data-lbl="Điểm mạnh">
-                    <div>Xe nước đầu game dễ chơi, đẩy đậu trước Khách sạn ăn 2 đầu</div>
+                    <div>Xe nước đầu game dễ chơi, đẩy đậu trước Khách sạn đón khách cả 2 đầu</div>
                   </td>
                   <td data-lbl="Chi tiết"><button class="mp-clear-btn" onclick="jumpToTab('drink')">Mở tab →</button>
                   </td>
@@ -5739,6 +6513,9 @@
                   <li>Không ghé tiệm quá <b>12 ngày/tháng</b> sẽ bị hụt <b>30% tiền lời</b> những hôm vắng.</li>
                   <li>Vắng quá <b>18 ngày/tháng</b> hụt thẳng <b>70–90% lãi</b> và nhân viên dễ xin nghỉ việc — nên ghé
                     đảo qua các tiệm đều đặn!</li>
+                  <li><b>Giới hạn đi đường xa (Đà Lạt / sang tỉnh khác):</b> <b>7 ngày đi tối đa 3 chuyến</b> (quá sẽ bị
+                    mờ nút đi vài hôm, trừ khi có hẹn thật). Lưu ý đi tỉnh khác hoặc lên Đà Lạt về sau giờ kéo cửa / vắng
+                    quá nửa ngày sẽ <b>tính là 1 ngày tiệm vắng chủ</b> (và đi liền từ ngày thứ 3 bị mệt, không giảm stress).</li>
                 </ul>
               </div>
               <div class="tip-card">
@@ -5764,18 +6541,18 @@
                 <ul class="tip-list">
                   <li>Buổi sáng trước giờ mở cửa, chạm tiệm đối thủ trên bản đồ › <b>Ghé xem</b> để làm quen; quen rồi
                     nhắn <b>chat Mét › Bàn chuyện</b> được mọi lúc.</li>
-                  <li>Mức <i>Bạn</i>: <b>Rủ chia món</b> (60 ngày giảm nửa giành khách) · <i>Bạn thân</i>: <b>Hỏi mối
-                      Quảng Châu không thuế</b> · Lúc họ cạn vốn hoặc mới đóng trong 2 tuần: <b>Sang lại rẻ gần một
-                      nửa</b>, còn nguyên đồ đạc.</li>
+                  <li>Mức <i>Bạn</i>: <b>Rủ chia món</b> (60 ngày giảm nửa giành khách).</li>
+              <li>Mức <i>Bạn thân</i>: <b>Hỏi mối Quảng Châu không thuế</b>.</li>
+              <li>Lúc họ cạn vốn hoặc mới đóng trong 2 tuần: <b>Sang lại rẻ gần một nửa</b>, còn nguyên đồ đạc!</li>
                 </ul>
               </div>
               <div class="tip-card">
-                <strong>🏠 Mua đứt tiệm thuê, Cho thuê tạm &amp; Trần 10 cơ sở</strong>
+                <strong>🏠 Mua đứt tiệm thuê, Cho thuê tạm &amp; Giới hạn 10 cơ sở</strong>
                 <ul class="tip-list">
                   <li>Thuê đủ <b>180 ngày</b> có thể chủ động gọi chủ nhà hỏi mua đứt (50% đồng ý, giá bằng 80–90% giá
                     đất); đủ <b>2 năm</b> không nợ tiền nhà chủ tự gọi chào bán.</li>
-                  <li>Lỡ thuê mặt bằng chưa kịp gom tiền setup thì đăng <b>Cho thuê tạm</b> vài tuần để đỡ tiền nhà.
-                    Tổng mọi tiệm + Khách sạn tự xây đều tính vào <b>trần 10 cơ sở</b>.</li>
+                  <li>Lỡ thuê mặt bằng chưa kịp gom tiền dựng tiệm thì đăng <b>Cho thuê tạm</b> vài tuần để đỡ tiền nhà.
+                    Tổng mọi tiệm + Khách sạn tự xây đều tính vào <b>giới hạn tối đa 10 cơ sở</b>.</li>
                 </ul>
               </div>
               <div class="tip-card">
@@ -5783,16 +6560,16 @@
                 <ul class="tip-list">
                   <li>Mọi tiệm đều có thể <b>thuê thời vụ</b> dịp đông khách: tối đa <b>2 người/tiệm</b>, tối đa <b>7
                       ngày</b>, lương gấp rưỡi.</li>
-                  <li>Bật quyền <b>Phân phối kho</b> và <b>sang đứng phụ</b> cho Trợ lý để gánh bớt khâu chở hàng và
+                  <li>Bật quyền <b>Phân phối kho</b> và <b>sang đứng phụ</b> cho Trợ lý để phụ giúp khâu chở hàng và
                     nhân sự giữa các chi nhánh.</li>
                 </ul>
               </div>
               <div class="tip-card">
                 <strong>📅 Lịch mùa vụ chung toàn game (Chuẩn bị hàng trước!)</strong>
                 <ul class="tip-list">
-                  <li><b>Tháng Chạp &amp; Tết:</b> <b>Tiệm Lan &amp; Hoa tươi</b> đông gấp đôi; riêng <b>Bánh kem</b>
-                    lại chậm khách vì nhà nào cũng có bánh mứt (đừng bày nhiều kẻo ế!). Nhớ thưởng Tết 23 Chạp–Giao thừa
-                    để nhân viên khỏi nghỉ.</li>
+                  <li><b>Tháng Chạp &amp; Tết (Mùng 1–4):</b> <b>Tiệm Lan &amp; Hoa tươi</b> đông gấp đôi; riêng <b>Bánh
+                    kem</b> lại chậm khách (đừng bày nhiều kẻo ế!). Đơn Công ty / trang web / NV kinh doanh trúng Mùng 1–4
+                    <b>tự dời giao sau Tết</b> không tính trễ — riêng <b>Khách Sạn Tết vẫn có khách đặt phòng qua web, nhớ chừa phòng!</b> Nhớ thưởng Tết 23 Chạp–Giao thừa để nhân viên khỏi nghỉ.</li>
                   <li><b>Ngày Rằm &amp; Mùng 1 âm lịch:</b> <b>Hoa tươi</b> và <b>Xôi gấc / Xôi đỗ xanh</b> tăng vọt.
                   </li>
                   <li><b>Mùa cưới (Tháng 10 – 12):</b> <b>Tiệm Áo Cưới</b> khách tăng gấp đôi; <b>Trời nắng nóng</b> đẩy
@@ -5803,6 +6580,33 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="fx-modal-bg" id="azModalBg" onclick="if(event.target===this)closeNewbieGuide()">
+    <div class="fx-modal az-modal" role="dialog" aria-modal="true" aria-label="Hướng dẫn người mới">
+      <div class="fx-modal-hd">
+        <div class="az-hd-left">
+          <span style="font-weight:800;color:var(--green);white-space:nowrap">🎓 Hướng dẫn:</span>
+          <select id="azSelect" class="az-sel" onchange="renderNewbieGuide(this.value)">
+            <option value="start">🌱 Nhập môn chung (Ngày 1 → Giàu bền)</option>
+            <option value="xoi">🍚 Tiệm Xôi (Khởi nghiệp cực dễ)</option>
+            <option value="flower">💐 Tiệm Hoa Tươi &amp; Hoa Lụa</option>
+            <option value="drink">🥤 Tiệm Nước (Xe nước &amp; Quán)</option>
+            <option value="com">🍛 Tiệm Cơm Tấm</option>
+            <option value="tra">🧋 Tiệm Trà Sữa</option>
+            <option value="tailor">🧵 Tiệm May</option>
+            <option value="cake">🎂 Tiệm Bánh Kem</option>
+            <option value="gelato">🍨 Tiệm Kem Ý (Gelato)</option>
+            <option value="orchid">🪴 Tiệm Lan &amp; Cây Cảnh</option>
+            <option value="bridal">👰 Tiệm Áo Cưới</option>
+            <option value="mart">🛒 Siêu Thị</option>
+            <option value="hotel">🏨 Khách Sạn</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="closeNewbieGuide()">Đóng ✕</button>
+      </div>
+      <div class="az-body" id="azModalBody"></div>
     </div>
   </div>
 
@@ -5817,7 +6621,7 @@
   <button type="button" class="back-top-btn" id="btnTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
     title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
 
-  <button type="button" class="silk-fab" id="silkInvFab" onclick="openSilkInvModal()"
+  <button type="button" class="silk-fab hide" id="silkInvFab" onclick="openSilkInvModal()"
     title="Chọn bình &amp; cành có sẵn trong kho" aria-label="Chọn nguyên liệu có sẵn">
     <span>📦</span>
     <span class="silk-fab-badge" id="silkFabBadge" style="display:none">0</span>
@@ -6128,30 +6932,22 @@
     }
 
     // Lazy tab initialization (renders non-active tabs only when first opened)
-    const tabReady = { silk: true, flower: false, orchid: false, mart: false, hotel: false, bridal: false, drink: false, com: false, gelato: false, cake: false, tra: false, tailor: false, xoi: false };
+    const tabReady = { home: true, silk: false, flower: false, orchid: false, mart: false, hotel: false, bridal: false, drink: false, com: false, gelato: false, cake: false, tra: false, tailor: false, xoi: false };
     function openTab(id, btn) {
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      $("tab-" + id).classList.add("active");
-      if (!btn) {
-        document.querySelectorAll(".nav-btn").forEach(b => {
-          const oc = b.getAttribute && b.getAttribute("onclick") || "";
-          if (oc.includes(`'${id}'`)) btn = b;
-        });
-      }
-      if (btn) {
-        btn.classList.add("active");
-        const ic = btn.querySelector && btn.querySelector(".nav-ic");
-        const full = btn.querySelector && btn.querySelector(".nav-full");
-        if ($("mobTabCur") && (ic || full)) {
-          $("mobTabCur").textContent = `${ic ? ic.textContent : ""} ${full ? full.textContent : ""}`.trim();
-        }
-      }
+      document.querySelectorAll(".nav-btn, .sb-item").forEach(b => b.classList.remove("active"));
+      const pane = $("tab-" + id);
+      if (pane) pane.classList.add("active");
+      document.querySelectorAll(`.sb-item[data-tab="${id}"]`).forEach(b => b.classList.add("active"));
+      const meta = SHOP_META[id];
+      if ($("mobBarTitle") && meta) $("mobBarTitle").textContent = `${meta.ic} ${meta.name}`;
+      closeDrawer();
       closeMobNav();
-      if ($("silkInvFab")) $("silkInvFab").classList.toggle("hide", id !== "silk");
+      syncSilkFab();
       if (!tabReady[id]) {
         tabReady[id] = true;
-        if (id === "flower") { renderFlowerOcc(); renderFlowers(); renderFlowerCost(); }
+        if (id === "silk") { solveAndRender(); }
+        else if (id === "flower") { renderFlowerOcc(); renderFlowers(); renderFlowerCost(); }
         else if (id === "orchid") { renderOrchidTab(); renderOrchidCost(); }
         else if (id === "mart") { renderMartPlanner(); renderMartMeta(); }
         else if (id === "hotel") { renderHotelCalc(); renderHotelTraits(); }
@@ -6164,6 +6960,8 @@
         else if (id === "tailor") { renderTailorCost(); renderTailorGear(); }
         else if (id === "xoi") { renderXoiCost(); renderXoiTables(); }
       }
+      ensureShopSubTabs(id);
+      if (window && window.scrollTo) window.scrollTo(0, 0);
     }
 
     // =========================================================================
@@ -6370,7 +7168,7 @@
     function closeSilkInvModal(scrollToRes) {
       const bg = $("silkInvModalBg");
       if (bg) bg.classList.remove("open");
-      if ($("silkInvFab") && $("tab-silk") && $("tab-silk").classList.contains("active")) $("silkInvFab").classList.remove("hide");
+      syncSilkFab();
       if (document.body && document.body.style) document.body.style.overflow = "";
       if (scrollToRes) {
         const el = $("resultArea");
@@ -6388,6 +7186,8 @@
         if (e.key === "Escape") {
           if ($("silkInvModalBg") && $("silkInvModalBg").classList.contains("open")) closeSilkInvModal();
           if ($("guideModalBg") && $("guideModalBg").classList.contains("open")) closeTopPanel();
+          if ($("azModalBg") && $("azModalBg").classList.contains("open")) closeNewbieGuide();
+          closeDrawer();
         }
       });
     }
@@ -6916,7 +7716,7 @@
             : gu === "shelf_fast"
               ? '💰 <b>Bày kệ — Lãi cao nhất (Dễ bán ≤ 2,8tr):</b> Tối ưu <b>tiền lãi mặc định</b> nằm gọn trong túi tiền đa số khách (bán nhanh không cần chờ lâu). Muốn lãi to hơn nữa mà ít vốn, chọn <b>Rẻ vốn nhất</b> rồi bấm <b>+</b> nâng giá tay trên kệ!'
               : gu === "shelf_vip"
-                ? '💎 <b>Bày kệ — Lãi cao nhất (Khách sộp ≤ 3,8tr):</b> Đẩy giá gợi ý lên tầm khách chịu chi (Văn phòng, Nhà mới, Chị chủ spa · Anh soái ca). Xem khung <b>Giá bán tối đa khách vẫn mua</b> bên dưới để bấm <b>+</b> chỉnh sát trần!'
+                ? '💎 <b>Bày kệ — Lãi cao nhất (Khách chịu chi ≤ 3,8tr):</b> Đẩy giá gợi ý lên tầm khách chịu chi (Văn phòng, Nhà mới, Chị chủ spa · Anh soái ca). Xem khung <b>Giá bán tối đa khách vẫn mua</b> bên dưới để bấm <b>+</b> chỉnh sát mức cao nhất!'
                 : '🪴 <b>Bày kệ — Rẻ vốn nhất (Mẹo lãi cao nhất!):</b> Khách bày kệ chỉ cần bình <b>5★</b> và <b>giá ≤ túi tiền</b>, không quan tâm vốn gốc — bạn cứ cắm bình rẻ vốn rồi bấm vào bình trên kệ nhấn <b>+</b> nâng thẳng giá bán lên mức bên dưới!';
       }
       lastSkillPts = Math.min(5, Math.floor(sk / 20));
@@ -6999,13 +7799,13 @@
       const fmtCap = n => (n / 1e6).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + "tr";
       const capBoxHtml = cap ? `<div class="cap-box">
         <div class="cap-row">
-          <b>💰 Giá bán &amp; Trần khách vẫn mua (dáng ${pose.name}):</b>
+          <b>💰 Giá bán &amp; Mức cao nhất khách vẫn mua (dáng ${pose.name}):</b>
           <span class="cap-pill def">🏷️ Giá bán mặc định: ~${vnd(sellEst)}</span>
           <span class="cap-pill">⚡ Bán nhanh: tới ${fmtCap(cap.fastProv)} (tỉnh) · ${fmtCap(cap.fastCity)} (TP lớn)</span>
-          <span class="cap-pill vip">💎 Đợi khách sộp: tới ${fmtCap(cap.vipProv)} (tỉnh) · ${fmtCap(cap.vipCity)} (TP lớn)</span>
-          <span class="cap-pill max">👑 Kịch trần VIP (${cap.topWho}): ${fmtCap(cap.maxProv)} (tỉnh) · ${fmtCap(cap.maxCity)} (TP lớn)</span>
+          <span class="cap-pill vip">💎 Đợi khách chịu chi: tới ${fmtCap(cap.vipProv)} (tỉnh) · ${fmtCap(cap.vipCity)} (TP lớn)</span>
+          <span class="cap-pill max">👑 Mức cao nhất VIP (${cap.topWho}): ${fmtCap(cap.maxProv)} (tỉnh) · ${fmtCap(cap.maxCity)} (TP lớn)</span>
         </div>
-        <div class="cap-note">💡 Khi bày kệ ở Tiệm Lan, bấm vào bình có nút <b>+ / −</b> chỉnh giá tự do (không giới hạn trần). Khách mua bình 5★ chỉ xét <b>giá ≤ túi tiền</b> chứ không xét vốn gốc — nên bình rẻ vốn bấm <b>+</b> lên vẫn bán được giá trên! <i>(Giá mặc định ăn theo mức giá đang bật bên Tiệm Hoa Tươi, Tháng Chạp ×1,2 và giá nhập thực tế của nguyên liệu.)</i></div>
+        <div class="cap-note">💡 Khi bày kệ ở Tiệm Lan, bấm vào bình có nút <b>+ / −</b> chỉnh giá tự do (không giới hạn mức tăng). Khách mua bình 5★ chỉ xét <b>giá ≤ túi tiền</b> chứ không xét vốn gốc — nên bình rẻ vốn bấm <b>+</b> lên vẫn bán được giá trên! <i>(Giá mặc định ăn theo mức giá đang bật bên Tiệm Hoa Tươi, Tháng Chạp ×1,2 và giá nhập thực tế của nguyên liệu.)</i></div>
       </div>` : "";
 
       box.innerHTML = `<div class="winner ${is5 ? "" : "not5"}">
@@ -7221,13 +8021,13 @@
       const pill = $("orCostPill");
       if (pill) {
         if (area === bestOr) { pill.className = "pill ok"; pill.textContent = `${area} m² · Lãi nhất!`; }
-        else if (area > 90) { pill.className = "pill bad"; pill.textContent = `${area} m² · Quá trần 90 m², phí thuê`; }
+        else if (area > 90) { pill.className = "pill bad"; pill.textContent = `${area} m² · Vượt mức tối đa 90 m², phí thuê`; }
         else { pill.className = "pill gold"; pill.textContent = `${area} m² · Nên chọn ${bestOr} m²`; }
       }
       const bestOrBar = renderBestAreaBar("orArea", "orchid", bestOr, area,
         bestOr === 90
-          ? "Đạt kịch trần 36 kệ + 18 đơn đặt cùng lúc, lãi ròng cao nhất cho vị trí này! (Thuê trên 90 m² không thêm kệ hay đơn.)"
-          : `Vị trí này giá thuê/m² cao (hệ số ×${fm.toFixed(2).replace(".", ",")}) nên ${bestOr} m² giữ lãi ròng cao nhất; nếu mua đứt đất thì mua 90 m² để kịch trần kệ & đơn.`,
+          ? "Đủ tối đa 36 kệ + 18 đơn đặt cùng lúc, lãi ròng cao nhất cho vị trí này! (Thuê trên 90 m² không thêm kệ hay đơn.)"
+          : `Vị trí này giá thuê/m² cao (hệ số ×${fm.toFixed(2).replace(".", ",")}) nên ${bestOr} m² giữ lãi ròng cao nhất; nếu mua đứt đất thì mua 90 m² để đủ tối đa kệ & đơn.`,
         area > 95, Math.min(60, bestOr), 95);
       $("orCostOut").innerHTML = bestOrBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small style="color:var(--muted)">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small style="color:var(--muted)">Tiền cọc (4 tuần): <b>${fmtRange(r.depMin, r.depMax)}</b> · Lúc ký cần sẵn ${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)} (cọc + tuần đầu).</small></div>
@@ -7515,7 +8315,7 @@
       const martOwnLo = baseGross * 0.80 - martOtherMo, martOwnHi = baseGross * 1.18 - martOtherMo;
 
       const martBestReason = hasHem
-        ? `Né tuyệt đối Trong hẻm (−35% khách)! Đổi sang mặt bằng đẹp bên ngoài và chọn 500 m² để lãi kịch trần (vốn vừa chọn 175 m² đủ 132 món, vốn nhỏ chọn 98 m²).`
+        ? `Né tuyệt đối Trong hẻm (−35% khách)! Đổi sang mặt bằng đẹp bên ngoài và chọn 500 m² để lãi cao nhất (vốn vừa chọn 175 m² đủ 132 món, vốn nhỏ chọn 98 m²).`
         : `Siêu thị càng rộng lãi càng cao — 500 m² là mức lãi cao nhất game (chọn chỗ có từ 2 đặc điểm tốt trở lên). Vốn vừa chọn 175 m² phủ đủ 132 món, vốn nhỏ chọn 98 m².`;
       const martPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("mpArea", "mart", 500, m2, martBestReason, hasHem, 175, 500)}</div>`;
 
@@ -7610,7 +8410,7 @@
     const MART_GRP_ORDER = { "Đồ uống": 0, "Bánh kẹo": 1, "Đồ khô": 2, "Gia vị": 3, "Hoá phẩm": 4, "Đồ mát": 5, "Đồ đông": 6, "Rau củ quả": 7 };
     const MART_STOCK_META = {
       ke: { label: "Kệ đôi", unit: "ô", tip: "Đẩy đồ uống ra Kệ đôi (0đ tiền điện); đã giữ đủ ô chống hết kệ cho món bán nhanh & gom gọn theo nhóm hàng." },
-      mat: { label: "Tủ mát", unit: "ô", tip: "Đã khóa trần ô an toàn cho thịt/cá hạn dùng 2–3 ngày để nút Nhập gợi ý không đặt lố gây hư; ô trống còn lại lấp bằng sữa/đồ uống dài hạn (0 hư, hút khách mạnh)." },
+      mat: { label: "Tủ mát", unit: "ô", tip: "Đã giới hạn số ô an toàn cho thịt/cá hạn dùng 2–3 ngày để nút Nhập gợi ý không đặt lố gây hư; ô trống còn lại lấp bằng sữa/đồ uống dài hạn (0 hư, hút khách mạnh)." },
       dong: { label: "Tủ đông", unit: "rổ", tip: "Mỗi Tủ đông có 8 rổ (nhóm Đồ đông có 16 món) — 1 tủ chọn Top 8 bán chạy & lời cao; từ 2 tủ (16 rổ) phủ trọn 16/16 món!" },
       sap: { label: "Sạp rau", unit: "ô", tip: "Rau lá hạn dùng 2–3 ngày được giữ vừa đủ chống hết kệ (như Rau muống ≥2 ô) mà không hư; ô dư dồn cho củ quả để được lâu hơn." }
     };
@@ -8403,7 +9203,7 @@
         `<button class="fp-stab${martStockTab === t.k ? " active" : ""}" onclick="setMartStockTab('${t.k}')">${t.dot ? `<i class="fp-dot" style="background:${t.dot}"></i>` : ""}${t.label}</button>`
       ).join("");
 
-      const complaintTip = `<div class="fp-cover-note">💡 <b>Chống hư hàng tươi &amp; tránh hết kệ:</b> Danh sách đã phủ kín <b>${covCnt}/132 món (~${covPct}% nhu cầu)</b>, đồng thời <b>tự khóa trần ô an toàn cho thịt/cá hạn dùng 2–3 ngày</b> (vì nút <i>Nhập gợi ý</i> trong game cộng thêm +50% sức chứa mặt trước mỗi ô — bày quá nhiều ô sẽ bị đặt lố gây hư hàng loạt!) và giữ đủ ô chống hết kệ cho rau/giấy bán chạy. <b>Chạm thẳng vào từng Kệ / Tủ trên sơ đồ</b> để mở bảng xem riêng tủ đó!</div>`;
+      const complaintTip = `<div class="fp-cover-note">💡 <b>Chống hư hàng tươi &amp; tránh hết kệ:</b> Danh sách đã phủ kín <b>${covCnt}/132 món (~${covPct}% nhu cầu)</b>, đồng thời <b>tự giới hạn số ô an toàn cho thịt/cá hạn dùng 2–3 ngày</b> (vì nút <i>Nhập gợi ý</i> trong game cộng thêm +50% sức chứa bày ngoài kệ của mỗi ô — bày quá nhiều ô sẽ bị đặt lố gây hư hàng loạt!) và giữ đủ ô chống hết kệ cho rau/giấy bán chạy. <b>Chạm thẳng vào từng Kệ / Tủ trên sơ đồ</b> để mở bảng xem riêng tủ đó!</div>`;
 
       if (martStockTab === "summary") {
         bodyEl.innerHTML = `${complaintTip}<div class="fp-stock-grid">${["ke", "mat", "dong", "sap"].map(k => {
@@ -8566,7 +9366,7 @@
       const trPct = Math.round(trafficMult * 100);
       const trColor = trPct >= 100 ? "var(--green)" : "var(--accent)";
       $("fpStats").innerHTML = `
-        <div class="fp-stat"><b>⚙️ Cài đặt Nhập hàng (bắt buộc để không lỗ hư)</b><br/><small style="color:var(--muted)">Vào <i>Nhập hàng › Chung</i>: <b>Hàng cận date = Giảm 50%</b> · <b>Số ngày bán = 1–2 ngày</b> · Ký <b>Tuyết Sơn</b> &amp; <b>Đồng Xanh</b>.</small></div>
+        <div class="fp-stat"><b>⚙️ Cài đặt Nhập hàng (bắt buộc để không lỗ hư)</b><br/><small style="color:var(--muted)">Vào <i>Nhập hàng › Chung</i>: <b>Hàng cận date (sắp hết hạn) = Giảm 50%</b> · <b>Số ngày bán = 1–2 ngày</b> · Ký <b>Tuyết Sơn</b> &amp; <b>Đồng Xanh</b>.</small></div>
         <div class="fp-stat"><b>📦 Thiết bị cần thuê</b><br/>${parts}</div>
         <div class="fp-stat"><b>🛍️ ${st.slots} ô hàng · <span style="color:${trColor}">Đạt ${trPct}% lượng khách</span></b><br/><small style="color:var(--muted)">${slotBreak} · Diện tích bày ${st.m2.toFixed(1).replace(".", ",")} / ${capM2.toFixed(1).replace(".", ",")} m²</small></div>
         <div class="fp-stat"><b>💰 Tiền kệ + điện tủ: ~${(st.totalMo / 1e6).toFixed(2).replace(".", ",")}tr/tháng</b><br/><small style="color:var(--muted)">Thuê kệ ${(st.rent / 1e6).toFixed(2).replace(".", ",")}tr + Điện tủ ${(st.elecMo / 1e6).toFixed(2).replace(".", ",")}tr (~${Math.round(st.perSlot / 1000)}k/ô)</small></div>`;
@@ -8621,7 +9421,7 @@
         <td><b>${s.n}</b><br/><span class="pill ${s.big ? "blue" : ""}">${s.big ? "Bên lớn (Hợp đồng)" : "Đại lý lẻ"}</span></td>
         <td data-lbl="Nhóm hàng"><div>${s.line}</div></td>
         <td class="num" data-lbl="Đơn tối thiểu"><div>${kPrice(s.min)}<br/><small class="muted">Giá ×${s.pm}</small></div></td>
-        <td data-lbl="Lịch giao & Lưu ý"><div>${s.drop} · Ổn định ${s.khan}%${s.nd ? `<br/><span class="pill bad">⚠ ${s.nd}% cận date</span>` : ""}</div></td>
+        <td data-lbl="Lịch giao & Lưu ý"><div>${s.drop} · Ổn định ${s.khan}%${s.nd ? `<br/><span class="pill bad">⚠ ${s.nd}% cận date (sắp hết hạn)</span>` : ""}</div></td>
       </tr>`).join("");
       $("traitBody").innerHTML = [...APP.traits].sort((a, b) => (a.bad ? 1 : 0) - (b.bad ? 1 : 0)).map(t => `<tr>
         <td><span class="pill ${t.bad ? "bad" : "ok"}">${t.bad ? "✕" : "✓"} ${t.n}</span></td>
@@ -8702,16 +9502,16 @@
       const pill = $("htRoomPill");
       let landAdvice, pillCls = "ok", pillTxt = `${rooms} phòng · Điểm vàng`;
       if (area >= 74 && area <= 85) {
-        landAdvice = `<b>Lô đất chuẩn điểm vàng!</b> Đạt trần tối đa <b>20/20 phòng</b> mà tiền xây tiết kiệm nhất.`;
+        landAdvice = `<b>Lô đất chuẩn điểm vàng!</b> Đủ tối đa <b>20/20 phòng</b> mà tiền xây tiết kiệm nhất.`;
       } else if (area >= 68 && area < 74) {
         pillCls = "bad"; pillTxt = `${rooms} phòng · Thiếu ${74 - area} m²!`;
         landAdvice = `<b class="c-red">Hơi tiếc!</b> Chỉ thiếu <b>${74 - area} m²</b> nữa là lên đủ <b>20 phòng</b> (+33% doanh thu) — nên ráng tìm lô từ <b>74 m²</b>!`;
       } else if (area > 85 && area <= 105) {
-        pillCls = "gold"; pillTxt = `${rooms} phòng · Chạm trần`;
-        landAdvice = `Đã chạm trần tối đa <b>20 phòng</b> (dư ${area - 74} m² tiện làm thêm chỗ đậu ô tô tầng trệt).`;
+        pillCls = "gold"; pillTxt = `${rooms} phòng · Tối đa`;
+        landAdvice = `Đã đủ tối đa <b>20 phòng</b> (dư ${area - 74} m² tiện làm thêm chỗ đậu ô tô tầng trệt).`;
       } else if (area > 105) {
         pillCls = "bad"; pillTxt = `${rooms} phòng · Dư ${area - 74} m²`;
-        landAdvice = `<b class="c-red">Phí tiền xây!</b> Game khóa trần <b>20 phòng</b> (từ 74 m² đã đủ) — dư <b>${area - 74} m²</b> không thêm phòng mà đội tiền xây theo m² sàn!`;
+        landAdvice = `<b class="c-red">Phí tiền xây!</b> Game giới hạn tối đa <b>20 phòng</b> (từ 74 m² đã đủ) — dư <b>${area - 74} m²</b> không thêm phòng mà đội tiền xây theo m² sàn!`;
       } else {
         pillCls = "gold"; pillTxt = `${rooms} phòng (${perFloor}/tầng)`;
         landAdvice = `Xây được <b>${rooms} phòng</b> (${perFloor} phòng/tầng × 5 tầng). Mốc lên thêm phòng: <b>42 m²</b> (10p) · <b>58 m²</b> (15p) · <b>74 m²</b> (20p).`;
@@ -8760,8 +9560,8 @@
           : (grade !== "nghi" ? `<br/><small class="muted">🚗 Mẹo: Làm chỗ đỗ ô tô ngay lúc xây (+${grade === "cao" ? "6%" : "3%"} giá phòng, ×1,5 khách ô tô, +30% khách đoàn).</small>` : "");
 
       const htBestReason = (isHem && grade !== "nghi")
-        ? `Trong hẻm chỉ nên xây Nhà nghỉ (không hợp ${grade === "cao" ? "Cao cấp" : "Mini"}); diện tích lời nhất vẫn là 74 m² (đủ trần 20 phòng, đỡ đội tiền xây).`
-        : `Chạm trần tối đa 20 phòng (4 phòng/tầng × 5 tầng) với tiền đất + tiền xây tiết kiệm nhất. Dưới 74 m² tụt còn 15 phòng (−25% doanh thu), lớn hơn 74 m² không thêm phòng.`;
+        ? `Trong hẻm chỉ nên xây Nhà nghỉ (không hợp ${grade === "cao" ? "Cao cấp" : "Mini"}); diện tích lời nhất vẫn là 74 m² (đủ tối đa 20 phòng, đỡ đội tiền xây).`
+        : `Đủ tối đa 20 phòng (4 phòng/tầng × 5 tầng) với tiền đất + tiền xây tiết kiệm nhất. Dưới 74 m² tụt còn 15 phòng (−25% doanh thu), lớn hơn 74 m² không thêm phòng.`;
       const htPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("htArea", "hotel", 74, area, htBestReason, (isHem && grade !== "nghi") || area < 74, 74, 85)}</div>`;
 
       $("htOutput").innerHTML = `${htPickBar}<div class="mart-brief">
@@ -8784,7 +9584,7 @@
     // =========================================================================
     // TAB 6: TIỆM ÁO CƯỚI (Exact OTA 2.3.0 formulas: m1901, m1908, m1910, m1913, m1915, m2358)
     // =========================================================================
-    const BRIDAL = { "gowns": { "satin_nga": { "name": "Satin ngà", "buy": 12000000, "rent": 1600000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.2, "thanh_lich": 1, "lang_man": 0.5, "truyen_thong": 0.3, "noi_bat": 0.2 }, "venue": { "nha_hang": 0.7, "khach_san": 1, "san_vuon": 0.6, "bien": 0.6, "tai_nha": 0.5 }, "nang": 1, "noi": 1, "toc": ["bui_thap", "nua_bui"], "pk": ["voan_dai", "vm_bac"], "td": ["nau_tay", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] }, "ren_trang": { "name": "Ren trắng", "buy": 14000000, "rent": 1900000, "tone": "trang", "cover": "kin", "taste": { "cong_chua": 0.4, "thanh_lich": 0.8, "lang_man": 0.7, "truyen_thong": 0.8, "noi_bat": 0.1 }, "venue": { "nha_hang": 0.9, "khach_san": 0.8, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 0.9 }, "nang": 2, "noi": 1, "hoa": true, "toc": ["bui_thap", "tet_vong"], "pk": ["voan_dai", "hoa_cai", "voan_ngan"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "ao_dai_do": { "name": "Áo dài đỏ thêu", "buy": 12000000, "rent": 1500000, "tone": "do", "cover": "kin", "taste": { "cong_chua": 0.2, "thanh_lich": 0.4, "lang_man": 0.3, "truyen_thong": 1, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.8, "khach_san": 0.5, "san_vuon": 0.6, "bien": 0.3, "tai_nha": 1 }, "nang": 1, "noi": 2, "do": true, "hoa": true, "dai": true, "toc": ["bui_thap", "tet_vong"], "pk": ["khan_vanh"], "td": ["do_ruby", "nau_tay"], "cr": ["ao_dai_gam"] }, "voan_hong": { "name": "Voan hồng bay", "buy": 15000000, "rent": 2000000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 0.5, "thanh_lich": 0.5, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.3 }, "venue": { "nha_hang": 0.5, "khach_san": 0.5, "san_vuon": 1, "bien": 1, "tai_nha": 0.5 }, "nang": 1, "noi": 2, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_hoa", "hoa_cai"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga"] }, "do_trang": { "name": "Đỏ trắng hoa ren", "buy": 18000000, "rent": 2400000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.7, "thanh_lich": 0.2, "lang_man": 0.4, "truyen_thong": 0.8, "noi_bat": 0.9 }, "venue": { "nha_hang": 1, "khach_san": 0.7, "san_vuon": 0.6, "bien": 0.2, "tai_nha": 0.9 }, "nang": 3, "noi": 3, "do": true, "hoa": true, "toc": ["bui_cao", "bui_thap"], "pk": ["vm_la_vang", "voan_dai"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den", "vest_nga"] }, "sao_xanh": { "name": "Trời sao xanh", "buy": 22000000, "rent": 2900000, "tone": "xanh", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.3, "lang_man": 0.6, "truyen_thong": 0, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.5, "bien": 0.4, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "toc": ["bui_cao", "xoan_lech"], "pk": ["vm_bac", "voan_ngan"], "td": ["khoi_xanh", "hong_dao"], "cr": ["tuxedo_den"] }, "tien_hong": { "name": "Tiên hồng", "buy": 34000000, "rent": 4600000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.4, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.5 }, "venue": { "nha_hang": 0.8, "khach_san": 0.9, "san_vuon": 1, "bien": 0.7, "tai_nha": 0.4 }, "nang": 2, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_bac", "vm_hoa"], "td": ["hong_dao", "khoi_xanh"], "cr": ["vest_nga", "tuxedo_den"] }, "hoa_dao": { "name": "Hoa đào", "buy": 32000000, "rent": 4300000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 0.9, "thanh_lich": 0.3, "lang_man": 1, "truyen_thong": 0.5, "noi_bat": 0.5 }, "venue": { "nha_hang": 0.9, "khach_san": 0.8, "san_vuon": 1, "bien": 0.4, "tai_nha": 0.7 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "tet_vong"], "pk": ["vm_hoa", "hoa_cai"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "ruou_vang": { "name": "Rượu vang", "buy": 38000000, "rent": 5100000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.9, "thanh_lich": 0.5, "lang_man": 0.3, "truyen_thong": 0.8, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.5, "bien": 0.2, "tai_nha": 0.8 }, "nang": 3, "noi": 3, "do": true, "vip": true, "toc": ["nua_bui", "bui_cao", "bui_thap"], "pk": ["vm_ruby", "vm_la_vang"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den"] }, "hong_nhung": { "name": "Hồng nhung", "buy": 45000000, "rent": 6000000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.8, "thanh_lich": 0.7, "lang_man": 0.6, "truyen_thong": 0.4, "noi_bat": 1 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 0.5 }, "nang": 2, "noi": 3, "do": true, "hoa": true, "vip": true, "toc": ["xoan_lech", "bui_thap"], "pk": ["vm_ruby", "hoa_cai"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den"] }, "no_lon": { "name": "Satin nơ lớn", "buy": 40000000, "rent": 5300000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.7, "thanh_lich": 1, "lang_man": 0.6, "truyen_thong": 0.3, "noi_bat": 0.7 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.6, "bien": 0.4, "tai_nha": 0.6 }, "nang": 3, "noi": 3, "vip": true, "toc": ["bui_thap", "bui_cao"], "pk": ["vm_bac", "voan_ngan"], "td": ["nau_tay", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] }, "pha_le": { "name": "Công chúa pha lê", "buy": 88000000, "rent": 9900000, "tone": "trang", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.7, "lang_man": 0.8, "truyen_thong": 0.3, "noi_bat": 0.9 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.7, "bien": 0.3, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "bui_cao"], "pk": ["vm_pha_le", "vm_bac"], "td": ["hong_dao", "nau_tay"], "cr": ["tuxedo_den", "vest_nga"] }, "nang_tho": { "name": "Nàng thơ hồng", "buy": 58000000, "rent": 7200000, "tone": "hong", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.2, "lang_man": 0.9, "truyen_thong": 0, "noi_bat": 1 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.9, "bien": 0.6, "tai_nha": 0.3 }, "nang": 2, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_hong", "vm_hoa"], "td": ["hong_dao", "khoi_xanh"], "cr": ["vest_nga", "tuxedo_den"] }, "hoa_tuyet": { "name": "Hoa tuyết", "buy": 46000000, "rent": 5900000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.9, "thanh_lich": 0.7, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.6 }, "venue": { "nha_hang": 0.8, "khach_san": 0.9, "san_vuon": 1, "bien": 0.8, "tai_nha": 0.4 }, "nang": 2, "noi": 2, "hoa": true, "vip": true, "toc": ["nua_bui", "xoan_lech"], "pk": ["vm_ngoc_trai", "vm_hoa"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "nu_than": { "name": "Nữ thần ánh trăng", "buy": 40000000, "rent": 5200000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.3, "thanh_lich": 1, "lang_man": 0.8, "truyen_thong": 0.1, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.7, "khach_san": 0.8, "san_vuon": 1, "bien": 1, "tai_nha": 0.4 }, "nang": 1, "noi": 2, "vip": true, "toc": ["bui_cao", "bui_thap"], "pk": ["tram_hoa", "hoa_cai"], "td": ["nau_tay", "hong_dao"], "cr": ["vest_nga", "tuxedo_den"] }, "may_tang": { "name": "Mây ngàn tầng", "buy": 52000000, "rent": 6600000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.6, "lang_man": 1, "truyen_thong": 0.3, "noi_bat": 0.6 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.9, "bien": 0.5, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["no_ngoc", "vm_bac"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "cong_chua_nhung": { "name": "Công chúa nhung", "buy": 64000000, "rent": 7900000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.5, "lang_man": 0.8, "truyen_thong": 0.5, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.7, "bien": 0.2, "tai_nha": 0.6 }, "nang": 3, "noi": 3, "vip": true, "toc": ["nua_bui", "xoan_lech"], "pk": ["vm_hong_ngoc", "vm_ruby"], "td": ["hong_dao", "do_ruby"], "cr": ["tuxedo_den", "vest_nga"] }, "lam_ngoc": { "name": "Lam ngọc hoàng gia", "buy": 128000000, "rent": 13500000, "tone": "xanh", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.8, "lang_man": 0.8, "truyen_thong": 0.2, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.6, "bien": 0.4, "tai_nha": 0.3 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "bui_cao"], "pk": ["vm_lam_ngoc", "vm_pha_le"], "td": ["khoi_xanh", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] } }, "suits": { "tuxedo_den": { "name": "Tuxedo đen", "buy": 6000000, "rent": 700000, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.6, "bien": 0.3, "tai_nha": 0.7 } }, "vest_nga": { "name": "Vest ngà", "buy": 5500000, "rent": 650000, "venue": { "nha_hang": 0.8, "khach_san": 0.8, "san_vuon": 1, "bien": 1, "tai_nha": 0.8 } }, "ao_dai_gam": { "name": "Áo dài gấm", "buy": 5000000, "rent": 600000, "venue": { "nha_hang": 0.8, "khach_san": 0.6, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 1 } } }, "accs": { "voan_ngan": { "name": "Voan ngắn", "buy": 800000, "rent": 100000 }, "voan_dai": { "name": "Voan dài", "buy": 1600000, "rent": 200000 }, "hoa_cai": { "name": "Hoa cài", "buy": 600000, "rent": 100000 }, "khan_vanh": { "name": "Khăn vành", "buy": 900000, "rent": 100000 }, "vm_hoa": { "name": "Vương miện hoa", "buy": 1200000, "rent": 150000 }, "vm_bac": { "name": "Vương miện bạc", "buy": 2500000, "rent": 250000 }, "vm_la_vang": { "name": "Vương miện lá vàng", "buy": 3000000, "rent": 300000 }, "vm_ruby": { "name": "Vương miện hồng ngọc", "buy": 6000000, "rent": 500000 }, "vm_pha_le": { "name": "Vương miện pha lê", "buy": 12000000, "rent": 900000 }, "vm_hong": { "name": "Vương miện pha lê hồng", "buy": 8000000, "rent": 650000 }, "vm_ngoc_trai": { "name": "Vương miện ngọc trai", "buy": 6500000, "rent": 550000 }, "tram_hoa": { "name": "Trâm hoa ngọc rủ", "buy": 3800000, "rent": 350000 }, "no_ngoc": { "name": "Nơ lụa ngọc rủ", "buy": 4500000, "rent": 400000 }, "vm_hong_ngoc": { "name": "Vương miện vàng hồng", "buy": 9000000, "rent": 700000 }, "vm_lam_ngoc": { "name": "Vương miện lam ngọc", "buy": 18000000, "rent": 1200000 } }, "veils": ["voan_dai", "voan_ngan"], "hairs": { "bui_thap": "Búi thấp", "bui_cao": "Búi cao", "xoan_lech": "Xoăn lệch vai", "nua_bui": "Nửa búi", "tet_vong": "Tết vòng" }, "makeups": { "hong_dao": "Hồng đào", "nau_tay": "Nâu tây", "do_ruby": "Đỏ ruby", "khoi_xanh": "Khói xanh" }, "tones": { "trang": "Trắng", "do": "Đỏ", "hong": "Hồng", "xanh": "Xanh" }, "covers": { "kin": "Kín đáo", "vua": "Hở nhẹ", "ru": "Quyến rũ" }, "spotFit": { "mat_tien": 0.2, "nga_tu": 0.1, "hem": -0.25, "gan_cho": 0.05, "gan_truong": 0, "khu_tro": -0.05, "khu_van_phong": 0.2, "gan_benh_vien": -0.1, "khu_dan_cu": 0.15, "gan_chua": 0.05, "pho_di_bo": 0.25, "cho_dau_xe": 0.15 }, "decors": { "binh": { "name": "Gọn gàng", "price": 0, "traffic": 1, "pay": 1, "rich": 0 }, "dep": { "name": "Gương lớn, đèn chùm", "price": 25000000.0, "traffic": 1.08, "pay": 1.04, "rich": 0.05 }, "sang": { "name": "Studio sang trọng", "price": 70000000.0, "traffic": 1.16, "pay": 1.09, "rich": 0.11 } }, "showrooms": { "sr1": { "name": "Showroom 1 (7×10 m · 2 tầng)", "area": 70, "price": 120000000.0, "buildPerM2": { "1": 11500000.0, "2": 9500000.0, "3": 8000000.0 }, "deck": 1.8, "rack": 84, "hands": 5, "pull": 1.25, "pay": 1.04, "decor": "dep" }, "sr2": { "name": "Showroom 2 (10×15 m · 2 tầng)", "area": 150, "price": 250000000.0, "buildPerM2": { "1": 12000000.0, "2": 10000000.0, "3": 8400000.0 }, "deck": 1.7, "rack": 150, "hands": 7, "pull": 1.35, "pay": 1.08, "decor": "sang" } } };
+    const BRIDAL = { "gowns": { "satin_nga": { "name": "Satin ngà", "buy": 12000000, "rent": 1600000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.2, "thanh_lich": 1, "lang_man": 0.5, "truyen_thong": 0.3, "noi_bat": 0.2 }, "venue": { "nha_hang": 0.7, "khach_san": 1, "san_vuon": 0.6, "bien": 0.6, "tai_nha": 0.5 }, "nang": 1, "noi": 1, "toc": ["bui_thap", "nua_bui"], "pk": ["voan_dai", "vm_bac"], "td": ["nau_tay", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] }, "ren_trang": { "name": "Ren trắng", "buy": 14000000, "rent": 1900000, "tone": "trang", "cover": "kin", "taste": { "cong_chua": 0.4, "thanh_lich": 0.8, "lang_man": 0.7, "truyen_thong": 0.8, "noi_bat": 0.1 }, "venue": { "nha_hang": 0.9, "khach_san": 0.8, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 0.9 }, "nang": 2, "noi": 1, "hoa": true, "toc": ["bui_thap", "tet_vong"], "pk": ["voan_dai", "hoa_cai", "voan_ngan"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "ao_dai_do": { "name": "Áo dài đỏ thêu", "buy": 12000000, "rent": 1500000, "tone": "do", "cover": "kin", "taste": { "cong_chua": 0.2, "thanh_lich": 0.4, "lang_man": 0.3, "truyen_thong": 1, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.8, "khach_san": 0.5, "san_vuon": 0.6, "bien": 0.3, "tai_nha": 1 }, "nang": 1, "noi": 2, "do": true, "hoa": true, "dai": true, "toc": ["bui_thap", "tet_vong"], "pk": ["khan_vanh"], "td": ["do_ruby", "nau_tay"], "cr": ["ao_dai_gam"] }, "voan_hong": { "name": "Voan hồng bay", "buy": 15000000, "rent": 2000000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 0.5, "thanh_lich": 0.5, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.3 }, "venue": { "nha_hang": 0.5, "khach_san": 0.5, "san_vuon": 1, "bien": 1, "tai_nha": 0.5 }, "nang": 1, "noi": 2, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_hoa", "hoa_cai"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga"] }, "do_trang": { "name": "Đỏ trắng hoa ren", "buy": 18000000, "rent": 2400000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.7, "thanh_lich": 0.2, "lang_man": 0.4, "truyen_thong": 0.8, "noi_bat": 0.9 }, "venue": { "nha_hang": 1, "khach_san": 0.7, "san_vuon": 0.6, "bien": 0.2, "tai_nha": 0.9 }, "nang": 3, "noi": 3, "do": true, "hoa": true, "toc": ["bui_cao", "bui_thap"], "pk": ["vm_la_vang", "voan_dai"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den", "vest_nga"] }, "sao_xanh": { "name": "Trời sao xanh", "buy": 22000000, "rent": 2900000, "tone": "xanh", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.3, "lang_man": 0.6, "truyen_thong": 0, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.5, "bien": 0.4, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "toc": ["bui_cao", "xoan_lech"], "pk": ["vm_bac", "voan_ngan"], "td": ["khoi_xanh", "hong_dao"], "cr": ["tuxedo_den"] }, "tien_hong": { "name": "Tiên hồng", "buy": 34000000, "rent": 4600000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.4, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.5 }, "venue": { "nha_hang": 0.8, "khach_san": 0.9, "san_vuon": 1, "bien": 0.7, "tai_nha": 0.4 }, "nang": 2, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_bac", "vm_hoa"], "td": ["hong_dao", "khoi_xanh"], "cr": ["vest_nga", "tuxedo_den"] }, "hoa_dao": { "name": "Hoa đào", "buy": 32000000, "rent": 4300000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 0.9, "thanh_lich": 0.3, "lang_man": 1, "truyen_thong": 0.5, "noi_bat": 0.5 }, "venue": { "nha_hang": 0.9, "khach_san": 0.8, "san_vuon": 1, "bien": 0.4, "tai_nha": 0.7 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "tet_vong"], "pk": ["vm_hoa", "hoa_cai"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "ruou_vang": { "name": "Rượu vang", "buy": 38000000, "rent": 5100000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.9, "thanh_lich": 0.5, "lang_man": 0.3, "truyen_thong": 0.8, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.5, "bien": 0.2, "tai_nha": 0.8 }, "nang": 3, "noi": 3, "do": true, "vip": true, "toc": ["nua_bui", "bui_cao", "bui_thap"], "pk": ["vm_ruby", "vm_la_vang"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den"] }, "hong_nhung": { "name": "Hồng nhung", "buy": 45000000, "rent": 6000000, "tone": "do", "cover": "vua", "taste": { "cong_chua": 0.8, "thanh_lich": 0.7, "lang_man": 0.6, "truyen_thong": 0.4, "noi_bat": 1 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 0.5 }, "nang": 2, "noi": 3, "do": true, "hoa": true, "vip": true, "toc": ["xoan_lech", "bui_thap"], "pk": ["vm_ruby", "hoa_cai"], "td": ["do_ruby", "nau_tay"], "cr": ["tuxedo_den"] }, "no_lon": { "name": "Satin nơ lớn", "buy": 40000000, "rent": 5300000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.7, "thanh_lich": 1, "lang_man": 0.6, "truyen_thong": 0.3, "noi_bat": 0.7 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.6, "bien": 0.4, "tai_nha": 0.6 }, "nang": 3, "noi": 3, "vip": true, "toc": ["bui_thap", "bui_cao"], "pk": ["vm_bac", "voan_ngan"], "td": ["nau_tay", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] }, "pha_le": { "name": "Công chúa pha lê", "buy": 88000000, "rent": 9900000, "tone": "trang", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.7, "lang_man": 0.8, "truyen_thong": 0.3, "noi_bat": 0.9 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.7, "bien": 0.3, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "bui_cao"], "pk": ["vm_pha_le", "vm_bac"], "td": ["hong_dao", "nau_tay"], "cr": ["tuxedo_den", "vest_nga"] }, "nang_tho": { "name": "Nàng thơ hồng", "buy": 58000000, "rent": 7200000, "tone": "hong", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.2, "lang_man": 0.9, "truyen_thong": 0, "noi_bat": 1 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.9, "bien": 0.6, "tai_nha": 0.3 }, "nang": 2, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["vm_hong", "vm_hoa"], "td": ["hong_dao", "khoi_xanh"], "cr": ["vest_nga", "tuxedo_den"] }, "hoa_tuyet": { "name": "Hoa tuyết", "buy": 46000000, "rent": 5900000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.9, "thanh_lich": 0.7, "lang_man": 1, "truyen_thong": 0.1, "noi_bat": 0.6 }, "venue": { "nha_hang": 0.8, "khach_san": 0.9, "san_vuon": 1, "bien": 0.8, "tai_nha": 0.4 }, "nang": 2, "noi": 2, "hoa": true, "vip": true, "toc": ["nua_bui", "xoan_lech"], "pk": ["vm_ngoc_trai", "vm_hoa"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "nu_than": { "name": "Nữ thần ánh trăng", "buy": 40000000, "rent": 5200000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 0.3, "thanh_lich": 1, "lang_man": 0.8, "truyen_thong": 0.1, "noi_bat": 0.8 }, "venue": { "nha_hang": 0.7, "khach_san": 0.8, "san_vuon": 1, "bien": 1, "tai_nha": 0.4 }, "nang": 1, "noi": 2, "vip": true, "toc": ["bui_cao", "bui_thap"], "pk": ["tram_hoa", "hoa_cai"], "td": ["nau_tay", "hong_dao"], "cr": ["vest_nga", "tuxedo_den"] }, "may_tang": { "name": "Mây ngàn tầng", "buy": 52000000, "rent": 6600000, "tone": "trang", "cover": "ru", "taste": { "cong_chua": 1, "thanh_lich": 0.6, "lang_man": 1, "truyen_thong": 0.3, "noi_bat": 0.6 }, "venue": { "nha_hang": 0.9, "khach_san": 1, "san_vuon": 0.9, "bien": 0.5, "tai_nha": 0.4 }, "nang": 3, "noi": 3, "vip": true, "toc": ["xoan_lech", "nua_bui"], "pk": ["no_ngoc", "vm_bac"], "td": ["hong_dao", "nau_tay"], "cr": ["vest_nga", "tuxedo_den"] }, "cong_chua_nhung": { "name": "Công chúa nhung", "buy": 64000000, "rent": 7900000, "tone": "hong", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.5, "lang_man": 0.8, "truyen_thong": 0.5, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.7, "bien": 0.2, "tai_nha": 0.6 }, "nang": 3, "noi": 3, "vip": true, "toc": ["nua_bui", "xoan_lech"], "pk": ["vm_hong_ngoc", "vm_ruby"], "td": ["hong_dao", "do_ruby"], "cr": ["tuxedo_den", "vest_nga"] }, "lam_ngoc": { "name": "Lam ngọc hoàng gia", "buy": 128000000, "rent": 13500000, "tone": "xanh", "cover": "vua", "taste": { "cong_chua": 1, "thanh_lich": 0.8, "lang_man": 0.8, "truyen_thong": 0.2, "noi_bat": 1 }, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.6, "bien": 0.4, "tai_nha": 0.3 }, "nang": 3, "noi": 3, "hoa": true, "vip": true, "toc": ["nua_bui", "bui_cao"], "pk": ["vm_lam_ngoc", "vm_pha_le"], "td": ["khoi_xanh", "hong_dao"], "cr": ["tuxedo_den", "vest_nga"] } }, "suits": { "tuxedo_den": { "name": "Tuxedo đen", "buy": 6000000, "rent": 700000, "venue": { "nha_hang": 1, "khach_san": 1, "san_vuon": 0.6, "bien": 0.3, "tai_nha": 0.7 } }, "vest_nga": { "name": "Vest ngà", "buy": 5500000, "rent": 650000, "venue": { "nha_hang": 0.8, "khach_san": 0.8, "san_vuon": 1, "bien": 1, "tai_nha": 0.8 } }, "ao_dai_gam": { "name": "Áo dài gấm", "buy": 5000000, "rent": 600000, "venue": { "nha_hang": 0.8, "khach_san": 0.6, "san_vuon": 0.7, "bien": 0.4, "tai_nha": 1 } } }, "accs": { "voan_ngan": { "name": "Voan ngắn", "buy": 800000, "rent": 100000 }, "voan_dai": { "name": "Voan dài", "buy": 1600000, "rent": 200000 }, "hoa_cai": { "name": "Hoa cài", "buy": 600000, "rent": 100000 }, "khan_vanh": { "name": "Khăn vành", "buy": 900000, "rent": 100000 }, "vm_hoa": { "name": "Vương miện hoa", "buy": 1200000, "rent": 150000 }, "vm_bac": { "name": "Vương miện bạc", "buy": 2500000, "rent": 250000 }, "vm_la_vang": { "name": "Vương miện lá vàng", "buy": 3000000, "rent": 300000 }, "vm_ruby": { "name": "Vương miện hồng ngọc", "buy": 6000000, "rent": 500000 }, "vm_pha_le": { "name": "Vương miện pha lê", "buy": 12000000, "rent": 900000 }, "vm_hong": { "name": "Vương miện pha lê hồng", "buy": 8000000, "rent": 650000 }, "vm_ngoc_trai": { "name": "Vương miện ngọc trai", "buy": 6500000, "rent": 550000 }, "tram_hoa": { "name": "Trâm hoa ngọc rủ", "buy": 3800000, "rent": 350000 }, "no_ngoc": { "name": "Nơ lụa ngọc rủ", "buy": 4500000, "rent": 400000 }, "vm_hong_ngoc": { "name": "Vương miện vàng hồng", "buy": 9000000, "rent": 700000 }, "vm_lam_ngoc": { "name": "Vương miện lam ngọc", "buy": 18000000, "rent": 1200000 } }, "veils": ["voan_dai", "voan_ngan"], "hairs": { "bui_thap": "Búi thấp", "bui_cao": "Búi cao", "xoan_lech": "Xoăn lệch vai", "nua_bui": "Nửa búi", "tet_vong": "Tết vòng" }, "makeups": { "hong_dao": "Hồng đào", "nau_tay": "Nâu tây", "do_ruby": "Đỏ ruby", "khoi_xanh": "Khói xanh" }, "tones": { "trang": "Trắng", "do": "Đỏ", "hong": "Hồng", "xanh": "Xanh" }, "covers": { "kin": "Kín đáo", "vua": "Hở nhẹ", "ru": "Quyến rũ" }, "spotFit": { "mat_tien": 0.2, "nga_tu": 0.1, "hem": -0.25, "gan_cho": 0.05, "gan_truong": 0, "khu_tro": -0.05, "khu_van_phong": 0.2, "gan_benh_vien": -0.1, "khu_dan_cu": 0.15, "gan_chua": 0.05, "pho_di_bo": 0.25, "cho_dau_xe": 0.15 }, "decors": { "binh": { "name": "Gọn gàng", "price": 0, "traffic": 1, "pay": 1, "rich": 0 }, "dep": { "name": "Gương lớn, đèn chùm", "price": 25000000.0, "traffic": 1.08, "pay": 1.04, "rich": 0.05 }, "sang": { "name": "Studio sang trọng", "price": 70000000.0, "traffic": 1.16, "pay": 1.09, "rich": 0.11 } }, "showrooms": { "sr1": { "name": "Showroom Cẩm Thạch (7×10 m · 2 tầng)", "area": 70, "price": 80000000.0, "buildPerM2": { "1": 11500000.0, "2": 9500000.0, "3": 8000000.0 }, "deck": 1.8, "rack": 84, "hands": 5, "pull": 1.25, "pay": 1.04, "decor": "dep" }, "sr2": { "name": "Showroom Đại Cảnh (10×15 m · 2 tầng)", "area": 150, "price": 160000000.0, "buildPerM2": { "1": 12000000.0, "2": 10000000.0, "3": 8400000.0 }, "deck": 1.7, "rack": 150, "hands": 7, "pull": 1.35, "pay": 1.08, "decor": "sang" } } };
     const BRIDAL_VEIL_SET = new Set(BRIDAL.veils);
     let brCatFilter = "all";
 
@@ -8924,7 +9724,7 @@
       const pill = $("brTopPill");
       if (pill && best) {
         pill.className = best.expStars >= 5 ? "pill ok" : best.expStars === 4 ? "pill gold" : "pill bad";
-        pill.textContent = `${best.score}đ · ${best.expStars}★${!isBuy && best.score >= 86 ? " · Có cơ hội ăn tip" : ""}`;
+        pill.textContent = `${best.score}đ · ${best.expStars}★${!isBuy && best.score >= 86 ? " · Có cơ hội nhận tip" : ""}`;
       }
 
       const secretNote = guest.secret === "me_kin"
@@ -8938,7 +9738,7 @@
         const veilWarn = !r.acc.combo && !r.g.dai ? `<span class="pill gold" style="font-size:.72rem">✕ Không đeo thêm Voan</span>` : (r.acc.combo ? `<span class="pill ok" style="font-size:.72rem">✓ Đeo đủ 2 món (+15%)</span>` : "");
         const riskTxt = (!isBuy && outdoor && r.g.nang === 3) ? `<span class="pill bad" style="font-size:.72rem">⚠ Ngoài trời + Váy nặng: 14% rách</span>`
           : (!isBuy && outdoor) ? `<span class="pill gold" style="font-size:.72rem">⚠ Ngoài trời ×1,6 dơ/rách</span>` : "";
-        const tipBadge = !isBuy && r.score >= 86 ? `<span class="pill ok" style="font-size:.72rem">💰 45% ăn Tip</span>` : "";
+        const tipBadge = !isBuy && r.score >= 86 ? `<span class="pill ok" style="font-size:.72rem">💰 45% được thưởng Tip</span>` : "";
         const dep = roundTo(r.price * 0.3, 10000);
         const budgetLine = budget > 0
           ? ` · Chốt đơn: <b>${Math.round(r.yesRate * 100)}%</b>${r.yesCut - r.yesRate >= 0.06 ? ` <small class="muted">(bấm Giảm 10% còn ${fmtMoney(r.cutPrice)} → lên <b>${Math.round(r.yesCut * 100)}%</b>)</small>` : ""}`
@@ -9012,7 +9812,7 @@
           spaceNote = `<b>Chuẩn điểm vàng mặt bằng thuê!</b> Thuê đủ tối đa <b>3 nhân viên</b>, treo <b>${racks} váy</b> (đủ hết 18 mẫu váy + 3 vest + dự phòng) và được khách đánh giá tiệm rộng rãi vừa đẹp.`;
         } else if (area > 80) {
           pillCls = "gold"; pillTxt = `${area} m² · Hơi rộng, phí tiền thuê`;
-          spaceNote = `<b class="c-red">Hơi phí tiền thuê!</b> Thuê trên <b>80 m²</b> bị khách thấy trống trải (vắng khách hơn tiệm 80 m²), vẫn không thuê thêm được nhân viên mà tiền thuê lại đội lên nhiều — muốn mở lớn hãy xây <b>Showroom 1 / 2</b>!`;
+          spaceNote = `<b class="c-red">Hơi phí tiền thuê!</b> Thuê trên <b>80 m²</b> bị khách thấy trống trải (vắng khách hơn tiệm 80 m²), vẫn không thuê thêm được nhân viên mà tiền thuê lại đội lên nhiều — muốn mở lớn hãy xây <b>Showroom Cẩm Thạch / Đại Cảnh</b>!`;
         } else {
           pillCls = area < 26 ? "bad" : "gold"; pillTxt = `${area} m² · ${hands} NV · ${racks} váy`;
           spaceNote = area < 26
@@ -9052,7 +9852,7 @@
       if ($("brCostPill")) { $("brCostPill").className = `pill ${pillCls}`; $("brCostPill").textContent = pillTxt; }
       const brBestBar = mode === "rent"
         ? renderBestAreaBar("brArea", "bridal", 54, area,
-          "Đủ tối đa 3 nhân viên, treo 24 váy (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng điểm rộng rãi y hệt 80 m², nhưng tiền thuê rẻ hơn 80 m² gần một nửa!", area > 80, 36, 65)
+          "Đủ tối đa 3 nhân viên, treo 24 váy (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng mức thưởng không gian rộng (+5%) y hệt 80 m², nhưng tiền thuê rẻ hơn 80 m² gần một nửa!", area > 80, 36, 65)
         : "";
       $("brCostOut").innerHTML = brBestBar + upfrontHtml + setupHtml +
         `<div class="fp-stat"><b>👗 Quy mô &amp; Sức hút</b><br/><b>${racks} váy · ${hands} nhân viên</b><br/><small style="color:var(--muted)">Ước ~<b>${dailyGuestsBase.toFixed(1).replace(".", ",")}</b> cặp/ngày thường (mùa cưới đông hơn gấp đôi).</small></div>` +
@@ -9286,9 +10086,9 @@
       const bestCom = (inHem || city >= 2) ? 56 : 40;
       const comReason = bestCom === 56
         ? (inHem
-          ? "Đang chọn Trong hẻm (giảm 30% tiền thuê mà 0% trừ khách!) — chọn đúng 56 m² để mở Bậc đơn cao nhất 4/4 (từ 55 m²) + 7/8 bàn! (Không cần thuê quá 64 m².)"
-          : "Giá thuê vùng này mềm — chọn đúng 56 m² để mở Bậc đơn cao nhất 4/4 (từ 55 m²) + 7/8 bàn! (Kịch trần 8 bàn ở 64 m², quá 64 m² phí tiền thuê.)")
-        : "Thuê mặt phố TP lớn giá cao — chọn đúng 40 m² (Bậc đơn 3/4 + 5 bàn) để nhẹ tiền nhà; nếu muốn lên 56 m² (Bậc 4) hãy bấm chọn thêm Trong hẻm (rẻ 30% thuê, 0% phạt khách)!";
+          ? "Đang chọn Trong hẻm (giảm 30% tiền thuê mà 0% trừ khách!) — chọn đúng 56 m² để mở mức đơn đặt lớn nhất 4/4 (từ 55 m² trở lên được nhận đơn nhiều phần nhất) + 7/8 bàn! (Không cần thuê quá 64 m².)"
+          : "Giá thuê vùng này mềm — chọn đúng 56 m² để mở mức đơn đặt lớn nhất 4/4 (từ 55 m²) + 7/8 bàn! (Tối đa 8 bàn ở 64 m², quá 64 m² phí tiền thuê.)")
+        : "Thuê mặt phố TP lớn giá cao — chọn đúng 40 m² (mức đơn đặt 3/4 + 5 bàn) để nhẹ tiền nhà; nếu muốn lên 56 m² (mức đơn đặt lớn nhất 4/4) hãy bấm chọn thêm Trong hẻm (rẻ 30% thuê, 0% phạt khách)!";
       const pill = $("comCostPill");
       if (pill) {
         pill.className = `pill ${area > 64 ? "bad" : area === bestCom ? "ok" : "gold"}`;
@@ -9311,16 +10111,16 @@
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
         <div class="fp-stat"><b>🛠️ Dựng tiệm + Trang trí + Nồi cơm</b><br/><b>${fmtMoney(comTotalSetup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Dựng ${fmtMoney(fitOut)} + ${dec.name} (${fmtMoney(decCost)}) + ${cookerKey === "dai" ? "Nồi đại 3tr" : "Nồi thường 1tr"} · Điện nồi ${kPrice(cookerPow)}/ngày.</small></div>
-        <div class="fp-stat"><b>🪑 Quy mô &amp; Vị trí (+${fitPct}%)</b><br/><b>${maxTables}/8 bàn · Bậc đơn ${dealTier}/4</b><br/><small class="muted">Cứ 8 m² thêm 1 bàn (max 64 m²) · Bậc đơn mở ở mốc 20 / 35 / 55 m² · ${dec.pull}.</small></div>
+        <div class="fp-stat"><b>🪑 Quy mô &amp; Vị trí (+${fitPct}%)</b><br/><b>${maxTables}/8 bàn · Mức đơn đặt ${dealTier}/4</b><br/><small class="muted">Cứ 8 m² thêm 1 bàn (tối đa 64 m²) · Cỡ đơn đặt lớn mở ở 20 / 35 / 55 m² · ${dec.pull}.</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(comNetLo, comNetHi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(comTotalSetup, comTotalSetup, comNetLo, comNetHi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), điện than &amp; lương nhân viên (~${fmtMoney(comWage)}) · Tự ướp sườn/hấp chả đạt mức cao nhất (rẻ hơn mua sẵn 30%) · Mua đứt đất: <b>${fmtRange(roundTo(comOwnLo, 5e5), roundTo(comOwnHi, 5e5))}/tháng</b> · Chưa tính đơn doanh nghiệp (khi đưa vào Công ty +30% giá).</small></div>`;
     }
     const COM_PREPS = {
       uop: {
         title: "Ướp sườn tươi (mẻ 10 miếng)",
-        badge: "Rẻ hơn 30% · Đạt 100% chất lượng (mua sẵn bị khóa trần 78%!)",
+        badge: "Rẻ hơn 30% · Đạt 100% chất lượng (đồ mua sẵn chỉ đạt tối đa 78%!)",
         rows: [
           ["Chi phí vs Mua sẵn", "Sườn tươi 90k/10 miếng + 1k gia vị = <b>9,1k/miếng</b> (Sườn ướp sẵn 65k/5 miếng = <b>13k/miếng</b> mà chất lượng tối đa chỉ 78%)."],
-          ["Dần thịt sườn", "Gõ đúng <b>3 – 5 nhát</b>! Đừng gõ quá tay: tới <b>8 nhát bị nát thịt</b>, 10 nhát tụt về 0 điểm."],
+          ["Dần thịt sườn (đập mềm)", "Gõ đúng <b>3 – 5 nhát</b>! Đừng gõ quá tay: tới <b>8 nhát bị nát thịt</b>, 10 nhát tụt về 0 điểm."],
           ["Gia vị chuẩn (10 miếng)", "Sả <b>1,5–2,5</b> · Tỏi <b>1,5–2,5</b> · Đường <b>1–2</b> · Nước mắm <b>1,5–2,5</b> · Mật ong <b>0,7–1,3</b> · Dầu ăn <b>0,7–1,3</b>."],
           ["Ủ lạnh & Bảo quản", "Ủ lạnh ngon nhất trong <b>4 – 30 tiếng</b> (dưới 30 phút chưa ngấm, quá 60 tiếng bị hỏng). Giữ tủ tối đa <b>2 ngày</b>, tụt <b>-6đ/ngày</b>."]
         ]
@@ -9460,8 +10260,8 @@
       const bestGlReason = isBadWealth
         ? `Cảnh báo: Phường Nghèo/Cận nghèo lượng khách tụt 3–5 lần, rất dễ lỗ tiền điện & tiền nhà! Nên chuyển sang Phường Khá giả (30 m²) hoặc Phường Giàu (40 m²).`
         : bestGlArea === 40
-          ? `Đạt trần tối đa 8 khu ngồi (ăn đậm đơn Sundae 65k–89k) + 14 khay tủ gốc (phủ sạch cả 12 vị kem + 2 khay dư) — thuê trên 40 m² không thêm chỗ ngồi mà tốn tiền nhà!`
-          : `Vừa khít 12 khay tủ gốc cho đủ 12 vị kem + 6 khu ngồi, tiết kiệm 25% tiền thuê so với 40 m² (chỉ cần lên 40 m² ở Phường Giàu hoặc Phố đi bộ/Gần trường TP lớn).`;
+          ? `Đủ tối đa 8 khu ngồi (bán tốt món kem ly Sundae 65k–89k) + 14 khay tủ có sẵn (đủ hết 12 vị kem + 2 khay dư) — thuê trên 40 m² không thêm chỗ ngồi mà tốn tiền nhà!`
+          : `Vừa khít 12 khay tủ có sẵn cho đủ 12 vị kem + 6 khu ngồi, tiết kiệm 25% tiền thuê so với 40 m² (chỉ cần lên 40 m² ở Phường Giàu hoặc Phố đi bộ/Gần trường TP lớn).`;
       const glWarn = isBadWealth || area > 75;
       const pill = $("glCostPill");
       if (pill) {
@@ -9491,9 +10291,9 @@
       const fitCls = fitSum >= 0.25 ? "c-green" : fitSum < 0 ? "c-red" : "";
       $("glCostOut").innerHTML = glPickBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
-        <div class="fp-stat"><b>🛠️ Dựng tiệm &amp; Tủ kem</b><br/><b>${fmtMoney(setup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Tủ gốc ${baseTrays} khay${extraCab ? ` + ${extraCab * 6} khay tủ phụ` : ""} · Điện ~${fmtMoney(powerDay * 30)}/tháng.</small></div>
+        <div class="fp-stat"><b>🛠️ Dựng tiệm &amp; Tủ kem</b><br/><b>${fmtMoney(setup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Tủ có sẵn ${baseTrays} khay${extraCab ? ` + ${extraCab * 6} khay tủ mua thêm` : ""} · Điện ~${fmtMoney(powerDay * 30)}/tháng.</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê: ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
-        <div class="fp-stat"><b>📍 Vị trí &amp; Quy mô</b><br/><b class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}% khách</b> · Phường <b>×${String(wMult).replace(".", ",")}</b><br/><small class="muted"><b>${totalTrays} khay</b> · <b>${seatSlots}/8 khu ngồi</b> (40 m² là chạm trần ghế; 75 m² chạm trần 24 khay gốc).</small></div>
+        <div class="fp-stat"><b>📍 Vị trí &amp; Quy mô</b><br/><b class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}% khách</b> · Phường <b>×${String(wMult).replace(".", ",")}</b><br/><small class="muted"><b>${totalTrays} khay</b> · <b>${seatSlots}/8 khu ngồi</b> (40 m² là đủ tối đa chỗ ngồi; 75 m² đủ tối đa 24 khay có sẵn).</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(glNetLo, glNetHi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(setup, setup, glNetLo, glNetHi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), tiền điện tủ kem (~${fmtMoney(powerDay * 30)}) &amp; nhân viên (~${fmtMoney(glWage)}) · Mức thấp = mùa lạnh/mới mở, mức cao = mùa nóng + Sundae/topping + NV Khéo tay · Mua đứt đất: <b>${fmtRange(roundTo(glOwnLo, 5e5), roundTo(glOwnHi, 5e5))}/tháng</b>.</small></div>`;
     }
     function setGlFilter(mode, btn) {
@@ -9551,7 +10351,7 @@
       { m: "15 – 24 m²", cases: 1, cakes: 8, benches: 1, store: "300 – 360 gói", note: "Chỉ dùng khi vốn cực mỏng; 1 tủ 8 bánh rất nhanh hết hàng." },
       { m: "25 – 44 m²", cases: 2, cakes: 16, benches: 2, store: "375 – 660 gói", note: "Mốc khởi đầu ổn, đủ bày các mẫu bán chạy." },
       { m: "45 – 69 m²", cases: 3, cakes: 24, benches: 3, store: "675 – 1.035 gói", note: "Rất tốt nếu thuê mặt phố TP lớn giá thuê cao." },
-      { m: "70 m² (Trần!)", cases: 4, cakes: 32, benches: 4, store: "1.050 gói", note: "⭐ Lãi nhất: chạm trần tối đa 4 tủ + 4 bàn làm bánh! Thuê quá 70 m² chỉ phí tiền nhà." }
+      { m: "70 m² (Tối đa!)", cases: 4, cakes: 32, benches: 4, store: "1.050 gói", note: "⭐ Lãi nhất: đủ tối đa 4 tủ + 4 bàn làm bánh! Thuê quá 70 m² chỉ phí tiền nhà." }
     ];
     function cakeCasesForArea(a) { return a < 25 ? 1 : a < 45 ? 2 : a < 70 ? 3 : 4; }
     function renderCakeCost(clampEl) {
@@ -9595,7 +10395,7 @@
       }
       const curEst = cakeNetEst(area);
       const reason = bestCake === 70
-        ? "Chạm trần tối đa 4 tủ trưng bày (32 bánh) + 4 bàn làm bánh cho lợi nhuận ròng cao nhất! (Thuê quá 70 m² không thêm tủ hay bàn, chỉ tốn thêm tiền nhà.)"
+        ? "Đủ tối đa 4 tủ trưng bày (32 bánh) + 4 bàn làm bánh cho lợi nhuận ròng cao nhất! (Thuê quá 70 m² không thêm tủ hay bàn, chỉ tốn thêm tiền nhà.)"
         : bestCake === 45
           ? "Tiền thuê mặt bằng vị trí này khá cao — chọn đúng 45 m² (3 tủ · 24 bánh) để lãi ròng cao hơn 70 m² mà nhẹ vốn dựng tiệm!"
           : "Giá thuê khu vực này đang rất đắt — chọn 25 m² (2 tủ · 16 bánh) để an toàn dòng tiền.";
@@ -9610,7 +10410,7 @@
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
         <div class="fp-stat"><b>🛠️ Dựng tiệm + ${cases} tủ bánh</b><br/><b>${fmtMoney(totalSetup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Dựng ${fmtMoney(fitOut)} + ${cases} tủ ${caseType === "dong" ? "khung đồng" : "khung nhôm"} (${fmtMoney(casesCost)}) · Điện ~${fmtMoney(curEst.pow)}/tháng.</small></div>
-        <div class="fp-stat"><b>🎂 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${cases}/4 tủ (${maxCakes} bánh) · ${cases} bàn làm</b><br/><small class="muted">Kho chứa tối đa <b>${packCap.toLocaleString("vi-VN")} gói</b> nguyên liệu (70 m² chạm trần tủ &amp; bàn).</small></div>
+        <div class="fp-stat"><b>🎂 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${cases}/4 tủ (${maxCakes} bánh) · ${cases} bàn làm</b><br/><small class="muted">Kho chứa tối đa <b>${packCap.toLocaleString("vi-VN")} gói</b> nguyên liệu (70 m² đủ tối đa tủ &amp; bàn).</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(curEst.lo, curEst.hi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(totalSetup, totalSetup, curEst.lo, curEst.hi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), điện tủ bánh &amp; lương thợ (~${fmtMoney(curEst.wage)}) · Mua đứt đất: <b>${fmtRange(roundTo(curEst.ownLo, 5e5), roundTo(curEst.ownHi, 5e5))}/tháng</b> · Chưa tính đơn Công ty (+30% giá) &amp; bánh sinh nhật cấp cho Khách sạn.</small></div>`;
     }
     function renderCakeScale() {
@@ -9682,7 +10482,7 @@
       }
       const curEst = traNetEst(area);
       const reason = bestTra === 40
-        ? "Chạm trần tối đa 8 bộ bàn ghế cho khách ngồi quán (cứ 5 m² thêm 1 bộ) — doanh thu vượt trội! (Thuê quá 40 m² không thêm chỗ ngồi mà tốn tiền nhà.)"
+        ? "Đủ tối đa 8 bộ bàn ghế cho khách ngồi quán (cứ 5 m² thêm 1 bộ) — doanh thu vượt trội! (Thuê quá 40 m² không thêm chỗ ngồi mà tốn tiền nhà.)"
         : `Giá thuê vị trí này khá cao — chọn đúng ${bestTra} m² (${Math.floor(bestTra / 5)} bộ bàn) giúp giữ lãi ròng tốt hơn thuê rộng!`;
       const pill = $("traCostPill");
       if (pill) {
@@ -9695,7 +10495,7 @@
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
         <div class="fp-stat"><b>🛠️ Dựng tiệm + Thiết bị</b><br/><b>${fmtMoney(totalSetup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Dựng ${fmtMoney(fitOut)}${sealerCost ? " + Máy dập tự động 6,5tr" : " (dập nắp tay)"} · Điện ~${fmtMoney(curEst.pow)}/tháng.</small></div>
-        <div class="fp-stat"><b>🧋 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${seats}/8 bộ bàn ghế</b><br/><small class="muted">5 m²/bộ bàn, chạm trần ở <b>40 m²</b> · Quán ≥ 4,5★ nổ đơn lớp/công ty cực đậm!</small></div>
+        <div class="fp-stat"><b>🧋 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${seats}/8 bộ bàn ghế</b><br/><small class="muted">5 m²/bộ bàn, tối đa 8 bộ ở <b>40 m²</b> · Quán ≥ 4,5★ mở đơn lớp/công ty cực lớn!</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(curEst.lo, curEst.hi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(totalSetup, totalSetup, curEst.lo, curEst.hi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), điện nước &amp; lương nhân viên (~${fmtMoney(curEst.wage)}) · Mua đứt đất: <b>${fmtRange(roundTo(curEst.ownLo, 5e5), roundTo(curEst.ownHi, 5e5))}/tháng</b> · Chủ tự pha lên 4,5★ mở đơn nhóm sẽ lãi cao hơn nữa.</small></div>`;
     }
     function setTraFilter(f, btn) {
@@ -9729,10 +10529,10 @@
     const TAILOR_OPEN_BY_TABLES = [14, 25, 28, 30];
     const TAILOR_GEAR_LIST = [
       { n: "Máy may công nghiệp (Bàn 1)", pri: "⭐ Sắm đầu tiên", cls: "ok", cost: "Đặt Bàn 1 trước", eff: "Chủ tiệm & thợ 1 dùng chung: may nhanh hơn 35%, giảm 35% lỗi trượt vải!" },
-      { n: "Máy vắt sổ", pri: "⭐ Rất nên mua", cls: "ok", cost: "0đ điện thêm", eff: "Cộng thẳng +2% chất lượng cho mọi đơn may — kéo điểm thử đồ vượt mốc 97đ ăn tip." },
+      { n: "Máy vắt sổ", pri: "⭐ Rất nên mua", cls: "ok", cost: "0đ điện thêm", eff: "Cộng thẳng +2% chất lượng cho mọi đơn may — kéo điểm thử đồ vượt mốc 97đ để nhận tiền tip." },
       { n: "Bàn ủi hơi nước", pri: "⭐ Rất nên mua", cls: "ok", cost: "Điện +15k/ngày", eff: "Cộng thẳng +2% chất lượng cho mọi đơn may." },
       { n: "Gương đứng lớn", pri: "⭐ Nên mua", cls: "ok", cost: "2,6tr · 0đ điện", eff: "Cộng thẳng +1% chất lượng (gộp đủ bộ 3 đồ = +5% chất lượng!)." },
-      { n: "Bàn may phụ (tối đa 4 bàn ở 36 m²)", pri: "📈 Mở rộng đơn", cls: "blue", cost: "1,8tr/bàn · 12k điện/ngày", eff: "Tăng trần đơn nhận cùng lúc: 1 bàn (14 đơn) → 2 bàn (25) → 3 bàn (28) → 4 bàn (30 đơn)." },
+      { n: "Bàn may phụ (tối đa 4 bàn ở 36 m²)", pri: "📈 Mở rộng đơn", cls: "blue", cost: "1,8tr/bàn · 12k điện/ngày", eff: "Tăng số đơn nhận cùng lúc: 1 bàn (14 đơn) → 2 bàn (25) → 3 bàn (28) → 4 bàn (30 đơn)." },
       { n: "6 chất liệu vải (điểm ẩn sẵn)", pri: "🧵 Chọn vải", cls: "gold", cost: "Nhập Quảng Châu rẻ hơn", eff: "Gấm (+2đ) · Satin / Nhung / Tơ tằm (+1đ) · Voan (0đ) · Vải Hàn (-1đ)." }
     ];
     function renderTailorCost(clampEl) {
@@ -9780,8 +10580,8 @@
       const curEst = tlNetEst(area);
       const reason = bestTl === 36
         ? (inHem
-          ? "Đang chọn Trong hẻm (rẻ 30% thuê mà 0% phạt khách!) — chọn đúng 36 m² để mở kịch trần 4 bàn may (nhận tối đa 30 đơn cùng lúc)!"
-          : "Chạm trần tối đa 4 bàn may (30 đơn cùng lúc) ở đúng 36 m²! Bấm chọn thêm Trong hẻm để tiết kiệm 30% tiền thuê mà không hề giảm khách!")
+          ? "Đang chọn Trong hẻm (rẻ 30% thuê mà 0% phạt khách!) — chọn đúng 36 m² để mở đủ tối đa 4 bàn may (nhận tối đa 30 đơn cùng lúc)!"
+          : "Đủ tối đa 4 bàn may (30 đơn cùng lúc) ở đúng 36 m²! Bấm chọn thêm Trong hẻm để tiết kiệm 30% tiền thuê mà không hề giảm khách!")
         : `Giá thuê vị trí này đang khá cao — chọn đúng ${bestTl} m² (${Math.floor(bestTl / 9)} bàn · ${TAILOR_OPEN_BY_TABLES[Math.floor(bestTl / 9) - 1]} đơn), hoặc bấm thêm Trong hẻm để lên 36 m² lời hơn!`;
       const pill = $("tlCostPill");
       if (pill) {
@@ -9794,7 +10594,7 @@
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
         <div class="fp-stat"><b>🛠️ Dựng tiệm + Bàn &amp; Thiết bị</b><br/><b>${fmtMoney(totalSetup)}</b> <small class="muted">(${days} ngày)</small><br/><small class="muted">Dựng ${fmtMoney(fitOut)} + ${extraTables} bàn phụ (${fmtMoney(extraTables * 1800000)})${gearMode === "full" ? " + Bộ +5% chất lượng" : ""} · Điện ${kPrice(powerDay)}/ngày.</small></div>
-        <div class="fp-stat"><b>🧵 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${tables}/4 bàn · Tối đa ${maxOrders} đơn</b><br/><small class="muted">Kệ chứa <b>${fabricShelf}m vải</b> · Đủ phòng thử đồ (≥10 m²) · Chạm trần bàn ở 36 m².</small></div>
+        <div class="fp-stat"><b>🧵 Quy mô &amp; Vị trí (<span class="${fitCls}">${fitPct >= 0 ? "+" : ""}${fitPct}%</span>)</b><br/><b>${tables}/4 bàn · Tối đa ${maxOrders} đơn</b><br/><small class="muted">Kệ chứa <b>${fabricShelf}m vải</b> · Đủ phòng thử đồ (≥10 m²) · Đủ tối đa 4 bàn ở 36 m².</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(curEst.lo, curEst.hi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(totalSetup, totalSetup, curEst.lo, curEst.hi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), tiền điện (${fmtMoney(curEst.pow)}) &amp; lương thợ (~${fmtMoney(curEst.wage)}) · Mua đứt đất: <b>${fmtRange(roundTo(curEst.ownLo, 5e5), roundTo(curEst.ownHi, 5e5))}/tháng</b> · Chưa tính thưởng Tip +10%, Đơn gấp +30% &amp; Đồng phục Công ty.</small></div>`;
     }
     function renderTailorGear() {
@@ -9825,7 +10625,7 @@
     const XOI_SIDES = [
       { n: "Hành phi", cost: "40k/kg", time: "12 phút", exp: "5 ngày", tip: "Nhanh, rẻ, giữ được lâu nhất (5 ngày) — luôn tự phi!" },
       { n: "Gà xé", cost: "70k/kg", time: "20 phút", exp: "2 ngày", tip: "Bán rất chạy với xôi xéo & xôi trắng." },
-      { n: "Xíu mại", cost: "90k/kg", time: "27 phút", exp: "2 ngày", tip: "Đẩy điểm chất lượng hộp xôi lên vượt trần đồ mua sẵn." },
+      { n: "Xíu mại", cost: "90k/kg", time: "27 phút", exp: "2 ngày", tip: "Giúp tăng chất lượng hộp xôi lên 5★ (ngon hơn đồ mua sẵn)." },
       { n: "Xá xíu", cost: "125k/kg", time: "30 phút", exp: "3 ngày", tip: "⚠️ Nhớ vào menu BẬT Xá xíu nếu đang dùng Xe xôi rẻ (mặc định bị tắt!)." },
       { n: "Đỗ đánh", cost: "45k/kg", time: "37 phút", exp: "2 ngày", tip: "Vốn rất rẻ, tăng mạnh ngày Rằm & Mùng 1." },
       { n: "Pate tự làm", cost: "130k/kg", time: "40 phút", exp: "2 ngày", tip: "Cần mua Máy xay + Nhiệt kế trước · Nhớ BẬT Pate trên Xe xôi rẻ!" },
@@ -9855,9 +10655,9 @@
       const bestXoi = (inHem || city >= 2) ? 56 : 35;
       const reason = bestXoi === 56
         ? (inHem
-          ? "Đang chọn Trong hẻm (rẻ 30% thuê mà 0% phạt khách!) — chọn đúng 56 m² để mở Bậc đơn cao nhất 4/4 (từ 55 m²) + 7/8 bàn! (Quá 64 m² phí tiền nhà.)"
-          : "Giá thuê khu vực này mềm — chọn đúng 56 m² để mở Bậc đơn cao nhất 4/4 (từ 55 m²) + 7/8 bàn! (Kịch trần 8 bàn ở 64 m².)")
-        : "Thuê mặt phố TP lớn giá cao — chọn đúng 35 m² (Bậc đơn 3/4 + 4 bàn) cho nhẹ tiền thuê; nếu muốn lên 56 m² (Bậc 4) hãy bấm chọn thêm Trong hẻm (rẻ 30% thuê, 0% trừ khách)!";
+          ? "Đang chọn Trong hẻm (rẻ 30% thuê mà 0% phạt khách!) — chọn đúng 56 m² để mở mức đơn đặt lớn nhất 4/4 (từ 55 m² trở lên được nhận đơn nhiều phần nhất) + 7/8 bàn! (Quá 64 m² phí tiền nhà.)"
+          : "Giá thuê khu vực này mềm — chọn đúng 56 m² để mở mức đơn đặt lớn nhất 4/4 (từ 55 m²) + 7/8 bàn! (Tối đa 8 bàn ở 64 m².)")
+        : "Thuê mặt phố TP lớn giá cao — chọn đúng 35 m² (mức đơn đặt 3/4 + 4 bàn) cho nhẹ tiền thuê; nếu muốn lên 56 m² (mức đơn đặt lớn nhất 4/4) hãy bấm chọn thêm Trong hẻm (rẻ 30% thuê, 0% trừ khách)!";
       const pill = $("xoiCostPill");
       if (pill) {
         pill.className = `pill ${area > 64 ? "bad" : area === bestXoi ? "ok" : "gold"}`;
@@ -9877,17 +10677,10 @@
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small class="muted">Mua đứt tiệm thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)}.</small></div>
         <div class="fp-stat"><b>🛠️ Dựng tiệm + Xe + Nồi xôi</b><br/><b>${fmtMoney(totalSetup)}</b> <small class="muted">(${days} ngày · rẻ nhất game!)</small><br/><small class="muted">Dựng ${fmtMoney(fitOut)} + ${cartKey === "xin" ? "Xe xịn 12tr" : "Xe rẻ 3tr"} + ${potObj.n.replace("⭐ ", "")} (${fmtMoney(potObj.price)}).</small></div>
-        <div class="fp-stat"><b>🍚 Quy mô &amp; Vị trí (+${fitPct}%)</b><br/><b>${tables}/8 bàn · Bậc đơn ${dealTier}/4</b><br/><small class="muted">8 m²/bàn (max 64 m²) · Bậc đơn mở ở 20 / 35 / 55 m² · Hẻm 0% trừ khách.</small></div>
+        <div class="fp-stat"><b>🍚 Quy mô &amp; Vị trí (+${fitPct}%)</b><br/><b>${tables}/8 bàn · Mức đơn đặt ${dealTier}/4</b><br/><small class="muted">8 m²/bàn (tối đa 64 m²) · Cỡ đơn đặt lớn mở ở 20 / 35 / 55 m² · Hẻm 0% trừ khách.</small></div>
         <div class="fp-stat" style="grid-column:1/-1;background:#fffaf1;border-color:#e5cda5"><b>📈 Tiền lời dự kiến (khi thuê):</b> ${fmtProfitRange(netLo, netHi)} · <small class="muted">Thu hồi vốn dựng tiệm ${fmtPayback(totalSetup, totalSetup, netLo, netHi)}</small><br/><small class="muted">Đã trừ tiền thuê 30 ngày (${fmtRange(r.m30Min, r.m30Max)}), ga/điện &amp; nhân viên theo giờ (~${fmtMoney(wage)}, nhớ bật "Hết xôi tự đóng quán") · Mua đứt đất: <b>${fmtRange(roundTo(ownLo, 5e5), roundTo(ownHi, 5e5))}/tháng</b> · Chưa tính đơn Công ty (+30% giá) &amp; ngày Rằm/Mùng 1.</small></div>`;
     }
     function renderXoiTables() {
-      $("xoiPotBody").innerHTML = XOI_POTS.map(p => `<tr style="${p.id === "inox6" ? "background:#f2fbf5" : ""}">
-        <td><b>${p.n}</b></td>
-        <td class="num" data-lbl="Số ngăn"><div><b>${p.slots} ngăn</b></div></td>
-        <td class="num" data-lbl="Sức chứa / ngăn"><div><b>${p.kg}</b></div></td>
-        <td class="num" data-lbl="Giá mua"><div><b>${fmtMoney(p.price)}</b></div></td>
-        <td data-lbl="Đánh giá"><div>${p.note}</div></td>
-      </tr>`).join("");
       $("xoiSideBody").innerHTML = XOI_SIDES.map(s => `<tr>
         <td><b>${s.n}</b></td>
         <td class="num" data-lbl="Vốn / kg"><div><b>${s.cost}</b></div></td>
@@ -9897,8 +10690,512 @@
       </tr>`).join("");
     }
 
+
     // =========================================================================
-    // INIT (Fast startup: only active Tab 1 renders immediately; others lazy-init)
+    // LAZY-RENDERED NEWBIE A-Z GUIDES (0 DOM nodes until user clicks!)
+    // =========================================================================
+    const NEWBIE_AZ = {
+      start: {
+        intro: "<b>Lần đầu chơi Cơ Ngơi của Dì Út?</b> Cứ đi theo đúng 5 bước dưới đây — dễ hiểu, không sợ hết tiền vốn hay phá sản!",
+        steps: [
+          ["1️⃣ Hiểu nhịp 1 ngày trong game", [
+            "<b>Buổi sáng (bản đồ Ngày mới đi đâu):</b> Chạm ghim tiệm để ra bán, hoặc đi vay vốn, tìm mặt bằng, mua đồ.",
+            "<b>Giờ bán hàng:</b> Phục vụ khách và giữ điểm sao cao (trên 3★ khách ghé đông hơn hẳn).",
+            "<b>Hết giờ → Chốt sổ → Buổi tối:</b> Tiền bán chảy về két.",
+            "<b>Buổi tối:</b> Nhập nguyên liệu, chỉnh thực đơn, nấu đồ cho sáng mai rồi bấm <b>Đi ngủ</b> qua ngày mới."
+          ]],
+          ["2️⃣ Chọn nghề khởi nghiệp khi tạo ván mới (Dì Út tặng sẵn 2tr vốn)", [
+            "<b>🍚 Xe Xôi / 💐 Sạp Hoa / 🥤 Xe Nước / 🍛 Xe Cơm Tấm:</b> Dì để sẵn xe/sạp cùng một ít hàng bán Ngày 1.",
+            "<b>Thưởng tân thủ:</b> <b>Ngày 1 khách đông +40%</b>, <b>Ngày 2 đông +15%</b> — nhớ ra bán sớm kẻo uổng!",
+            "<b>🧋 Tiệm Trà Sữa nho nhỏ:</b> Dì giao luôn tiệm <b>72 m² miễn phí thuê, khỏi dựng</b> — vào là bán liền!"
+          ]],
+          ["3️⃣ Thiếu vốn lúc đầu? 2 nguồn vay siêu hời cho tân thủ", [
+            "<b>Mượn tiền Dì Út (0% lãi, không hạn trả):</b> Mở <b>app Điện thoại</b> → gọi <b>Dì Út</b> → chọn <b>Mượn tiền</b>.",
+            "Dì cho từ <b>1 – 10 triệu</b> (chẵn triệu), cả ván mượn được <b>3 lần</b>; dư tiền gọi lại chọn <b>Trả nợ</b>.",
+            "<b>Vay vốn tạo việc làm:</b> Sáng lên ghim <b>Hành chính công → Quầy 3</b> vay <b>10 hoặc 20 triệu</b>.",
+            "Lãi chỉ <b>3,96%/năm</b>, <b>không cần thế chấp</b> — tiệm mới mở vẫn vay được ngay!"
+          ]],
+          ["4️⃣ Thứ tự mở rộng làm giàu (không bị kẹt tiền)", [
+            "<b>Dưới 50tr:</b> Tập trung làm nghề đầu + học cô Diệp cắm <b>Hoa Lụa 5★</b> (lãi 1,5–2,5tr/bình), hoặc mở <b>Tiệm Xôi 56 m² Trong hẻm</b>.",
+            "<b>80 – 250tr:</b> Mở thêm <b>Tiệm Cơm / Tiệm May (Trong hẻm)</b>, <b>Tiệm Trà Sữa 40 m²</b>, <b>Tiệm Bánh Kem 70 m²</b> hoặc <b>Tiệm Lan 90 m²</b>.",
+            "<b>300tr → nhiều tỷ:</b> Lập <b>Công ty</b> cho 6 nghề có đơn doanh nghiệp (+30% giá), mở <b>Tiệm Áo Cưới 54 m²</b> → <b>Siêu Thị 175–500 m²</b> → xây <b>Khách Sạn 74 m²</b>."
+          ]],
+          ["⚠️ 5 Luật sinh tồn ĐỪNG QUÊN", [
+            "<b>Không bỏ tiệm quá 12 ngày/tháng:</b> Vắng >12 ngày hụt 30% lãi; vắng >18 ngày hụt <b>70–90% lãi</b> và nhân viên dễ xin nghỉ <i>(đi tỉnh khác / Đà Lạt về muộn hoặc vắng quá nửa ngày cũng tính 1 ngày vắng chủ; tối đa 3 chuyến đường xa / 7 ngày)</i>.",
+            "<b>Thưởng Tết (23 Chạp – Giao thừa):</b> Quên thưởng là ra Tết nhân viên bỏ việc hàng loạt.",
+            "<b>Thuế:</b> Lỡ khai thiếu thì bấm <b>Khai bổ sung</b> trước khi bị kiểm tra để khỏi bị phạt.",
+            "<b>Lên Công ty:</b> Két cá nhân tách riêng tài khoản công ty — vào <b>app Công ty → Sổ sách → Đặt lương</b> để có tiền về két tiêu!",
+            "<b>Mua đứt tiệm thuê:</b> Thuê đủ <b>180 ngày</b> gọi chủ nhà hỏi mua đứt (80–90% giá đất), từ đó khỏi trả tiền thuê."
+          ], true]
+        ]
+      },
+      xoi: {
+        intro: "<b>Tiệm Xôi</b> có vốn dựng rẻ nhất game (từ 1,5tr) và <b>Trong hẻm 0% trừ khách</b> — cực hợp để khởi nghiệp từ Ngày 1!",
+        steps: [
+          ["1️⃣ Ngày 1 – Ngày 2: Ra xe bán sớm & Gói đúng 3 món hay nhầm", [
+            "Sáng chạm ghim <b>Xe xôi → Ra xe bán</b> trước <b>6h30</b> (đông nhất 6h30–8h00).",
+            "<b>Xôi mặn</b> = Xôi trắng + Lạp xưởng + Chả lụa + <b>2 trứng cút</b>.",
+            "<b>Xôi xéo</b> = Xôi nghệ + Đỗ xéo + Hành phi.",
+            "<b>Xôi gà</b> = Xôi nghệ + Gà xé + Hành phi.",
+            "<b>Đồ rắc:</b> Xôi ngọt rắc đường / muối vừng · Xôi mặn rưới mỡ hành / rắc lạc.",
+            "<b>Giữ sao:</b> Thấy khách sắp hết kiên nhẫn, chạm khách chọn <b>\"Chờ chút ạ\"</b> (1 lần/khách) kẻo bị 1★!"
+          ]],
+          ["2️⃣ Tối Ngày 1: Bật Pate & Xá xíu + Nhập nguyên liệu chuẩn 5★", [
+            "Vào <b>Thực đơn</b> tắt 1–2 món yếu rồi <b>BẬT ngay Pate &amp; Xá xíu</b> (trên xe rẻ 10 ô 2 món này bị tắt sẵn!).",
+            "<b>Xôi nấu sẵn:</b> Tối đa chỉ đạt 4★ và thừa cuối buổi phải bỏ.",
+            "<b>Gạo nếp sống:</b> 1 kg gạo đồ (hấp) ra <b>1,8 kg xôi</b>, để được 30 ngày (lời gần gấp đôi!).",
+            "<b>Muốn lên 5★:</b> Phải nhập <b>Nếp cái hoa vàng</b> (nếp thường nấu khéo mấy cũng chỉ đạt tối đa 4★).",
+            "<b>⚠️ Dừa nạo chỉ giữ được đúng 1 ngày</b> — đừng mua nhiều kẻo sáng mai bỏ đi!",
+            "<b>Bao bì:</b> Mua ở nút <b>Phụ kiện</b> (lá chuối miễn phí; hộp Kraft +3% hút khách)."
+          ]],
+          ["3️⃣ Cách tự đồ xôi (hấp xôi) 5★ ở Bếp đồ xôi (22h – 4h sáng)", [
+            "<i>Chú thích từ trong game: \"Đồ xôi\" = hấp/nấu xôi bằng hơi nước · \"Chõ\" = nồi hấp xôi · \"Vung\" = nắp nồi · \"Khê\" = cháy khét.</i>",
+            "<b>Bước 1:</b> Buổi tối mở <b>Bếp đồ xôi</b> → chạm hộp gạo để bắc nồi nước → vặn <b>lửa To</b>.",
+            "<b>Bước 2:</b> Đợi <b>thanh Hơi qua vạch</b> (nước sôi) mới bấm <b>Rải gạo</b> <i>(rải sớm là nhão đáy!)</i> → vuốt đều → <b>chọc 4–5 lỗ</b> (cho hơi thoát lên chín đều) → bấm <b>Bọc khăn vung</b> → <b>Đậy vung</b> (đậy nắp).",
+            "<b>Bước 3 (Đồ lần 1 — hấp lần 1):</b> Giữ <b>lửa To</b>; thấy thanh Nước chuyển đỏ thì bấm <b>Châm nước</b> ngay kẻo khê (cháy khét).",
+            "<b>Bước 4 (Trộn nêm):</b> Thanh Chín vào vùng xanh → bấm <b>Đổ ra trộn</b> → rưới nêm vừa vùng xanh → xới (đảo) nhẹ tay → cho lại vào chõ (nồi hấp), chọc lỗ, đậy vung.",
+            "<b>Bước 5 (Đồ lần 2 — hấp lần 2):</b> Lửa To tới khi thanh Chín đầy → hạ lửa Nhỏ hoặc bấm <b>Nhấc chõ</b> (lấy xôi ra). <i>(Lúc thao tác tay thì đồng hồ bếp tạm dừng nên cứ làm từ từ!)</i>"
+          ]],
+          ["4️⃣ Thứ tự nâng cấp & Mở tiệm cố định", [
+            "<b>Đổi nồi đầu tiên:</b> Mua <b>⭐ Nồi Inox 6 ngăn (4tr · 3,6 kg/ngăn)</b> ở <i>Phụ kiện → Nồi</i> (đừng mua Inox 8 ngăn vì mỗi ngăn chỉ còn 2,4 kg!).",
+            "<b>Mua chõ to (nồi hấp to):</b> Vào <i>Bếp đồ xôi</i> mua <b>Cặp chõ nhôm to 5 kg (1,5tr)</b> khi cần đồ (hấp) nhiều xôi hơn.",
+            "<b>Tự làm đồ mặn:</b> Làm Hành phi (để 5 ngày), Gà xé, Xá xíu, Pate (Pate cần Máy xay 1,5tr + Nhiệt kế 300k; dùng nguyên liệu loại ngon để chạm 100đ).",
+            "<b>Mở tiệm cố định:</b> Thuê <b>Trong hẻm 56 m²</b> (mức lãi nhiều 35–64 m² · Gần chợ/trường) để mở mức đơn đặt lớn nhất 4/4 (từ 55 m²).",
+            "Dư vốn lên <b>Xe xôi xịn (12tr)</b> và đưa tiệm vào <b>Công ty (+30% giá)</b>."
+          ]],
+          ["⚠️ 3 Lỗi người mới hay mắc nhất ở Tiệm Xôi", [
+            "Thuê người bán phụ mà quên bật <b>\"Hết xôi tự đóng quán\"</b> → hết hàng vẫn tốn lương giờ oan (nhân viên không tự đồ (hấp) xôi hộ!).",
+            "Quên đồ (hấp) nhiều <b>Xôi gấc &amp; Xôi đỗ xanh</b> trước <b>Ngày Rằm / Mùng 1</b>.",
+            "Để dòng đỏ <i>\"Sáng mai chưa có xôi\"</i> rồi bấm Đi ngủ → sáng ra không có hàng bán."
+          ], true]
+        ]
+      },
+      flower: {
+        intro: "<b>Tiệm Hoa Tươi</b> vốn nhẹ, dễ làm quen nhịp game và là cánh cửa để học cắm <b>Hoa Lụa 5★</b> kiếm 1,5–2,5tr/bình!",
+        steps: [
+          ["1️⃣ Buổi sáng: Đi Chợ hoa & Tránh hoa kỵ", [
+            "Sáng đi <b>Chợ hoa</b> mua vừa đủ bán 1–2 ngày để đỡ héo.",
+            "Nhớ tra mục <b>Dịp khách đặt</b> trên web để <b>tránh dính hoa kỵ 1★</b>!",
+            "Lúc gói nếu thấy cành héo, <b>nhấn giữ ô xô hoa</b> trên bàn gói để bỏ bớt cành héo."
+          ]],
+          ["2️⃣ Buổi tối: Mua đồ nghề & Thuê tiệm chuẩn 15 m²", [
+            "Vào <b>Bên trong tiệm → chạm kệ giấy</b> để mua dần đồ nghề gói cốc, giỏ, lẵng, kệ (bán giá cao hơn hẳn bó giấy).",
+            "Đủ vốn thuê tiệm chọn đúng <b>15 m²</b> (mức lãi nhiều 15–30 m²).",
+            "Ưu tiên vị trí <b>Gần bệnh viện (+30%)</b> hoặc <b>Gần chợ (+25%)</b>."
+          ]],
+          ["3️⃣ Lắp Phòng lạnh & Học Hoa Lụa 5★", [
+            "Lắp ngay <b>Phòng lạnh</b> (xong trong ngày) giúp hoa tươi lâu <b>gấp đôi số ngày</b>.",
+            "Gặp <b>cô Diệp</b> học cắm <b>Hoa Lụa</b> rồi dùng <b>Tab 1 (Build Hoa Lụa 5★)</b> trên web để cắm bình lãi 1,5–2,5tr!"
+          ]],
+          ["⚠️ Lưu ý quan trọng (Đơn cưới & Lễ Tết)", [
+            "Đang giữ <b>hợp đồng hoa cưới</b> thì đừng đóng tiệm hoa cuối cùng (bị đền cọc + tụt 1★).",
+            "Muốn đổi chỗ hãy mở sẵn tiệm hoa mới trước để sáng mai hợp đồng tự chuyển sang miễn phí.",
+            "Mua trữ hoa sớm trước <b>Valentine, 8/3, 20/10, 20/11, Rằm/Mùng 1 &amp; Tết</b> vì giá bán tăng mạnh."
+          ], true]
+        ]
+      },
+      drink: {
+        intro: "<b>Tiệm Nước (Xe nước → Quán nước)</b> vốn thấp, bán theo thời tiết cực rõ — cứ đúng chỗ đỗ & đúng món nóng/lạnh là rất dễ kiếm lời!",
+        steps: [
+          ["1️⃣ Giai đoạn Xe nước: Chọn đúng chỗ đỗ theo ngày", [
+            "<b>Thứ 2 – Thứ 6:</b> Đỗ <b>Khu dân cư</b> (đông đều, phí rẻ 50k, <b>không sợ Công an phạt 150k</b>).",
+            "<b>Cuối tuần:</b> Đẩy ra <b>Phố đi bộ</b> (khách ×1,3; chú ý khung 8h–18h dễ bị phạt).",
+            "<b>Trời bão:</b> Xe ngoài trời = <b>0 khách</b> → nghỉ ở nhà để đỡ mất oan tiền chỗ đỗ!"
+          ]],
+          ["2️⃣ Buổi tối: Thực đơn, Tủ kính & Bếp sáng", [
+            "<b>Nắng nóng:</b> Đẩy mạnh ép dưa hấu, nước sấu, trà chanh.",
+            "<b>Trời lạnh:</b> Đẩy mạnh <b>trà gừng (×2,5)</b> và <b>cà phê trứng (×1,8)</b>.",
+            "Vào <b>Bày tủ kính</b> cho món bán chạy <b>2 ô</b> để nhập được gấp đôi hàng.",
+            "Vào <b>Bếp sáng</b> nấu 3 món không mua sẵn được: <b>Trà đá, Kem trứng, Nếp cẩm</b>."
+          ]],
+          ["3️⃣ Mua máy & Lên Quán nước cố định", [
+            "Sắm ngay <b>Máy ép chậm (2,8tr)</b> (ép đủ 100% nước, ít bọt tăng sao).",
+            "Mua <b>Bảng hiệu gỗ (500k)</b>: tăng +4% khách mà <b>0đ tiền điện</b>!",
+            "Lên Quán nước chọn <b>20 – 35 m²</b> (đẹp nhất <b>25 m²</b> mặt phố, hoặc <b>15 m²</b> trong hẻm) ở <b>Gần trường / Phố đi bộ / Khu trọ</b>."
+          ]],
+          ["⚠️ Mẹo ít người biết", [
+            "Sau này có <b>Khách sạn</b>, đẩy Xe nước đậu ngay trước cửa Khách sạn để bán cho cả khách đi đường lẫn khách thuê phòng!",
+            "<b>Máy lạnh (9tr)</b> ngốn <b>30k điện/ngày</b> — quán nhỏ mới mở cứ dùng <b>Quạt cây / Quạt trần</b> (2–3k điện/ngày) cho tiết kiệm!"
+          ], true]
+        ]
+      },
+      com: {
+        intro: "<b>Tiệm Cơm Tấm</b> bán mạnh trưa & tối, <b>Trong hẻm 0% trừ khách</b> và tự ướp sườn ở Bếp tối vừa rẻ hơn 30% vừa dễ đạt 5★!",
+        steps: [
+          ["1️⃣ Ngày 1 – Ngày 2: Bán khung giờ vàng & Bật Cơm xá xíu", [
+            "Sáng bấm <b>Ra xe bán</b> (6h–21h, đông nhất <b>giờ cơm trưa &amp; tối</b>, đầu chiều vắng).",
+            "Tối đầu vào <b>Thực đơn</b> bật thêm <b>Cơm xá xíu / Sườn xá xíu</b> (mặc định bị tắt!) rồi nhập xá xíu ở Nhập nguyên liệu."
+          ]],
+          ["2️⃣ Nâng Nồi cơm đại & Tự làm ở Bếp tối (22h – 4h sáng)", [
+            "Mua ngay <b>Nồi cơm điện đại (3tr)</b> ở <i>Bếp tối</i>: nấu 12 kg, tự cộng <b>+5đ cơm</b> và giảm <b>40% lỗi nhân viên</b>.",
+            "<b>Đừng mua sườn ướp sẵn (chất lượng tối đa chỉ 78%):</b> Vào <b>Bếp tối</b> tự ướp <b>sườn tươi</b> (dần thịt — đập mềm đúng <b>3–5 nhát</b>, gõ 8 nhát là nát thịt!).",
+            "Tự <b>hấp chả trứng, làm bì, pha nước mắm</b> (nước mắm chỉ 20k ra 40 chén, kéo điểm cả đĩa cơm)."
+          ]],
+          ["3️⃣ Nướng sườn & Canh khách chuẩn gu", [
+            "<b>Giữa vỉ nướng nóng gấp 1,6 lần mép vỉ:</b> Sườn chín kéo ngay ra góc ủ ấm.",
+            "<b>Đừng quạt than vượt 82%:</b> Quá mức này lửa bùng mạnh rất dễ cháy khét!",
+            "<b>Nhớ gu khách:</b> Xe ôm / Tập gym / Giao hàng thích <b>sườn xém</b>.",
+            "Ông cụ / Bà Tư thích <b>sườn mềm + trứng lòng đào + hay dặn không hành</b>."
+          ]],
+          ["4️⃣ Mở Tiệm Cơm cố định & Lên Công ty", [
+            "Thuê <b>Trong hẻm 56 m²</b> (mức lãi nhiều 40–64 m² · Gần chợ/trường/khu trọ) để giảm 30% tiền thuê và mở <b>mức đơn đặt lớn nhất 4/4 (từ 55 m²)</b>.",
+            "Đưa Tiệm Cơm vào <b>Công ty</b> để nhận thêm đơn cơm văn phòng (+30% giá)."
+          ]],
+          ["⚠️ Lưu ý chống tụt điểm", [
+            "<b>Bì tự làm</b> để qua đêm tụt rất nhanh (<b>-10 điểm/ngày</b>) — chỉ làm vừa đủ bán trong ngày!",
+            "Canh mực nước nấu cơm thật chuẩn (sai số rất nhỏ, lệch là nhão hoặc khô)."
+          ], true]
+        ]
+      },
+      tra: {
+        intro: "<b>Tiệm Trà Sữa</b> doanh thu gấp đôi Quán nước! Khởi nghiệp chọn <i>Tiệm trà nho nhỏ</i> còn được Dì Út giao luôn tiệm <b>72 m² miễn phí thuê</b>!",
+        steps: [
+          ["1️⃣ Chọn mặt bằng & Nhập hàng đúng thứ tự buổi tối", [
+            "Nếu tự thuê mới: chọn <b>40 m²</b> (mức lãi nhiều 25–45 m² · đủ tối đa 8 bộ bàn).",
+            "Vị trí đẹp: <b>Gần trường (+35%)</b>, <b>Phố đi bộ (+30%)</b>, <b>Khu trọ (+25%)</b>; né Hẻm &amp; Gần chùa (-10%).",
+            "<b>Thứ tự nhập hàng tối:</b> 1. <b>Ly &amp; Trân châu đen</b> (hết là mất khách) → 2. <b>Trà &amp; Sữa</b>.",
+            "3. <b>Sữa tươi, Kem cheese, Pudding, Matcha:</b> Rất mau hỏng, chỉ mua đủ dùng <b>1–2 ngày</b>!"
+          ]],
+          ["2️⃣ Sáng 6h–8h: Ủ trà, nấu trân châu & Mở quán sớm", [
+            "Nấu sẵn <b>3 nền trà</b> (Trà sữa, Hồng trà, Trà đào) + trân châu trước giờ tan học.",
+            "<b>3 món pha nhanh</b> (Matcha, Khoai môn, Sữa tươi) không cần ủ trước.",
+            "Pha xong nền là bấm <b>Mở quán sớm</b> bán luôn, không cần đợi đủ 8h!"
+          ]],
+          ["3️⃣ Pha đúng chuẩn 5★ (Size M / Size L / Đường nâu / Kem Cheese)", [
+            "<b>Món thường:</b> Rót nền <b>9/10 ly</b>.",
+            "<b>Món Kem Cheese:</b> Chỉ rót trà <b>8/10 ly</b> rồi phủ kem lên miệng — <b>TUYỆT ĐỐI KHÔNG LẮC!</b>",
+            "<b>Ly Size M:</b> Độ ngọt 0 / 30 / 50 / 70 / 100% bấm <b>0 / 1 / 2 / 3 / 4 lần</b>.",
+            "<b>Đá Size M:</b> Không đá = <b>0</b> · Ít đá = <b>1</b> · Đá vừa = <b>2 muỗng</b>.",
+            "<b>Ly Size L:</b> Bấm nhỉnh hơn — 50% (<b>2–3 lần</b>), 70% (<b>4 lần</b>), 100% (<b>5 lần</b>) · Đá vừa (<b>2–3 muỗng</b>).",
+            "<b>Sữa tươi đường nâu:</b> Đường nâu rất ngọt, nhớ <b>bớt lại 1–2 lần bấm</b> kẻo bị gắt!"
+          ]],
+          ["4️⃣ Kéo lên 4,5★ mở đơn lớn & Nâng cấp", [
+            "<b>Nhân viên tự pha chỉ đạt tối đa 4★:</b> Giai đoạn đầu bạn chịu khó <b>tự đứng quầy pha 5★</b> kéo quán lên <b>≥ 4,5★</b> để mở đơn lớp/văn phòng cực lớn!",
+            "Sắm ngay <b>Máy dập nắp tự động (6,5tr)</b> để ra ly kịp giờ cao điểm.",
+            "Tuyển nhân viên <b>Cẩn thận / Khéo tay</b>; né tuyển <b>Hay quên / Hậu đậu</b>."
+          ]]
+        ]
+      },
+      tailor: {
+        intro: "<b>Tiệm May</b> có bí kíp <b>Trong hẻm 0% trừ khách</b> (rẻ 30% thuê!), kiếm lời cao nhờ <b>Tip +10%</b>, <b>Đơn gấp +30%</b> và <b>Đồng phục Công ty</b>!",
+        steps: [
+          ["1️⃣ Thuê mặt bằng chuẩn (Bí kíp Hẻm + 36 m²)", [
+            "Chọn <b>Trong hẻm</b> (giảm 30% tiền nhà, 0% trừ khách!) + <b>Khu dân cư (+30%) / Văn phòng (+25%) / Gần chợ (+20%)</b>.",
+            "Diện tích tối thiểu <b>10 m²</b> mới có phòng thử đồ.",
+            "Đẹp nhất là <b>36 m²</b> (mức lãi nhiều 27–40 m²) để mở đủ tối đa <b>4 bàn may = 30 đơn cùng lúc</b>."
+          ]],
+          ["2️⃣ Sắm thiết bị đúng thứ tự để kéo điểm vượt mốc 97đ", [
+            "<b>Ưu tiên 1:</b> Lắp <b>Máy may công nghiệp ở Bàn 1 trước</b> (chủ &amp; thợ 1 dùng chung: may nhanh <b>+35%</b>, giảm <b>35% trượt chỉ</b>).",
+            "<b>Ưu tiên 2 (Bộ +5% chất lượng):</b> Sắm đủ <b>Máy vắt sổ (+2%)</b> + <b>Bàn ủi hơi nước (+2%)</b> + <b>Gương đứng 2,6tr (+1%)</b>.",
+            "<b>Ưu tiên 3:</b> Mở thêm <b>bàn may phụ (1,8tr/bàn)</b> và tuyển mỗi bàn 1 thợ."
+          ]],
+          ["3️⃣ Mẹo nhận tiền Tip +10% & Đơn gấp +30%", [
+            "<b>Điểm thử đồ ≥ 97đ:</b> Khách thưởng thêm <b>+10% tip</b> (dưới 90đ phải sửa lại, dưới 80đ khách hủy đơn).",
+            "<b>Chọn vải:</b> Gấm (+2đ), Satin / Nhung / Tơ tằm (+1đ) dễ lên 97đ hơn vải Hàn (-1đ).",
+            "<b>Đơn may gấp (hẹn ≤ 2 ngày):</b> Cộng thẳng <b>+30% tiền công</b> — rảnh lịch thợ là nhận ngay!"
+          ]],
+          ["4️⃣ Nhập vải Quảng Châu & Đơn đồng phục Công ty", [
+            "Khi đông đơn nên <b>nhập vải Quảng Châu</b> (hoặc gọi <b>bạn thân làm order Taobao</b> chọn <i>Nhờ đặt hàng Quảng Châu › gian Vải</i> khỏi cần bay!).",
+            "Kéo tiệm lên <b>≥ 4,5★</b> và đưa vào <b>Công ty</b> để nhận đơn đồng phục (+30% giá)."
+          ]]
+        ]
+      },
+      cake: {
+        intro: "<b>Tiệm Bánh Kem</b> lãi rất dày, làm bánh cực dễ đạt điểm cao nếu biết luật bỏ bước phụ, và kết hợp siêu hời với Khách sạn + Công ty!",
+        steps: [
+          ["1️⃣ Chọn mặt bằng & Tủ bánh chuẩn", [
+            "Ưu tiên <b>Khu dân cư (+30%)</b>, <b>Gần trường (+25%)</b>, <b>Văn phòng (+20%)</b> ở phường Khá giả / Giàu.",
+            "<b>Tránh Trong hẻm (-10%)</b> vì khách mua bánh sinh nhật thích mặt phố dễ thấy.",
+            "Diện tích đẹp nhất <b>70 m²</b> (đủ tối đa 4 tủ 32 bánh + 4 bàn làm bánh) — phố đắt TP lớn chọn <b>45 m²</b> (3 tủ), mức lãi nhiều <b>45–75 m²</b>.",
+            "Sắm <b>Tủ bánh khung đồng (4,5tr)</b> thay vì tủ nhôm cho bền, đỡ tốn tiền sửa."
+          ]],
+          ["2️⃣ Bí quyết làm bánh 5★ cho người mới (không bị tụt điểm!)", [
+            "Chỉ <b>2 bước Bắt buộc</b> là <b>Nướng cốt bánh</b> và <b>Phết kem</b> chiếm điểm nặng nhất — cứ tập làm thật chuẩn 2 bước này!",
+            "<b>4 bước trang trí phụ</b> (bắt viền, họa tiết thân, gắn đồ, viết chữ) <b>bỏ qua KHÔNG bị trừ điểm</b>.",
+            "Mới chơi chưa quen tay thì bỏ qua bước phụ, cố làm xấu sẽ bị kéo tụt điểm trung bình cả chiếc bánh!"
+          ]],
+          ["3️⃣ Khai thác combo kiếm tiền mạnh & Quà ẩn", [
+            "Làm đủ <b>20 chiếc bánh kem</b> sẽ mở khóa món trang trí ẩn <b>Đèn bí ngô Halloween</b>.",
+            "Đưa vào <b>Công ty</b> để nhận đơn sự kiện (+30% giá).",
+            "Nếu có <b>Khách sạn</b>, Tiệm Bánh Kem tự cấp bánh sinh nhật cho phòng chỉ tốn <b>120k vốn</b> (thay vì mua ngoài 250k)!"
+          ]],
+          ["⚠️ Lưu ý dịp Tết Nguyên Đán", [
+            "Dịp <b>Tết</b> bánh kem bán rất chậm vì nhà nào cũng sẵn bánh mứt — giảm lượng bánh bày tủ trước Tết kẻo ế hết hạn!"
+          ], true]
+        ]
+      },
+      gelato: {
+        intro: "<b>Tiệm Kem Ý (Gelato)</b> lãi cực cao vào mùa nóng nếu mở <b>ĐÚNG PHƯỜNG</b> — mở sai phường là lỗ tiền điện ngay!",
+        steps: [
+          ["1️⃣ Nguyên tắc SỐ 1: Chỉ mở ở Phường Giàu hoặc Khá giả!", [
+            "Khách ở <b>Phường Giàu</b> đông gấp <b>5 lần Phường Nghèo</b> (3 lần Cận nghèo), trong khi tiền dựng đã >23,6tr và điện tủ kem từ 40k/ngày.",
+            "Chọn vị trí <b>Phố đi bộ (+35%)</b>, <b>Gần trường (+30%)</b> hoặc <b>Ngã tư (+20%)</b>; né Hẻm (-15%).",
+            "<b>Diện tích đẹp:</b> Phường Giàu chọn <b>40 m²</b> (8 khu ngồi + 14 khay); Phường Khá giả chọn <b>30 m²</b> (12 khay)."
+          ]],
+          ["2️⃣ Cách đánh kem 5★ không cứng đá, không mềm chảy", [
+            "Tối bấm <b>Làm kem</b>: giữ nút đổ <b>sữa</b> và <b>cốt vị</b> đúng vạch → bật máy đánh.",
+            "<b>Vị béo / hạt</b> (<i>Hạt dẻ cười, Caramel muối, Socola, Matcha, Khoai môn</i>): <b>đông rất nhanh → dừng sớm!</b>",
+            "<b>Vị trái cây</b> (<i>Xoài, Dâu, Việt quất, Dừa</i>): <b>lâu đông → đánh lâu hơn một chút</b>.",
+            "<b>Dàn phẳng đều cả 5 cột khay</b> (lồi lõm bị trừ 3đ).",
+            "<b>Múc thật nhanh tay:</b> Quá <b>3 giây</b> bắt đầu chảy, <b>9 giây</b> rơi kem (Waffle nóng &amp; Affogato luôn múc kem bước cuối cùng!)."
+          ]],
+          ["3️⃣ Thứ tự học vị & Tuyển nhân viên giỏi", [
+            "Học sớm <b>Cà phê sữa (1tr)</b>, <b>Khoai môn (1tr)</b>, <b>Matcha (1,5tr · phụ thu +3k)</b>.",
+            "Ở Phường Giàu học thêm <b>Hạt dẻ cười (+5k/viên)</b> lãi rất cao.",
+            "<b>Ưu tiên tuyển:</b> <b>Khéo tay</b> (+0,3★, +2 viên/khay), <b>Khéo mời</b> (+30% topping), <b>Sáng dạ</b>.",
+            "<b>Cấm tuyển:</b> Hay ăn vụng, Hậu đậu, Đãng trí!"
+          ]],
+          ["4️⃣ Xử lý mùa lạnh không bị vắng khách", [
+            "Trời nóng khách tăng +40%, trời lạnh giảm 30%.",
+            "Bù lại mùa lạnh có tới <b>35% khách gọi Waffle nóng &amp; Affogato</b> — nhớ luôn trữ sẵn bột Waffle và cà phê!"
+          ]]
+        ]
+      },
+      orchid: {
+        intro: "<b>Tiệm Lan &amp; Cây Cảnh</b> chơi nhàn, biên lãi cao, có nguồn thu thụ động từ cho thuê cây văn phòng và <b>bùng nổ gấp đôi dịp tháng Chạp</b>!",
+        steps: [
+          ["1️⃣ Mở tiệm & Gọi mối Đà Lạt", [
+            "Thuê mặt bằng <b>60 – 95 m²</b> (đẹp nhất <b>90 m²</b> — đủ tối đa 36 kệ + 18 đơn cùng lúc).",
+            "Ưu tiên vị trí <b>Mặt tiền + Chỗ đậu xe + Khu văn phòng</b>.",
+            "Dựng tiệm xong gọi <b>chú Tám Đà Lạt</b> nhập lan về kho và lắp ngay <b>Kho mát</b> để lan lâu rụng bông."
+          ]],
+          ["2️⃣ Bày chậu Quảng Châu & Bán kèm Hoa Lụa", [
+            "Sắm các mẫu <b>Chậu đẹp Quảng Châu</b> bày trên kệ để tăng độ sang và kéo khách mua giá cao.",
+            "Tận dụng <b>Tab 1 (Hoa Lụa 5★)</b> cắm sẵn bày bán kèm ở Tiệm Lan kiếm thêm 1,5–2,5tr/bình!"
+          ]],
+          ["3️⃣ Ghép chậu, Cho thuê cây & Bội thu tháng Chạp", [
+            "Tuyển thợ ghép và bật quyền <b>Ghép đơn khách đặt</b> để thợ tự lo các đơn hẹn trong 2 ngày.",
+            "Nhận hợp đồng <b>cho thuê cây văn phòng</b> &amp; đưa tiệm vào <b>Công ty (+30% giá)</b>. <i>(Lưu ý ở Bảng mặt hàng: muốn có Hợp đồng lớn phải bật đủ cỡ <b>3 cành, 5 cành và vòm 30</b>.)</i>",
+            "Trước <b>tháng Chạp</b> nhập mạnh lan &amp; mai vàng vì sức mua Tết tăng gấp đôi!"
+          ]]
+        ]
+      },
+      bridal: {
+        intro: "<b>Tiệm Áo Cưới</b> là cỗ máy in tiền giai đoạn giữa–cuối game: lãi mỗi đơn vài triệu, bán đứt váy Quảng Châu lời rất cao và mùa cưới T10–T12 khách ×2!",
+        steps: [
+          ["1️⃣ Thuê mặt bằng chuẩn 54 m² (KHÔNG vượt 80 m²!)", [
+            "Chọn <b>54 m²</b> (mức lãi nhiều 36–65 m²) ở <b>Mặt tiền + Khu văn phòng / Khu dân cư</b>.",
+            "Mốc 54 m² đủ tối đa <b>3 nhân viên</b>, treo 24 váy (đủ hết 18 mẫu + vest) và hưởng thưởng không gian rộng <b>+5%</b>.",
+            "<b>Tuyệt đối không thuê quá 80 m²:</b> Vượt 80 m² bị khách chê trống trải (-5% điểm) mà tiền thuê đắt gấp rưỡi!"
+          ]],
+          ["2️⃣ Bật dịch vụ & Nhập váy Quảng Châu rẻ 20%", [
+            "Buổi tối vào <b>tab Tiệm váy cưới → mục Kinh doanh gì</b> để bật dịch vụ (bán váy, cho thuê, làm tóc, trang điểm). Khi bật cả Bán lẫn Cho thuê, kéo xuống mục <b>Chia số để bán, cho thuê</b> bấm dấu <b>+ / −</b> chia rõ từng mẫu giữ mấy chiếc cho thuê, mấy chiếc để bán (đặt bán = 0 để nhân viên không bán mất váy đang cho thuê).",
+            "Ưu tiên <b>nhập váy Quảng Châu (rẻ hơn 20%)</b> — cho thuê <b>2–3 lần là hoàn vốn</b>, hoặc bán đứt kiếm lời rất cao!"
+          ]],
+          ["3️⃣ Dùng Công cụ Phối Bộ 100đ để ăn 5★ & Tiền Tip", [
+            "Khi cô dâu tới thử váy, mở <b>Công cụ Chọn Váy &amp; Phối Bộ 100đ</b> ở tab Tiệm Áo Cưới trên web.",
+            "Chọn đúng yêu cầu của khách để lấy bộ <b>100đ · 5★</b> và mở cơ hội nhận thêm <b>tiền thưởng (tip)</b>!"
+          ]],
+          ["4️⃣ Dồn lực Mùa cưới (Tháng 10 – 12) & Lên Showroom", [
+            "Mùa cưới <b>Tháng 10–12</b> khách tăng <b>gấp đôi</b> — chuẩn bị đủ váy hot và đủ 3 thợ từ trước Tháng 10.",
+            "Dư tiền thì hỏi mua bản thiết kế kiến trúc sư từ <b>Thiện cảm 40</b> (<b>Showroom Cẩm Thạch ~80tr</b> hoặc <b>Đại Cảnh ~160tr</b> ở mức Bạn) rồi mua đất tự xây riêng khỏi trả tiền thuê."
+          ]]
+        ]
+      },
+      mart: {
+        intro: "<b>Siêu Thị</b> là nghề <b>lãi ròng số 1 toàn game</b> khi đủ vốn — nhưng dễ lỗ nếu xếp kệ sai hoặc để Quản lý nhập dư hàng sai cách!",
+        steps: [
+          ["1️⃣ Chọn mặt bằng & Vốn chuẩn bị (đừng ham quá sức!)", [
+            "Tìm tin có chữ <b>\"Chỉ siêu thị\"</b> trên app Tìm mặt bằng; <b>tránh tuyệt đối Trong hẻm (-35% khách)</b>.",
+            "Chọn chỗ có từ <b>2 đặc điểm đẹp trở lên</b> (Khu dân cư, Mặt tiền, Ngã tư, Gần chợ).",
+            "<b>Vốn vừa:</b> Chọn <b>175 m²</b> (phủ sạch 132/132 món, chưa cần thuê Bảo vệ).",
+            "<b>Vốn dày (~2 tỷ dựng tiệm + tiền hàng):</b> Lên thẳng <b>300 – 500 m²</b> để lãi 100–300tr+/tháng!"
+          ]],
+          ["2️⃣ Xếp kệ, Nhân sự & Giá bán 1–2 tháng đầu", [
+            "Dựng xong vào <b>Sắp xếp mặt bằng</b> thuê kệ/tủ và xếp món theo <b>Sơ đồ Bước 2</b> trên web (chạm từng kệ trên hình để xem món bày).",
+            "Bấm <b>Người làm</b> tuyển đủ <b>2 ca</b> (7h–14h30 và 14h30–22h); ưu tiên Thu ngân <i>Nhanh tay</i>, <b>cấm tuyển tật Tắt mắt (lấy trộm) / Ăn bớt</b>!",
+            "1–2 tháng đầu bật <b>3–6 Thẻ đỏ (-10%)</b> + giữ giá mềm để kéo khách quen tăng gấp đôi.",
+            "Bật <b>Thẻ thành viên mức hoàn 2%</b> (đã bật đừng tắt kẻo mất ngay 12% khách quen!)."
+          ]],
+          ["3️⃣ Quản lý nhập hàng & Chống lỗ hàng hư / nợ 15 ngày", [
+            "Vào <b>Nhập hàng → tab Chung</b>: giữ <b>Số ngày đủ bán = 2 ngày</b> và đặt <b>giảm Hàng cận date (sắp hết hạn) 50%</b> (từ 17h tự xả).",
+            "<b>Hợp đồng Bên lớn:</b> Ký trước <b>Tuyết Sơn</b> (đồ mát/đông — né 30% hàng cận date (sắp hết hạn) của Bảo Ngân + hoàn 50% hàng hết hạn) và <b>Thịnh An</b> (đồ khô).",
+            "Nhớ chừa sẵn tiền vốn trong két cho chu kỳ <b>trả nợ 15 ngày</b> kẻo bị ngừng giao hàng.",
+            "Nếu kho bị tồn nhiều hàng: vào thẻ Quản lý <b>tắt \"Đặt hàng mỗi tối\"</b> tạm 2–3 ngày + bật <b>Khuyến mãi 20–30%</b> ở ô kệ món tồn cho vơi kho rồi bật lại."
+          ]]
+        ]
+      },
+      hotel: {
+        intro: "<b>Khách Sạn</b> là nguồn thu nhập thụ động siêu bền cuối game — chỉ cần mua đúng cỡ đất <b>74 m²</b> và chọn đúng mẫu xây là ăn tiền dài hạn!",
+        steps: [
+          ["1️⃣ Mua đúng lô đất ≥ 74 m² (Bẫy mất 25% doanh thu!)", [
+            "Bắt buộc mua đất <b>74 – 85 m²</b> (đẹp nhất <b>74 m²</b>) để xây đủ tối đa <b>20 phòng (4 phòng/tầng × 5 tầng)</b>.",
+            "Mua 70–73 m² bị tụt xuống chỉ còn <b>15 phòng</b>, mất thẳng <b>25% doanh thu</b> mãi mãi!",
+            "Chọn <b>Mặt tiền / Phố đi bộ / Ngã tư</b>; tuyệt đối tránh đất <b>Trong hẻm</b> (không làm được chỗ ô tô)."
+          ]],
+          ["2️⃣ Chọn mẫu xây & Làm chỗ đậu ô tô NGAY LÚC XÂY", [
+            "Mẫu <b>Mini Hiện đại</b> cân bằng vốn/lãi hời nhất; dư nhiều tiền lên <b>Cao cấp</b>.",
+            "<b>Luôn làm chỗ đậu ô tô ngay lúc ký hợp đồng xây</b> — xây xong rồi mới làm thêm tốn đắt gấp <b>1,5 lần</b>!"
+          ]],
+          ["3️⃣ Tuyển đúng đội hình & Kết hợp tiệm nhà cho rẻ vốn", [
+            "Tuyển đủ <b>Lễ tân + Buồng phòng + Bảo vệ</b> theo bảng tính ở tab Khách Sạn trên web để giữ sao App cao.",
+            "Bật các <b>gói trang trí sinh nhật / cầu hôn</b>: nếu đã có <b>Tiệm Hoa Tươi</b> và <b>Tiệm Bánh Kem</b> thì tự cấp vốn siêu rẻ (bánh chỉ 120k thay vì 250k)!",
+            "<b>Lưu ý dịp Tết (Mùng 1 – Mùng 4):</b> Các nghề khác được dời đơn Công ty sang sau Tết, nhưng riêng <b>Khách Sạn vẫn có khách đặt phòng qua trang web</b> — nhớ chừa phòng trống!"
+          ]]
+        ]
+      }
+    };
+
+    function renderNewbieGuide(key) {
+      if ($("azSelect")) $("azSelect").value = key in NEWBIE_AZ ? key : "start";
+      if ($("azModalBody")) {
+        $("azModalBody").innerHTML = buildNewbieGuideHtml(key);
+        $("azModalBody").scrollTop = 0;
+      }
+    }
+    function openNewbieGuide(key) {
+      closeMobNav();
+      renderNewbieGuide(key || "start");
+      if ($("azModalBg")) $("azModalBg").classList.add("open");
+    }
+    function closeNewbieGuide() {
+      if ($("azModalBg")) $("azModalBg").classList.remove("open");
+    }
+
+
+    // =========================================================================
+    // PRO APP SHELL: DRAWER + UNIFIED 4-SUBTAB SHOP VIEW (ZERO COLLAPSE CLUTTER)
+    // =========================================================================
+    const SHOP_META = {
+      home:   { ic: "🏠", name: "Trang chủ", sub: "" },
+      silk:   { ic: "🌺", name: "Build Hoa Lụa 5★", sub: "Tìm công thức cắm bình 5★ rẻ vốn hoặc lãi cao nhất từ kho có sẵn" },
+      flower: { ic: "💐", name: "Tiệm Hoa Tươi", sub: "Lãi nhất 15 m² (15–30 m²) · Tra 48 loài hoa & dịp đặt tránh kỵ 1★" },
+      orchid: { ic: "🪴", name: "Tiệm Lan & Cây Cảnh", sub: "Lãi nhất 90 m² (60–95 m²) · Bội thu tháng Chạp & chậu Quảng Châu" },
+      mart:   { ic: "🛒", name: "Siêu Thị", sub: "Lãi số 1 game · 175–500 m² · Sơ đồ xếp kệ tối ưu & 132 mặt hàng" },
+      hotel:  { ic: "🏨", name: "Khách Sạn", sub: "Đẹp nhất 74 m² (74–85 m² · 20 phòng) · Thu nhập thụ động bền vững" },
+      bridal: { ic: "👰", name: "Tiệm Áo Cưới", sub: "Lãi nhất 54 m² (36–65 m²) · Phối bộ 100đ & 18 mẫu váy Quảng Châu" },
+      drink:  { ic: "🥤", name: "Tiệm Nước", sub: "Lãi nhất 25 m² (Hẻm 15 m²) · Chọn chỗ đỗ xe & thực đơn theo thời tiết" },
+      com:    { ic: "🍛", name: "Tiệm Cơm Tấm", sub: "Lãi nhất 56 m² Trong hẻm (0% trừ khách) · Bếp tối ướp sườn chuẩn 100đ" },
+      gelato: { ic: "🍨", name: "Tiệm Kem Ý (Gelato)", sub: "Mở Phường Giàu (40 m²) / Khá (30 m²) · Độ đông 12 vị & 9 tính cách NV" },
+      cake:   { ic: "🎂", name: "Tiệm Bánh Kem", sub: "Lãi nhất 70 m² (45–75 m² · 4 tủ) · Đơn Công ty +30% & combo Khách sạn" },
+      tra:    { ic: "🧋", name: "Tiệm Trà Sữa", sub: "Lãi nhất 40 m² (25–45 m² · 8 bàn) · Quy tắc pha 8 món 5★" },
+      tailor: { ic: "🧵", name: "Tiệm May", sub: "Lãi nhất 36 m² Trong hẻm (0% trừ khách) · 4 bàn · 30 đơn cùng lúc" },
+      xoi:    { ic: "🍚", name: "Tiệm Xôi", sub: "Vốn dựng rẻ nhất game · Lãi nhất 56 m² Trong hẻm (0% trừ khách)" }
+    };
+
+    function openDrawer() {
+      if ($("appSidebar")) $("appSidebar").classList.add("open");
+      if ($("sbBackdrop")) $("sbBackdrop").classList.add("open");
+    }
+    function closeDrawer() {
+      if ($("appSidebar")) $("appSidebar").classList.remove("open");
+      if ($("sbBackdrop")) $("sbBackdrop").classList.remove("open");
+    }
+
+    function buildNewbieGuideHtml(key) {
+      const g = NEWBIE_AZ[key] || NEWBIE_AZ.start;
+      const htmlSteps = g.steps.map(([title, items, isWarn]) => `
+        <div class="az-step${isWarn ? " warn" : ""}">
+          <div class="az-step-hd">${title}</div>
+          <ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>`).join("");
+      return `<div class="az-intro">${g.intro}</div><div class="az-steps">${htmlSteps}</div>`;
+    }
+
+    const shopSubInit = {};
+    function ensureShopSubTabs(id) {
+      if (id === "home" || shopSubInit[id]) return;
+      const sec = $("tab-" + id);
+      if (!sec || !sec.children || !document.createElement) return;
+      shopSubInit[id] = true;
+      const meta = SHOP_META[id];
+      // Direct card children (for silk, cards are inside .silk-wrap)
+      const host = (id === "silk" && sec.querySelector && sec.querySelector(".silk-wrap")) || sec;
+      const cards = Array.from(host.children || []).filter(el => el.classList && el.classList.contains("card"));
+      if (cards.length < 2) return;
+
+      sec.classList.add("has-subtabs");
+      // Build tabs configuration per shop
+      let defs;
+      if (id === "silk") {
+        defs = [
+          { key: "tool", label: "🌺 Công cụ Build 5★", nodes: [cards[1]] },
+          { key: "tips", label: "💡 Mẹo cắm Hoa Lụa", nodes: [cards[0]] }
+        ];
+      } else if (id === "mart") {
+        defs = [
+          { key: "calc", label: "🗺️ Mặt bằng & Sơ đồ kệ", nodes: [cards[1], cards[2]] },
+          { key: "tool", label: "🛍️ Bảng 132 Mặt hàng", nodes: [cards[3]] },
+          { key: "tips", label: "💡 Mẹo nâng cao", nodes: [cards[0]] },
+          { key: "az",   label: "🎓 Hướng dẫn người mới", nodes: [] }
+        ];
+      } else if (id === "hotel") {
+        defs = [
+          { key: "calc", label: "🧮 Đất, Phòng & Lãi", nodes: [cards[1]] },
+          { key: "tips", label: "💡 Mẹo & 18 Tính cách NV", nodes: [cards[0]] },
+          { key: "az",   label: "🎓 Hướng dẫn người mới", nodes: [] }
+        ];
+      } else {
+        const toolLabel = id === "bridal" ? "👰 Phối bộ 100đ & 18 Váy"
+          : id === "flower" ? "🎯 Dịp đặt & 48 Hoa"
+          : id === "drink" ? "🛵 Chỗ đỗ xe & Thiết bị"
+          : id === "com" ? "👨‍🍳 Bếp tối & Gu khách"
+          : id === "gelato" ? "🍨 12 Vị kem & 9 NV"
+          : id === "xoi" ? "🍳 7 Món ăn kèm tự làm"
+          : "📋 Bảng tra cứu";
+        defs = [
+          { key: "calc", label: "🧮 Mặt bằng & Lãi", nodes: [cards[1]] },
+          { key: "tool", label: toolLabel, nodes: cards.slice(2) },
+          { key: "tips", label: "💡 Mẹo nâng cao", nodes: [cards[0]] },
+          { key: "az",   label: "🎓 Hướng dẫn người mới", nodes: [] }
+        ];
+      }
+
+      // Create clean inline A-Z container card if this shop has an 'az' sub-tab
+      const azDef = defs.find(d => d.key === "az");
+      if (azDef) {
+        const azCard = document.createElement("div");
+        azCard.className = "card st-hide";
+        azCard.id = "azInline-" + id;
+        azCard.innerHTML = buildNewbieGuideHtml(id);
+        host.appendChild(azCard);
+        azDef.nodes = [azCard];
+      }
+
+      // Create unified Shop Header + Segmented Sub-Tab Bar
+      const hdr = document.createElement("div");
+      hdr.className = "shop-hd";
+      hdr.innerHTML = `<div class="shop-hd-title"><span class="shop-hd-ic">${meta.ic}</span><div><h2>${meta.name}</h2><div class="shop-hd-sub">${meta.sub}</div></div></div>`;
+
+      const bar = document.createElement("div");
+      bar.className = "shop-subtabs";
+      bar.id = "subtabs-" + id;
+      bar.innerHTML = defs.map((d, i) => `<button type="button" class="shop-subtab${i === 0 ? " active" : ""}" data-st="${d.key}" onclick="switchShopSubTab('${id}','${d.key}')">${d.label}</button>`).join("");
+
+      host.insertBefore(bar, host.firstChild);
+      host.insertBefore(hdr, bar);
+      sec._subDefs = defs;
+      switchShopSubTab(id, defs[0].key);
+    }
+
+    let silkSubKey = "tool";
+    function syncSilkFab() {
+      const fab = $("silkInvFab");
+      if (!fab) return;
+      const silkOn = $("tab-silk") && $("tab-silk").classList.contains("active");
+      const modalOn = $("silkInvModalBg") && $("silkInvModalBg").classList.contains("open");
+      fab.classList.toggle("hide", !(silkOn && silkSubKey === "tool" && !modalOn));
+    }
+
+    function switchShopSubTab(id, key) {
+      const sec = $("tab-" + id);
+      if (!sec || !sec._subDefs) return;
+      if (id === "silk") silkSubKey = key;
+      sec._subDefs.forEach(d => {
+        const on = d.key === key;
+        d.nodes.forEach(n => { if (n && n.classList) n.classList.toggle("st-hide", !on); });
+      });
+      const bar = $("subtabs-" + id);
+      if (bar && bar.querySelectorAll) {
+        bar.querySelectorAll(".shop-subtab").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-st") === key);
+        });
+      }
+      if (id === "silk") syncSilkFab();
+    }
+
+    // =========================================================================
+    // INIT (Ultra-fast startup: starts on clean Home tab, lazy-inits all shops)
     // =========================================================================
     $("poseFilter").innerHTML = '<option value="all">Tự chọn dáng tốt nhất</option>' + GAME.poses.map(p => `<option value="${p.id}">Chỉ dáng ${p.name}</option>`).join("");
     $("flOccSel").innerHTML = APP.occasions.map(o => `<option value="${o.id}">${o.n}</option>`).join("");
@@ -9908,7 +11205,6 @@
     $("mpCity").value = savedCity.includes(":") ? savedCity : (savedCity === "1" ? "1:hcm" : savedCity === "3" ? "3:tinh" : "2:dn");
     $("mpWealth").value = martState.wealth;
     $("mpSeason").value = martState.season;
-    solveAndRender();
   </script>
 </body>
 
