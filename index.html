@@ -846,6 +846,41 @@
       filter: brightness(0.93);
     }
 
+    .opt-pick-hd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .opt-range-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #8cc7a2;
+      color: #154d2b;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .opt-pick-bar.warn .opt-range-pill {
+      border-color: #e4a3ab;
+      color: #7d1924;
+    }
+
+    .opt-pick-acts {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .guest-tag.avoid {
       background: var(--red-bg);
       border-color: #f3bcc2;
@@ -7079,14 +7114,21 @@
       else if (fnName === "tailor") renderTailorCost();
       else if (fnName === "xoi") renderXoiCost();
     }
-    function renderBestAreaBar(inputId, fnName, bestArea, curArea, reason, isWarn) {
+    function renderBestAreaBar(inputId, fnName, bestArea, curArea, reason, isWarn, goodMin, goodMax) {
       const matched = curArea === bestArea;
-      const btn = matched
-        ? '<span class="pill ok" style="font-size:.74rem">✓ Đang chọn đúng mốc lãi nhất</span>'
-        : `<button type="button" class="opt-pick-btn" onclick="applyBestArea('${inputId}',${bestArea},'${fnName}')">⚡ Áp dụng ${bestArea} m²</button>`;
+      const hasRange = goodMin != null && goodMax != null;
+      const inGood = hasRange && curArea >= goodMin && curArea <= goodMax;
+      const rangeTag = hasRange
+        ? `<span class="opt-range-pill">📊 Mức lãi nhiều: <b>${goodMin} – ${goodMax} m²</b></span>`
+        : "";
+      const acts = matched
+        ? '<span class="pill ok" style="font-size:.74rem">✓ Đúng mốc lãi nhất</span>'
+        : (inGood
+          ? `<span class="pill blue" style="font-size:.74rem">✓ Đang ở mức lãi nhiều</span><button type="button" class="opt-pick-btn" onclick="applyBestArea('${inputId}',${bestArea},'${fnName}')">⚡ Về ${bestArea} m²</button>`
+          : `<button type="button" class="opt-pick-btn" onclick="applyBestArea('${inputId}',${bestArea},'${fnName}')">⚡ Áp dụng ${bestArea} m²</button>`);
       return `<div class="opt-pick-bar${isWarn ? " warn" : ""}">
-        <div><b>🎯 Diện tích lãi nhất cho vị trí đang chọn: ${bestArea} m²</b><br/><small>${reason}</small></div>
-        ${btn}
+        <div><div class="opt-pick-hd"><b>🎯 Diện tích lãi nhất: ${bestArea} m²</b>${rangeTag}</div><small>${reason}</small></div>
+        <div class="opt-pick-acts">${acts}</div>
       </div>`;
     }
     function renderFlowerCost(clampEl) {
@@ -7128,7 +7170,8 @@
       const bestBar = renderBestAreaBar("flArea", "flower", bestFl, area,
         bestFl === 15
           ? "Vừa thoát ngưỡng chật (<15 m² bị −10% khách) mà tiền thuê rẻ nhất nên lãi ròng cao nhất! (Chỉ cần 40 m² nếu mua đứt đất.)"
-          : "Tiền thuê vị trí này rất mềm nên lên 40 m² (+5% khách) sẽ có lãi ròng nhỉnh hơn.");
+          : "Tiền thuê vị trí này rất mềm nên lên 40 m² (+5% khách) sẽ có lãi ròng nhỉnh hơn.",
+        area < 15 || area > 45, 15, bestFl === 15 ? 30 : 45);
       $("flCostOut").innerHTML = bestBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small style="color:var(--muted)">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small style="color:var(--muted)">Tiền cọc (4 tuần): <b>${fmtRange(r.depMin, r.depMax)}</b> · Lúc ký cần sẵn ${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)} (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small style="color:var(--muted)">Mua đứt tiệm đang thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)} · Nhờ môi giới thật thà giảm thêm 8–15%.</small></div>
@@ -7184,7 +7227,8 @@
       const bestOrBar = renderBestAreaBar("orArea", "orchid", bestOr, area,
         bestOr === 90
           ? "Đạt kịch trần 36 kệ + 18 đơn đặt cùng lúc, lãi ròng cao nhất cho vị trí này! (Thuê trên 90 m² không thêm kệ hay đơn.)"
-          : `Vị trí này giá thuê/m² cao (hệ số ×${fm.toFixed(2).replace(".", ",")}) nên ${bestOr} m² giữ lãi ròng cao nhất; nếu mua đứt đất thì mua 90 m² để kịch trần kệ & đơn.`);
+          : `Vị trí này giá thuê/m² cao (hệ số ×${fm.toFixed(2).replace(".", ",")}) nên ${bestOr} m² giữ lãi ròng cao nhất; nếu mua đứt đất thì mua 90 m² để kịch trần kệ & đơn.`,
+        area > 95, Math.min(60, bestOr), 95);
       $("orCostOut").innerHTML = bestOrBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small style="color:var(--muted)">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small style="color:var(--muted)">Tiền cọc (4 tuần): <b>${fmtRange(r.depMin, r.depMax)}</b> · Lúc ký cần sẵn ${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)} (cọc + tuần đầu).</small></div>
         <div class="fp-stat"><b>📜 Giá mua đất / mua đứt</b><br/>Đất trống <b>${fmtRange(land.min, land.max)}</b><br/><small style="color:var(--muted)">Mua đứt tiệm đang thuê (80–90%): ${fmtRange(land.buyoutMin, land.buyoutMax)} · Nhờ môi giới thật thà giảm thêm 8–15%.</small></div>
@@ -7473,7 +7517,7 @@
       const martBestReason = hasHem
         ? `Né tuyệt đối Trong hẻm (−35% khách)! Đổi sang mặt bằng đẹp bên ngoài và chọn 500 m² để lãi kịch trần (vốn vừa chọn 175 m² đủ 132 món, vốn nhỏ chọn 98 m²).`
         : `Siêu thị càng rộng lãi càng cao — 500 m² là mức lãi cao nhất game (chọn chỗ có từ 2 đặc điểm tốt trở lên). Vốn vừa chọn 175 m² phủ đủ 132 món, vốn nhỏ chọn 98 m².`;
-      const martPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("mpArea", "mart", 500, m2, martBestReason, hasHem)}</div>`;
+      const martPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("mpArea", "mart", 500, m2, martBestReason, hasHem, 175, 500)}</div>`;
 
       $("mpOutput").innerHTML = `${martPickBar}<div class="mart-brief">
         <div class="mb-row"><span class="mb-ico">💰</span><div><b>Chi phí mở (${m2} m²):</b> Thuê <b>${fmtRange(mr.wMin, mr.wMax)}/tuần</b> <small style="color:var(--muted)">(${fmtRange(mr.mMin, mr.mMax)} / 4 tuần)</small> · Cọc ${mr.depWeeks} tuần <b>${fmtRange(mr.depMin, mr.depMax)}</b> · Dựng tiệm <b>${fmtMoney(buildCost * 1e6)}</b> <small style="color:var(--muted)">(${buildDays} ngày)</small>${martEquipMo ? ` · Kệ+điện <b>~${fmtMoney(martEquipMo)}/tháng</b>` : ""} · Mua đất <b>${fmtRange(martLand.min, martLand.max)}</b><br/><small style="color:var(--muted)">${martRentNote}</small></div></div>
@@ -8718,7 +8762,7 @@
       const htBestReason = (isHem && grade !== "nghi")
         ? `Trong hẻm chỉ nên xây Nhà nghỉ (không hợp ${grade === "cao" ? "Cao cấp" : "Mini"}); diện tích lời nhất vẫn là 74 m² (đủ trần 20 phòng, đỡ đội tiền xây).`
         : `Chạm trần tối đa 20 phòng (4 phòng/tầng × 5 tầng) với tiền đất + tiền xây tiết kiệm nhất. Dưới 74 m² tụt còn 15 phòng (−25% doanh thu), lớn hơn 74 m² không thêm phòng.`;
-      const htPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("htArea", "hotel", 74, area, htBestReason, (isHem && grade !== "nghi") || area < 74)}</div>`;
+      const htPickBar = `<div style="margin-bottom:10px">${renderBestAreaBar("htArea", "hotel", 74, area, htBestReason, (isHem && grade !== "nghi") || area < 74, 74, 85)}</div>`;
 
       $("htOutput").innerHTML = `${htPickBar}<div class="mart-brief">
         <div class="mb-row"><span class="mb-ico">💰</span><div><b>Dự tính vốn (Đất + Xây):</b> Mua đất <b>${fmtRange(land.min, land.max)}</b> · Xây trọn gói (giá cố định) <b>${fmtMoney(buildTotal)}</b>${parkCost ? ` <small class="muted">(gồm ${parkBays} chỗ ô tô ${fmtMoney(parkCost)})</small>` : ""} → <b>Tổng ${fmtRange(capMin, capMax)}</b><br/><small class="muted">Giá đất trên tính cho <b>năm đầu tiên</b> (lên xuống ±9% tùy mùa/khu vực); từ năm 2 trở đi giá đất có thể tăng hoặc giảm thêm khoảng ±10% tùy tình hình nhà đất trong game · Nhờ môi giới thật thà giảm thêm 8–15% · Xây xong mới làm thêm chỗ đỗ ô tô sẽ tốn gấp 1,5 lần.</small></div></div>
@@ -9008,7 +9052,7 @@
       if ($("brCostPill")) { $("brCostPill").className = `pill ${pillCls}`; $("brCostPill").textContent = pillTxt; }
       const brBestBar = mode === "rent"
         ? renderBestAreaBar("brArea", "bridal", 54, area,
-          "Đủ tối đa 3 nhân viên, treo 24 váy (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng điểm rộng rãi y hệt 80 m², nhưng tiền thuê rẻ hơn 80 m² gần một nửa!", area > 80)
+          "Đủ tối đa 3 nhân viên, treo 24 váy (đủ hết 18 mẫu váy + 3 vest + 3 dự phòng) và hưởng điểm rộng rãi y hệt 80 m², nhưng tiền thuê rẻ hơn 80 m² gần một nửa!", area > 80, 36, 65)
         : "";
       $("brCostOut").innerHTML = brBestBar + upfrontHtml + setupHtml +
         `<div class="fp-stat"><b>👗 Quy mô &amp; Sức hút</b><br/><b>${racks} váy · ${hands} nhân viên</b><br/><small style="color:var(--muted)">Ước ~<b>${dailyGuestsBase.toFixed(1).replace(".", ",")}</b> cặp/ngày thường (mùa cưới đông hơn gấp đôi).</small></div>` +
@@ -9099,7 +9143,7 @@
         pill.className = `pill ${area > 50 ? "bad" : area === bestDr ? "ok" : "gold"}`;
         pill.textContent = area === bestDr ? `${area} m² · Lãi nhất! (Vị trí ${fitPct >= 0 ? "+" : ""}${fitPct}%)` : `${area} m² · Nên chọn ${bestDr} m²`;
       }
-      const drBestBar = renderBestAreaBar("drArea", "drink", bestDr, area, drReason, area > 50);
+      const drBestBar = renderBestAreaBar("drArea", "drink", bestDr, area, drReason, area > 50, bestDr === 15 ? 15 : 20, bestDr === 15 ? 25 : 35);
       const drDem = (CITY_COST[city] || CITY_COST[2]).dem;
       const drTraf = Math.max(0.70, Math.min(1.55, 1 + (fitPct / 100) * 0.85));
       const drTierMult = feats.includes("hem") ? 0.85 : 1.10;
@@ -9250,7 +9294,7 @@
         pill.className = `pill ${area > 64 ? "bad" : area === bestCom ? "ok" : "gold"}`;
         pill.textContent = area === bestCom ? `${area} m² · Lãi nhất! (${maxTables}/8 bàn · Bậc ${dealTier})` : `${area} m² · Nên chọn ${bestCom} m²`;
       }
-      const comBestBar = renderBestAreaBar("comArea", "com", bestCom, area, comReason, area > 64);
+      const comBestBar = renderBestAreaBar("comArea", "com", bestCom, area, comReason, area > 64, bestCom === 56 ? 40 : 35, bestCom === 56 ? 64 : 56);
       const comDem = (CITY_COST[city] || CITY_COST[2]).dem;
       const comTraf = Math.max(0.75, Math.min(1.50, 1 + (fitPct / 100) * 0.80));
       const comTableScale = 0.72 + 0.045 * maxTables + (dealTier - 1) * 0.06;
@@ -9432,7 +9476,7 @@
           pill.textContent = area === bestGlArea ? `${area} m² · Lãi nhất!` : `${baseTrays} khay · ${seatSlots} khu ngồi`;
         }
       }
-      const glPickBar = renderBestAreaBar("glArea", "gelato", bestGlArea, area, bestGlReason, glWarn);
+      const glPickBar = renderBestAreaBar("glArea", "gelato", bestGlArea, area, bestGlReason, glWarn, 30, 45);
       const glDem = (CITY_COST[city] || CITY_COST[2]).dem;
       const glTraf = Math.max(0.65, Math.min(1.55, 1 + fitSum * 0.85));
       const glSeatMult = 0.72 + 0.045 * seatSlots;
@@ -9560,7 +9604,7 @@
         pill.className = `pill ${area > 70 ? "bad" : area === bestCake ? "ok" : "gold"}`;
         pill.textContent = area === bestCake ? `${area} m² · ${cases} tủ · Lãi nhất!` : `${area} m² · Nên chọn ${bestCake} m²`;
       }
-      const bestBar = renderBestAreaBar("cakeArea", "cake", bestCake, area, reason, area > 70);
+      const bestBar = renderBestAreaBar("cakeArea", "cake", bestCake, area, reason, area > 70, bestCake === 70 ? 45 : 25, bestCake === 70 ? 75 : 55);
       const fitCls = fitSum >= 0.25 ? "c-green" : fitSum < 0 ? "c-red" : "";
       $("cakeCostOut").innerHTML = bestBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
@@ -9645,7 +9689,7 @@
         pill.className = `pill ${area > 45 ? "bad" : area === bestTra ? "ok" : "gold"}`;
         pill.textContent = area === bestTra ? `${area} m² · ${seats}/8 bàn · Lãi nhất!` : `${area} m² · Nên chọn ${bestTra} m²`;
       }
-      const bestBar = renderBestAreaBar("traArea", "tra", bestTra, area, reason, area > 45);
+      const bestBar = renderBestAreaBar("traArea", "tra", bestTra, area, reason, area > 45, 25, 45);
       const fitCls = fitSum >= 0.25 ? "c-green" : fitSum < 0 ? "c-red" : "";
       $("traCostOut").innerHTML = bestBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
@@ -9744,7 +9788,7 @@
         pill.className = `pill ${area > 40 ? "bad" : area === bestTl ? "ok" : "gold"}`;
         pill.textContent = area === bestTl ? `${area} m² · ${tables} bàn · Lãi nhất!` : `${area} m² · Nên chọn ${bestTl} m²`;
       }
-      const bestBar = renderBestAreaBar("tlArea", "tailor", bestTl, area, reason, area > 40);
+      const bestBar = renderBestAreaBar("tlArea", "tailor", bestTl, area, reason, area > 40, 27, 40);
       const fitCls = fitSum >= 0.25 ? "c-green" : fitSum < 0 ? "c-red" : "";
       $("tlCostOut").innerHTML = bestBar + `
         <div class="fp-stat"><b>🏠 Tiền thuê &amp; Tiền cọc (4 tuần)</b><br/><b>${fmtRange(r.wMin, r.wMax)}/tuần</b> <small class="muted">(${fmtRange(r.mMin, r.mMax)} / 4 tuần)</small><br/><small class="muted">Lúc ký cần sẵn <b>${fmtRange(r.depMin + r.wMin, r.depMax + r.wMax)}</b> (cọc + tuần đầu).</small></div>
@@ -9819,7 +9863,7 @@
         pill.className = `pill ${area > 64 ? "bad" : area === bestXoi ? "ok" : "gold"}`;
         pill.textContent = area === bestXoi ? `${area} m² · Bậc ${dealTier} · Lãi nhất!` : `${area} m² · Nên chọn ${bestXoi} m²`;
       }
-      const bestBar = renderBestAreaBar("xoiArea", "xoi", bestXoi, area, reason, area > 64);
+      const bestBar = renderBestAreaBar("xoiArea", "xoi", bestXoi, area, reason, area > 64, bestXoi === 56 ? 35 : 24, bestXoi === 56 ? 64 : 56);
       const dem = (CITY_COST[city] || CITY_COST[2]).dem;
       const traf = Math.max(0.80, Math.min(1.50, 1 + fitSum * 0.80));
       const scaleMult = 0.72 + 0.04 * tables + (dealTier - 1) * 0.07;
